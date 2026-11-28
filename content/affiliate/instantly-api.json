@@ -1,0 +1,231 @@
+{
+ "slug": "instantly-api",
+ "title": "Instantly API v2: Keys, Rate Limits, Webhooks and MCP",
+ "desc": "Instantly API v2: scoped bearer keys, 100 requests a second and 6,000 a minute per workspace, webhooks from Hypergrowth, and the hosted MCP server, explained.",
+ "date": "2026-11-29",
+ "time": "01:00",
+ "keywords": "instantly api, instantly api docs, instantly api documentation, instantly api key, instantly api v2, instantly ai api, instantly webhooks, instantly mcp, instantly ai mcp, instantly api rate limit",
+ "category": "Guides",
+ "affiliate_url": "https://refer.instantly.ai/oovph6ghwnaa",
+ "question": "How does the Instantly API v2 work, including keys, rate limits, webhooks and the MCP server?",
+ "qtype": "howto",
+ "cta": "Want this integration built and maintained for you?",
+ "offer_box": {
+  "href": "/ai-automation"
+ },
+ "image": {
+  "style": "v2",
+  "cluster": "Cold email automation",
+  "alt": "Instantly API v2 at a glance: scoped bearer keys shown once, 100 requests a second and 6,000 a minute per workspace, webhooks on Hypergrowth and above, and a hosted MCP server exposing the full V2 API",
+  "explain": {
+   "layout": "cards",
+   "palette": "tide",
+   "kicker": "Instantly API v2",
+   "headline": "The Instantly API at a glance",
+   "items": [
+    {
+     "icon": "key",
+     "label": "Bearer keys",
+     "note": "Scoped, shown once, revocable"
+    },
+    {
+     "icon": "chart",
+     "label": "100 requests a second",
+     "note": "6,000 a minute, per workspace",
+     "hot": true
+    },
+    {
+     "icon": "wave",
+     "label": "Webhooks",
+     "note": "Hypergrowth ($107 a month) and above"
+    },
+    {
+     "icon": "ai",
+     "label": "MCP server",
+     "note": "Full V2 API as tools at mcp.instantly.ai"
+    }
+   ],
+   "footnote": "From Instantly's developer docs and pricing file, read 28 November 2026."
+  },
+  "cover": {
+   "headline": "Instantly API v2, on one page",
+   "number": "100 req/s",
+   "kicker": "Per workspace"
+  },
+  "figures": [
+   {
+    "under": "rate-limits",
+    "alt": "Instantly API rate limits and Instantly's batching advice: 100 requests per second, 6,000 per minute, batches of 100 calls with a 2 second wait, which puts a 10,000 lead update at just over three minutes of waiting",
+    "explain": {
+     "layout": "cards",
+     "palette": "ember",
+     "kicker": "Shared by every key",
+     "headline": "Instantly API limits in numbers",
+     "items": [
+      {
+       "icon": "chart",
+       "label": "100 a second",
+       "note": "Whole workspace, all keys, v1 and v2"
+      },
+      {
+       "icon": "chart",
+       "label": "6,000 a minute",
+       "note": "Over either limit returns 429",
+       "hot": true
+      },
+      {
+       "icon": "database",
+       "label": "Batches of 100",
+       "note": "Then wait 2 seconds, per Instantly"
+      },
+      {
+       "icon": "calendar",
+       "label": "10,000 updates",
+       "note": "About 198 seconds of waits in total"
+      }
+     ],
+     "footnote": "Instantly rate limit page; the 10,000 lead example is Instantly's, the arithmetic ours."
+    }
+   },
+   {
+    "under": "webhooks",
+    "alt": "How an interested reply reaches your CRM: the lead replies, Instantly marks it interested, the lead_interested webhook fires to your endpoint with a secret header, and the endpoint creates the deal in the CRM",
+    "explain": {
+     "layout": "flow",
+     "palette": "sage",
+     "kicker": "Reply to CRM in seconds",
+     "headline": "One webhook, one faster reply",
+     "items": [
+      {
+       "icon": "envelope",
+       "label": "Lead replies",
+       "note": "reply_received"
+      },
+      {
+       "icon": "person",
+       "label": "Marked interested",
+       "note": "lead_interested event"
+      },
+      {
+       "icon": "lock",
+       "label": "Your endpoint",
+       "note": "Check a secret header",
+       "badge": "Check"
+      },
+      {
+       "icon": "database",
+       "label": "CRM deal",
+       "note": "HubSpot or GoHighLevel"
+      }
+     ],
+     "footnote": "Event names from Instantly's webhook guide. Instantly does not sign payloads, per Hookdeck."
+    }
+   },
+   {
+    "under": "mcp-server",
+    "alt": "Safe setup for the Instantly MCP server: use a separate API key, start with read scopes, prefer the Authorization header over a key in the URL, and never share a config file that contains an all access key",
+    "explain": {
+     "layout": "rules",
+     "palette": "ember",
+     "kicker": "Before you connect an AI",
+     "headline": "Connect the MCP server safely",
+     "subject_icon": "ai",
+     "subject": "Your AI",
+     "items": [
+      {
+       "mark": "yes",
+       "label": "A separate API key",
+       "note": "Revoke it without breaking other tools"
+      },
+      {
+       "mark": "yes",
+       "label": "Read scopes first",
+       "note": "Widen only once the workflow is trusted"
+      },
+      {
+       "mark": "warn",
+       "label": "Key in the URL path",
+       "note": "Header auth is Instantly's recommended option"
+      },
+      {
+       "mark": "no",
+       "label": "all:all key in shared configs",
+       "note": "One prompt can pause every campaign"
+      }
+     ],
+     "footnote": "Instantly MCP quickstart and authentication docs; the advice is ours."
+    }
+   }
+  ]
+ },
+ "key_numbers": {
+  "title": "Key numbers",
+  "rows": [
+   {
+    "label": "Base URL",
+    "value": "api.instantly.ai/api/v2",
+    "note": "bearer token authentication"
+   },
+   {
+    "label": "Rate limit per second",
+    "value": "100 requests",
+    "note": "whole workspace, all keys, v1 and v2"
+   },
+   {
+    "label": "Rate limit per minute",
+    "value": "6,000 requests",
+    "note": "over either limit returns 429"
+   },
+   {
+    "label": "Webhooks from",
+    "value": "Hypergrowth, $107 a month",
+    "note": "billed monthly; $85.58 billed yearly"
+   },
+   {
+    "label": "API access",
+    "value": "All plans",
+    "note": "per Instantly's pricing file"
+   },
+   {
+    "label": "Resource pages in the API docs",
+    "value": "289",
+    "note": "Instantly developer docs index"
+   },
+   {
+    "label": "Instantly's batching example",
+    "value": "100 calls, then 2 s",
+    "note": "10,000 lead updates in about 3.3 minutes of waits"
+   }
+  ],
+  "source": "Instantly developer docs (quickstart, rate limit, API reference, webhook events, MCP introduction and quickstart, docs index) and pricing file, read 28 November 2026; Hookdeck Instantly webhooks guide."
+ },
+ "faqs": [
+  [
+   "Does Instantly have an API?",
+   "Yes. Instantly API v2 is a REST API at https://api.instantly.ai/api/v2 that uses scoped API keys as bearer tokens. You create keys under Settings, Integrations, API Keys, and each key is shown only once."
+  ],
+  [
+   "Which Instantly plan includes API access?",
+   "Instantly's pricing file says API access is included on all plans and that webhooks are gated to Hypergrowth ($107 a month) and above. Some third-party guides say API v2 needs Hypergrowth, so check the Integrations page in your workspace."
+  ],
+  [
+   "What is the Instantly API rate limit?",
+   "100 requests per second and 6,000 requests per minute for the whole workspace, shared across all keys and across API v1 and v2. Requests over either limit fail with status 429."
+  ],
+  [
+   "Does Instantly support webhooks?",
+   "Yes, on Hypergrowth and above. Events include email_sent, reply_received, email_bounced, lead_unsubscribed, lead_interested, lead_meeting_booked and others. The API's event list uses email_link_clicked where the guide says link_clicked, so handle both."
+  ],
+  [
+   "Is there an Instantly MCP server?",
+   "Yes. Instantly hosts one at mcp.instantly.ai that exposes the full V2 API as tools for Claude, Cursor and other MCP clients. You connect it with an API v2 key, ideally a separate key with limited scopes."
+  ],
+  [
+   "Can I still use Instantly API v1?",
+   "Instantly's docs say V2 has no compatibility with V1 and needs a new key. New integrations should use V2; the rate limit page still counts V1 calls against the same workspace limit."
+  ]
+ ],
+ "word_count": 1452,
+ "read_time": 6,
+ "body": "<p><strong>Short answer.</strong> The Instantly API v2 is a REST API at https://api.instantly.ai/api/v2 that takes a scoped API key as a bearer token. Its <a href=\"https://developer.instantly.ai/getting-started/rate-limit\" target=\"_blank\" rel=\"noopener\">rate limit</a> is 100 requests a second and 6,000 a minute for the whole workspace, shared across every key and across API v1 and v2. Instantly's <a href=\"https://instantly.ai/pricing.md\" target=\"_blank\" rel=\"noopener\">pricing file</a> lists API access on all plans and webhooks on Hypergrowth ($107 a month) and above. Instantly also hosts an MCP server at mcp.instantly.ai that exposes the full V2 API as tools for Claude, Cursor and other AI assistants, plus an official TypeScript SDK and a command line tool.</p>\n<p>Below: how to create a key and pick scopes, the rate limits with a worked batch, what the API covers, webhook events and their quirks, how to connect the MCP server safely, and the automations we build on top of it. Everything here comes from Instantly's developer docs and pricing file as read on 28 November 2026. We are an Instantly affiliate and earn a commission if you sign up through our links.</p>\n\n<h2 id=\"get-a-key\">Create a key and pick scopes</h2>\n<p>From Instantly's <a href=\"https://developer.instantly.ai/quickstart\" target=\"_blank\" rel=\"noopener\">quickstart</a>: open Settings, then Integrations, then API Keys, create an API v2 key and select the scopes your integration needs. Copy it straight away, because Instantly will not show it again. You can create several keys and revoke each one separately.</p>\n<p>Scopes follow a resource and action pattern. The docs list scopes such as <code>campaigns:read</code>, <code>accounts:all</code>, <code>api_keys:read</code>, <code>all:read</code> and <code>all:all</code>. Give each integration the narrowest set that works: a reporting job needs read scopes only.</p>\n<p>A first request looks like this:</p>\n<pre><code>curl --request GET \\\n  --url \"https://api.instantly.ai/api/v2/accounts?limit=5\" \\\n  --header \"Authorization: Bearer YOUR_API_KEY\"</code></pre>\n<p>The quickstart lists three errors to expect: 401 for a missing or invalid key, 403 when the key lacks the required scope and 429 when the workspace has hit a rate limit. One migration warning from the <a href=\"https://developer.instantly.ai/api-reference\" target=\"_blank\" rel=\"noopener\">API reference</a>: version 2 has no compatibility with version 1, and you need a new key to call V2 endpoints. Old Zapier steps and scripts written for v1 will not simply switch over.</p>\n\n<h2 id=\"rate-limits\">Rate limits, with a worked batch</h2>\n<p>The limits apply to the entire workspace, even across multiple keys, and API v1 and v2 share them:</p>\n<ul>\n<li>No more than 100 requests per second.</li>\n<li>No more than 6,000 requests per minute.</li>\n<li>Hit either and requests fail with status 429.</li>\n</ul>\n<p>Instantly's own advice is to run heavy jobs two to four times a day instead of once, and to batch: its example is updating 10,000 leads in batches of 100 calls with a 2-second wait between batches. Worked out, that is 100 batches and 99 waits, so at least 198 seconds of waiting, a little over three minutes, and well under the 6,000-a-minute ceiling. The per-minute limit is the one that bites: 10,000 single calls could never finish in under 100 seconds anyway.</p>\n<p>The shared limit is the trap for agencies. If an n8n workflow, a CRM sync and an MCP-connected assistant all use the same workspace, they draw from one pool, and a bulk import in one can make the others fail. Add retry with backoff on 429 to every integration, not just the big ones.</p>\n\n<h2 id=\"what-you-can-do\">What the API covers</h2>\n<p>Instantly's documentation index lists 289 resource pages. The groups that matter for most teams:</p>\n<ul>\n<li><strong>Accounts:</strong> email accounts, warmup settings, pausing and account vitals tests.</li>\n<li><strong>Campaigns and subsequences:</strong> create, activate, pause and bulk operations.</li>\n<li><strong>Leads and lead lists:</strong> add, update, label, bulk import and move leads between campaigns.</li>\n<li><strong>Emails:</strong> read, reply and forward Unibox messages, plus email verification.</li>\n<li><strong>Deliverability:</strong> inbox placement tests, placement analytics and blacklist and SpamAssassin reports.</li>\n<li><strong>Data and AI:</strong> SuperSearch enrichment, the AI Sales Agent, AI Inbox Manager, AI Lead Finder Agent and AI Deliverability Agent, workflows and DFY email account orders.</li>\n</ul>\n<p>Before writing code, check whether you need it. Instantly's pricing file says its visual Automation Builder, which runs trigger-and-action workflows, is included on every Outreach plan at no extra cost. Simple rules like \"when a lead is marked interested, move them to a list\" may not need the API at all.</p>\n<p>For TypeScript projects there is now an official SDK, and an official CLI for managing a workspace from the terminal; both are listed in Instantly's <a href=\"https://developer.instantly.ai/llms.txt\" target=\"_blank\" rel=\"noopener\">developer docs index</a>.</p>\n\n<h2 id=\"webhooks\">Webhooks: events and quirks</h2>\n<p>Webhooks push events to your endpoint as they happen, which is how you get replies into a CRM or Slack within seconds. Instantly's pricing file gates them to Hypergrowth and above. The <a href=\"https://developer.instantly.ai/guides/webhook-events\" target=\"_blank\" rel=\"noopener\">webhook events guide</a> groups the events like this:</p>\n<table>\n<thead><tr><th>Group</th><th>Event types</th></tr></thead>\n<tbody>\n<tr><td>Email</td><td>email_sent, email_opened, reply_received, auto_reply_received, link_clicked, email_bounced, lead_unsubscribed, account_error, campaign_completed</td></tr>\n<tr><td>Lead status</td><td>lead_neutral, lead_interested, lead_not_interested</td></tr>\n<tr><td>Meetings</td><td>lead_meeting_booked, lead_meeting_completed</td></tr>\n<tr><td>Other lead events</td><td>lead_closed, lead_out_of_office, lead_wrong_person</td></tr>\n</tbody>\n</table>\n<p>Two quirks worth building around. First, the API's own list of subscribable events uses <code>email_link_clicked</code> where the guide says <code>link_clicked</code>; Hookdeck's <a href=\"https://hookdeck.com/webhooks/platforms/guide-to-instantly-webhooks-features-and-best-practices\" target=\"_blank\" rel=\"noopener\">Instantly webhooks guide</a> documents the mismatch and suggests handling both names. There is also an endpoint that lists the available event types, so you can check before you build. Second, Hookdeck reports that Instantly does not sign webhook payloads. Add a secret custom header when you create the webhook and reject any request that does not carry it.</p>\n\n<h2 id=\"mcp-server\">The Instantly MCP server</h2>\n<p>The <a href=\"https://developer.instantly.ai/mcp/introduction\" target=\"_blank\" rel=\"noopener\">MCP server</a> lets an AI assistant manage your workspace in plain language. Instantly says it exposes the full V2 API as tools, auto-generated from the API spec, on a hosted server at mcp.instantly.ai, so there is nothing to install beyond your API key.</p>\n<p>Connecting it, per the <a href=\"https://developer.instantly.ai/mcp/quickstart\" target=\"_blank\" rel=\"noopener\">MCP quickstart</a>:</p>\n<ul>\n<li><strong>Claude Desktop:</strong> Settings, Connectors, Add custom connector, with the URL <code>https://mcp.instantly.ai/mcp/YOUR_API_KEY</code>.</li>\n<li><strong>Cursor:</strong> the same URL in <code>~/.cursor/mcp.json</code>.</li>\n<li><strong>Other clients:</strong> the URL <code>https://mcp.instantly.ai/mcp</code> with your key in the Authorization header, which Instantly recommends over putting the key in the URL.</li>\n</ul>\n<p>Our advice before you connect it: create a separate key for the assistant and start it on read scopes. Instantly's own example prompts include \"Pause all active campaigns\", and an assistant with an <code>all:all</code> key can do exactly that on a misread instruction. Widen the scopes once you trust the workflow, and never share an MCP config file that contains the key, which Instantly also warns about.</p>\n\n<h2 id=\"what-we-build\">What we build on the API</h2>\n<p>Four small integrations that pay for themselves quickly:</p>\n<ul>\n<li><strong>Interested reply to CRM.</strong> A lead_interested webhook creates or updates the deal in HubSpot or GoHighLevel and posts the reply to Slack, so a rep answers within minutes instead of whenever they next open Unibox.</li>\n<li><strong>Form fill to campaign.</strong> A website or ad form adds the lead to the right Instantly campaign and list, with verification first.</li>\n<li><strong>Nightly reporting.</strong> Campaign analytics and placement results pulled into a sheet or dashboard for clients, with read-only keys.</li>\n<li><strong>Bounce and account alerts.</strong> email_bounced and account_error events that pause sending when they cross a threshold, before a domain is damaged.</li>\n</ul>\n<p>We build these in n8n; our <a href=\"/blog/n8n-cold-email-automation/\">n8n cold email automation</a> guide shows the pattern. If you would rather have it built, our <a href=\"/ai-automation-agency\">AI automation agency</a> ships a scoped automation from $2,497, live in two to four weeks, or you can <a href=\"/hire-n8n-developer\">hire an n8n developer</a> from our team. The sending side matters as much as the code, so pair any build with clean <a href=\"/email-infrastructure\">email infrastructure</a>. And if you do not have a workspace yet, <a href=\"https://refer.instantly.ai/oovph6ghwnaa\" target=\"_blank\" rel=\"sponsored noopener\">Instantly's free trial (partner link)</a> is the place to start.</p>\n"
+}
