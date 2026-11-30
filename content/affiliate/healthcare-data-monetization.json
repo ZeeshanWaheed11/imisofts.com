@@ -1,0 +1,242 @@
+{
+  "slug": "healthcare-data-monetization",
+  "title": "Healthcare Data Monetization: Consent or Strip 18 Identifiers",
+  "desc": "HIPAA bars selling PHI, with 8 exceptions, without a signed authorization naming payment. Properly de-identified data (18 identifiers out) is outside it.",
+  "date": "2026-11-30",
+  "keywords": "healthcare data monetization, selling health data, hipaa sale of phi, sell patient data, de identified data, deidentified phi, selling de identified patient data, limited data set, data monetization in healthcare",
+  "category": "Guides",
+  "affiliate_url": "",
+  "question": "Can a healthcare company sell patient data or de-identified records under HIPAA?",
+  "qtype": "legal",
+  "cta": "Check if your company's data qualifies",
+  "image": {
+    "style": "v2",
+    "cluster": "AI data licensing",
+    "alt": "Three routes for health data under HIPAA: identifiable records can be sold only with a signed patient authorization that mentions payment, a limited data set is for research, public health or operations only, and de-identified data falls outside the Privacy Rule",
+    "explain": {
+      "layout": "rules",
+      "palette": "ember",
+      "kicker": "45 CFR 164.502 and 164.514",
+      "headline": "Three routes for health data",
+      "subject_icon": "shield",
+      "subject": "HIPAA records",
+      "items": [
+        {
+          "mark": "warn",
+          "label": "Identifiable PHI",
+          "note": "Sale needs a signed authorization naming payment"
+        },
+        {
+          "mark": "no",
+          "label": "Limited data set",
+          "note": "Research, public health or operations only"
+        },
+        {
+          "mark": "yes",
+          "label": "De-identified data",
+          "note": "Outside the Privacy Rule; keep the keys"
+        }
+      ],
+      "footnote": "Source: eCFR, 45 CFR 164.502, 164.508 and 164.514. Not legal advice."
+    },
+    "cover": {
+      "headline": "Selling health data",
+      "number": "18 identifiers",
+      "kicker": "HIPAA Safe Harbor"
+    },
+    "figures": [
+      {
+        "under": "sale-of-phi",
+        "alt": "Steps HIPAA sets for selling identifiable patient data: it counts as a sale when payment is received, a signed authorization is required, and the authorization must state that the disclosure brings payment",
+        "explain": {
+          "layout": "flow",
+          "palette": "sage",
+          "kicker": "45 CFR 164.508",
+          "headline": "Selling identifiable records",
+          "items": [
+            {
+              "icon": "coin",
+              "label": "Payment received",
+              "note": "Direct or indirect"
+            },
+            {
+              "icon": "document",
+              "label": "Authorization",
+              "note": "From the patient"
+            },
+            {
+              "icon": "scale",
+              "label": "States payment",
+              "note": "Must state remuneration"
+            },
+            {
+              "icon": "calendar",
+              "label": "Signed and dated",
+              "note": "Plus expiry date or event"
+            }
+          ],
+          "footnote": "Illustration of the rule's elements, from the regulation text."
+        }
+      },
+      {
+        "under": "de-identified",
+        "alt": "Two HIPAA de-identification methods: expert determination, where an expert finds a very small risk and documents it, and Safe Harbor, which removes 18 listed identifiers",
+        "explain": {
+          "layout": "cards",
+          "palette": "tide",
+          "kicker": "45 CFR 164.514(b)",
+          "headline": "Two ways to de-identify",
+          "items": [
+            {
+              "icon": "person",
+              "label": "Expert determination",
+              "note": "Risk is very small, methods documented",
+              "hot": true
+            },
+            {
+              "icon": "document",
+              "label": "Safe Harbor",
+              "note": "Remove all 18 listed identifiers"
+            },
+            {
+              "icon": "key",
+              "label": "Keys stay home",
+              "note": "Sharing a re-identification code is PHI"
+            }
+          ],
+          "footnote": "HHS: the Privacy Rule does not limit how de-identified data is disclosed."
+        }
+      },
+      {
+        "under": "california",
+        "alt": "California Civil Code 1798.148 requires three provisions in contracts to sell or license de-identified patient information: say it is de-identified patient data, ban re-identification, and bind any third party to the same terms",
+        "explain": {
+          "layout": "rules",
+          "palette": "ember",
+          "kicker": "Cal. Civil Code 1798.148(c)",
+          "headline": "Three required clauses",
+          "subject_icon": "document",
+          "subject": "Sale or license contract",
+          "items": [
+            {
+              "mark": "yes",
+              "label": "Says it is patient data",
+              "note": "Includes de-identified patient information"
+            },
+            {
+              "mark": "no",
+              "label": "No re-identification",
+              "note": "Including attempts, by the buyer"
+            },
+            {
+              "mark": "yes",
+              "label": "Same terms downstream",
+              "note": "Third parties bound by same or stricter terms"
+            }
+          ],
+          "footnote": "Applies since January 1, 2021 where a party is in California."
+        }
+      },
+      {
+        "under": "outside-hipaa",
+        "alt": "FTC amounts in two health data cases in 2023: GoodRx agreed to a $1.5 million civil penalty and BetterHelp was ordered to pay $7.8 million",
+        "explain": {
+          "layout": "compare",
+          "palette": "sage",
+          "kicker": "FTC releases, 2023",
+          "headline": "FTC health data cases",
+          "items": [
+            {
+              "icon": "coin",
+              "label": "GoodRx",
+              "value": "$1.5M",
+              "unit": "civil penalty",
+              "note": "Feb 2023, HBNR first",
+              "num": 1.5
+            },
+            {
+              "icon": "coin",
+              "label": "BetterHelp",
+              "value": "$7.8M",
+              "unit": "order, final",
+              "note": "July 2023",
+              "num": 7.8,
+              "hot": true
+            }
+          ],
+          "footnote": "Both cases concerned sharing health data for advertising."
+        }
+      }
+    ]
+  },
+  "body": "<p><strong>Short answer.</strong> Under HIPAA, a hospital, clinic, health plan or one of their vendors may not sell protected health information, outside eight listed exceptions, unless the patient signs an authorization that says the disclosure will result in payment, under <a href=\"https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-E/section-164.502\">45 CFR 164.502(a)(5)(ii)</a> and <a href=\"https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-E/section-164.508\">164.508(a)(4)</a>. Records that are properly de-identified, either by an expert's determination or by removing all <strong>18 identifiers</strong> HIPAA lists with no actual knowledge that the rest could identify anyone, are no longer protected health information, and HHS says the Privacy Rule <strong>does not limit how they are disclosed</strong>. So for most commercial uses we would expect healthcare data monetization to rely on de-identified data, with contracts that forbid re-identification.</p>\n<p>If you are weighing a deal like that, our <a href=\"/ai-data-licensing\">AI data licensing service</a> page explains what we offer.</p>\n<p>This guide walks through what the HIPAA text says about selling, what does not count as a sale, the middle option of a limited data set, California's contract rule and two FTC cases about health data outside HIPAA. Every rule is sourced from the regulation or the regulator, read on November 30, 2026.</p>\n<h2 id=\"sale-of-phi\">What HIPAA says about selling patient data</h2>\n<p>The rule is short. Section 164.502(a)(5)(ii) says that, except under the authorization rule, \"a covered entity or business associate may not sell protected health information.\"</p>\n<p>A sale is defined broadly. It is any disclosure of protected health information where the covered entity or business associate \"directly or indirectly receives remuneration from or on behalf of the recipient\" in exchange for the information. Cash is not the only form of payment that can count.</p>\n<p>The way out is the patient's own authorization. Section 164.508(a)(4) says a covered entity \"must obtain an authorization for any disclosure of protected health information which is a sale,\" and that the authorization \"must state that the disclosure will result in remuneration to the covered entity.\" A valid authorization also needs, among other things, an expiration date or event and the individual's signature and date.</p>\n<p>For a data deal, that means one signed form per patient whose identifiable record is in the file. For a large archive of past patients, we doubt that is workable, which is why this guide spends most of its time on the other two routes below.</p>\n<p>This is general information, not legal advice.</p>\n<h2 id=\"not-a-sale\">What does not count as a sale under HIPAA</h2>\n<p>The same section lists eight kinds of disclosure that are not a sale, even when money changes hands. Two of them apply only when the payment is a reasonable cost-based fee, and a third limits payment to the work done.</p>\n<table>\n<thead><tr><th>Disclosure</th><th>Condition in 164.502(a)(5)(ii)(B)(2)</th></tr></thead>\n<tbody>\n<tr><td>Public health</td><td>Under 164.512(b) or as a limited data set under 164.514(e)</td></tr>\n<tr><td>Research</td><td>Only payment is a reasonable cost-based fee to prepare and transmit the data</td></tr>\n<tr><td>Treatment and payment</td><td>Under 164.506(a)</td></tr>\n<tr><td>Sale or merger of the covered entity</td><td>The transfer of all or part of the business and related due diligence</td></tr>\n<tr><td>Business associate work</td><td>The only payment is for the work done on the covered entity's behalf</td></tr>\n<tr><td>To the patient</td><td>Requests for access or an accounting of disclosures</td></tr>\n<tr><td>Required by law</td><td>Under 164.512(a)</td></tr>\n<tr><td>Any other permitted purpose</td><td>Only a reasonable cost-based fee, or a fee other law expressly allows</td></tr>\n</tbody>\n</table>\n<p>We do not read any of these as a route to profit from licensing identifiable records to a commercial buyer such as an AI lab, though counsel should confirm for your case. The research exception, in particular, caps the payment at a reasonable cost-based fee for preparing and sending the data.</p>\n<h2 id=\"de-identified\">Why de-identified data sits outside the rule</h2>\n<p>Section 164.502(d)(2) says health information that meets the de-identification standard \"is considered not to be individually identifiable health information,\" and that the Privacy Rule's requirements \"do not apply\" to it. HHS repeats the point in its <a href=\"https://www.hhs.gov/hipaa/for-professionals/special-topics/de-identification/index.html\">de-identification guidance</a>: \"The Privacy Rule does not limit how a covered entity may disclose information that has been de-identified.\"</p>\n<p>There are two ways to get there, both in <a href=\"https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-E/section-164.514\">45 CFR 164.514(b)</a>:</p>\n<ul>\n<li><strong>Expert determination.</strong> A person with appropriate knowledge and experience of statistical and scientific methods finds that \"the risk is very small\" that an anticipated recipient could identify anyone, alone or with other reasonably available information, and documents the methods and results.</li>\n<li><strong>Safe Harbor.</strong> The 18 listed identifiers are removed, ending with \"Any other unique identifying number, characteristic, or code,\" and the covered entity has no actual knowledge that the rest could identify someone. ZIP codes may keep their first three digits only where that area holds more than 20,000 people.</li>\n</ul>\n<p>Our guide to <a href=\"/blog/data-anonymization/\">data anonymization and HIPAA's 18 identifiers</a> covers the techniques in detail. Two limits in the rule matter for a sale:</p>\n<ul>\n<li><strong>Keys stay home.</strong> Disclosing a code or other means \"designed to enable coded or otherwise de-identified information to be re-identified\" is a disclosure of protected health information.</li>\n<li><strong>Re-identified data is PHI again.</strong> If de-identified data is re-identified, the covered entity may use it only as the Privacy Rule allows.</li>\n</ul>\n<p>HHS also notes that the rule does not require an expiration date on an expert determination, though it notes that certain practitioners use time-limited certifications.</p>\n<h2 id=\"limited-data-set\">The limited data set: a middle route with tight limits</h2>\n<p>A limited data set is the third option. It comes with conditions in 164.514(e):</p>\n<ul>\n<li>It may be used or disclosed \"only for the purposes of research, public health, or health care operations.\"</li>\n<li>The covered entity must sign a data use agreement with the recipient.</li>\n<li>In that agreement the recipient promises five things, including not to further disclose the data beyond the agreement and to \"Not identify the information or contact the individuals.\"</li>\n</ul>\n<p>Read together with the sale rule, a limited data set shared for research can carry only a cost-based fee without patient authorization. We read that as ruling it out as a revenue route for licensing to a commercial model builder, though your own counsel should confirm how your use case is classified.</p>\n<h2 id=\"california\">California adds three contract clauses</h2>\n<p>California regulates the contract itself. Under <a href=\"https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&amp;sectionNum=1798.148\">Civil Code 1798.148</a>, a business or other person \"shall not reidentify, or attempt to reidentify\" deidentified patient information as defined in Section 1798.146(a)(4), except for listed purposes such as treatment, public health and research.</p>\n<p>Since January 1, 2021, any contract for the sale or license of that de-identified patient information, where one party resides or does business in California, must include these provisions, or substantially similar ones:</p>\n<ol>\n<li>A statement that the data being sold or licensed includes de-identified patient information.</li>\n<li>A statement that re-identification, and attempted re-identification, by the buyer or licensee is prohibited.</li>\n<li>A requirement that the buyer or licensee may not pass the data to a third party unless that party is bound by the same or stricter restrictions.</li>\n</ol>\n<p>These clauses fit next to the terms in our checklist for an <a href=\"/blog/ai-data-licensing-agreement/\">AI data licensing agreement</a>. HHS makes a similar point about de-identified data: a covered entity may ask the recipient of de-identified data to sign an agreement with clauses \"such as prohibiting re-identification.\"</p>\n<h2 id=\"outside-hipaa\">Health data outside HIPAA: what the FTC has done</h2>\n<p>HIPAA's sale rule binds covered entities and business associates. Separately, the FTC has acted against health apps and online services over how they share health data, including in its first case under the Health Breach Notification Rule.</p>\n<table>\n<thead><tr><th>Company</th><th>Date</th><th>What the FTC announced</th><th>Amount</th></tr></thead>\n<tbody>\n<tr><td>GoodRx</td><td>February 1, 2023</td><td>First action under the Health Breach Notification Rule, over disclosures to Facebook, Google and other companies; proposed order needed court approval</td><td>$1.5 million civil penalty</td></tr>\n<tr><td>BetterHelp</td><td>July 14, 2023</td><td>Final order banning sharing of health data for advertising, after it shared data with third parties such as Facebook and Snapchat</td><td>$7.8 million</td></tr>\n</tbody>\n</table>\n<p>Both cases were about sharing data for advertising, not about licensing data sets. They still show that health companies can face FTC penalties for passing health data to third parties; in BetterHelp's case, after promising to keep it private. Sources: the FTC's <a href=\"https://www.ftc.gov/news-events/news/press-releases/2023/02/ftc-enforcement-action-bar-goodrx-sharing-consumers-sensitive-health-info-advertising\">GoodRx release</a> and <a href=\"https://www.ftc.gov/news-events/news/press-releases/2023/07/ftc-gives-final-approval-order-banning-betterhelp-sharing-sensitive-health-data-advertising\">BetterHelp release</a>.</p>\n<h2 id=\"checklist\">Before you license health data: six checks</h2>\n<ol>\n<li><strong>Know your status.</strong> Confirm whether you are a covered entity, a business associate or neither. That decides which rules apply.</li>\n<li><strong>Pick the route.</strong> Identifiable records need a signed authorization that mentions payment. Otherwise plan for de-identified data.</li>\n<li><strong>Choose the method.</strong> Safe Harbor's 18 identifiers, or an expert determination with documented methods and results.</li>\n<li><strong>Keep the keys.</strong> Never hand over the code that links records back to patients.</li>\n<li><strong>Write the contract.</strong> Add no re-identification, no onward transfer without the same terms and, where California applies, the three required statements.</li>\n<li><strong>Check your promises.</strong> Compare the deal with your privacy policy and patient notices. In the BetterHelp case, the FTC said the company shared data after promising to keep it private.</li>\n</ol>\n<p>This is general information, not legal advice. A healthcare privacy lawyer should review any deal before records leave your systems.</p>\n<h2 id=\"how-imisofts-helps\">How imisofts can help</h2>\n<p>imisofts is a Dubai based agency that builds automation and data work. For data deals we help companies take stock of the records they hold and prepare a clean, documented data set, while the client's own lawyers and privacy experts handle the de-identification sign-off and the contract. To see whether your records could interest a buyer, <a href=\"/ai-data-licensing\">check if your company qualifies</a>. We are not a law firm or a broker, and we do not promise that a buyer will pay or what a deal will be worth.</p>\n<h2 id=\"could-not-verify\">What we could not verify</h2>\n<ul>\n<li>Washington's My Health My Data Act: the state legislature's code pages did not load when we checked, so this guide does not describe its consent rules for selling consumer health data.</li>\n<li>Any California privacy policy disclosure rule for de-identified patient information: the section we opened did not contain it.</li>\n<li>Current HIPAA civil money penalty amounts: we did not open this year's figures, so none are quoted.</li>\n</ul>\n",
+  "key_numbers": {
+    "title": "Key numbers",
+    "rows": [
+      {
+        "label": "HIPAA Safe Harbor identifiers",
+        "value": "18",
+        "note": "45 CFR 164.514(b)(2)"
+      },
+      {
+        "label": "ZIP3 kept only if the area holds more than",
+        "value": "20,000",
+        "note": "people"
+      },
+      {
+        "label": "Disclosures HIPAA says are not a sale",
+        "value": "8",
+        "note": "164.502(a)(5)(ii)(B)(2)"
+      },
+      {
+        "label": "Purposes allowed for a limited data set",
+        "value": "3",
+        "note": "research, public health, operations"
+      },
+      {
+        "label": "California contract clauses required",
+        "value": "3",
+        "note": "since January 1, 2021"
+      },
+      {
+        "label": "GoodRx civil penalty, FTC",
+        "value": "$1.5M",
+        "note": "February 2023"
+      },
+      {
+        "label": "BetterHelp payment, FTC final order",
+        "value": "$7.8M",
+        "note": "July 2023"
+      }
+    ],
+    "source": "eCFR 45 CFR 164.502, 164.508 and 164.514; HHS de-identification guidance; California Civil Code 1798.148; FTC press releases. Read November 30, 2026."
+  },
+  "faqs": [
+    [
+      "Can hospitals sell patient data?",
+      "Not identifiable patient data without permission. HIPAA says a covered entity or business associate may not sell protected health information unless each patient signs an authorization that states the disclosure will result in payment. Properly de-identified data is outside the Privacy Rule."
+    ],
+    [
+      "Is it legal to sell de-identified patient data?",
+      "HHS says the Privacy Rule does not limit how a covered entity discloses properly de-identified information, but sharing a code that can re-identify it counts as disclosing PHI, and state law can add terms. In California, such contracts must say the data includes de-identified patient information, ban re-identification and bar onward transfer on weaker terms."
+    ],
+    [
+      "What counts as a sale of PHI under HIPAA?",
+      "Any disclosure where the covered entity or business associate directly or indirectly receives remuneration from or on behalf of the recipient in exchange for the information. Eight exclusions apply, including treatment, payment and research paid only with a reasonable cost-based fee."
+    ],
+    [
+      "What are the 18 HIPAA identifiers?",
+      "They are the items Safe Harbor requires you to remove, listed as (A) to (R) in 45 CFR 164.514(b)(2), including small geographic units and any other unique identifying number, characteristic or code. ZIP codes may keep three digits only where the area holds more than 20,000 people."
+    ],
+    [
+      "Can a limited data set be sold?",
+      "A limited data set may be used only for research, public health or health care operations, under a data use agreement. For research, the sale rule allows only a reasonable cost-based fee without patient authorization, so we do not read research sharing as a profit route."
+    ],
+    [
+      "Can health apps get in trouble for sharing health data?",
+      "Yes. The FTC has acted against health apps over sharing health data for advertising. GoodRx agreed to a $1.5 million civil penalty in 2023, and BetterHelp was ordered to pay $7.8 million the same year."
+    ]
+  ],
+  "word_count": 1626,
+  "read_time": 7
+}
