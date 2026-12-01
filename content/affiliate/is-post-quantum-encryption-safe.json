@@ -1,0 +1,263 @@
+{
+ "slug": "is-post-quantum-encryption-safe",
+ "title": "Did Anthropic Break Post-Quantum Encryption? ML-KEM Explained",
+ "desc": "Anthropic found a quantum attack on the lattice math behind ML-KEM and ML-DSA, but it needs billions of qubits. Why post-quantum is still safe, what to do.",
+ "date": "2026-12-01",
+ "time": "20:30",
+ "keywords": "anthropic post-quantum encryption, is post-quantum encryption safe, ml-kem broken, anthropic lattice papers, lattice cryptography, ml-dsa, cirg, quantum algorithm lattice, post-quantum migration, kyber",
+ "category": "Guides",
+ "affiliate_url": "",
+ "question": "Did Anthropic really break post-quantum encryption, and is ML-KEM still safe to use?",
+ "qtype": "change",
+ "cta": "Audit your email infrastructure",
+ "offer_box": {
+  "href": "/email-infrastructure"
+ },
+ "image": {
+  "style": "v2",
+  "cluster": "Security explainers",
+  "alt": "Is post-quantum encryption still safe after Anthropic papers: a theoretical quantum attack was published, ML-KEM and ML-DSA are not practically broken, it needs billions of logical qubits, and experts say keep migrating",
+  "explain": {
+   "layout": "rules",
+   "palette": "tide",
+   "kicker": "As of December 1, 2026",
+   "headline": "Is post-quantum still safe?",
+   "subject_icon": "shield",
+   "subject": "ML-KEM",
+   "items": [
+    {
+     "mark": "yes",
+     "label": "New quantum attack published",
+     "note": "Four papers, November 30"
+    },
+    {
+     "mark": "no",
+     "label": "Practical break of ML-KEM",
+     "note": "Not for the standard parameter sets"
+    },
+    {
+     "mark": "warn",
+     "label": "Hardware it needs",
+     "note": "Billions of logical qubits"
+    },
+    {
+     "mark": "yes",
+     "label": "Keep migrating",
+     "note": "CIRG, Cloudflare and outside experts agree"
+    }
+   ],
+   "footnote": "Sources: Anthropic formal-math repository; CIRG statement 1; Cloudflare blog."
+  },
+  "cover": {
+   "headline": "Did AI break post-quantum?",
+   "number": "2^1000+",
+   "kicker": "Lattice papers explained"
+  },
+  "figures": [
+   {
+    "under": "what-anthropic-published",
+    "alt": "Timeline of AI cryptography results in 2026: a HAWK attack in July, an RSA-896 record in September, results shared with reviewers on November 16, and four lattice papers published on November 30",
+    "explain": {
+     "layout": "timeline",
+     "palette": "ember",
+     "kicker": "AI cryptanalysis in 2026",
+     "headline": "How we got here",
+     "items": [
+      {
+       "icon": "warning",
+       "date": "July",
+       "label": "HAWK candidate attacked"
+      },
+      {
+       "icon": "chip",
+       "date": "Sep 19",
+       "label": "RSA-896 record with Claude"
+      },
+      {
+       "icon": "person",
+       "date": "Nov 16",
+       "label": "Results shared with CIRG"
+      },
+      {
+       "icon": "document",
+       "date": "Nov 30",
+       "label": "Four lattice papers out",
+       "hot": true
+      }
+     ],
+     "footnote": "Sources: The Hacker News; Weis RSA-896 write-up; CIRG statement 1."
+    }
+   },
+   {
+    "under": "why-it-is-not-a-real-attack",
+    "alt": "Comparison of quantum scale: today's quantum computers have thousands of qubits, while a straightforward version of the new lattice attack needs at least billions of logical qubits",
+    "explain": {
+     "layout": "compare",
+     "palette": "sage",
+     "kicker": "Quantum hardware gap",
+     "headline": "Qubits needed vs available",
+     "items": [
+      {
+       "icon": "chip",
+       "label": "Quantum computers today",
+       "value": "1,000s",
+       "unit": "qubits",
+       "note": "Cloudflare, Dec 1"
+      },
+      {
+       "icon": "warning",
+       "label": "New lattice attack",
+       "value": "Billions",
+       "unit": "logical qubits",
+       "note": "At least, Cloudflare",
+       "hot": true
+      }
+     ],
+     "footnote": "Source: Cloudflare, Post-quantum cryptography is still safe, December 1, 2026."
+    }
+   },
+   {
+    "under": "what-changes-for-businesses",
+    "alt": "CIRG advice after the lattice papers: keep migrating to post-quantum, use hybrids built on different math, choose the highest security level, and build systems that can swap algorithms",
+    "explain": {
+     "layout": "cards",
+     "palette": "tide",
+     "kicker": "CIRG recommendations",
+     "headline": "What experts advise",
+     "items": [
+      {
+       "icon": "shield",
+       "label": "Keep migrating",
+       "note": "Delay keeps you on RSA longer",
+       "hot": true
+      },
+      {
+       "icon": "key",
+       "label": "Use hybrids",
+       "note": "Mix different kinds of math"
+      },
+      {
+       "icon": "lock",
+       "label": "Highest level",
+       "note": "ML-KEM-768 or 1024 over 512"
+      },
+      {
+       "icon": "chip",
+       "label": "Build for swaps",
+       "note": "Change algorithms by config"
+      }
+     ],
+     "footnote": "Source: Cryptography Incident Review Group, statement 1, November 30, 2026."
+    }
+   },
+   {
+    "under": "what-to-do-this-week",
+    "alt": "Four steps for a business this week: update browsers, phones and servers, ask providers about hybrid post-quantum key exchange, retire 1024-bit RSA keys, and list what encrypts your data",
+    "explain": {
+     "layout": "flow",
+     "palette": "ember",
+     "kicker": "No panic, just steps",
+     "headline": "Four steps this week",
+     "items": [
+      {
+       "icon": "shield",
+       "label": "Update everything",
+       "note": "PQ arrives via updates"
+      },
+      {
+       "icon": "building",
+       "label": "Ask providers",
+       "note": "Hybrid key exchange?"
+      },
+      {
+       "icon": "key",
+       "label": "Retire RSA-1024",
+       "note": "Incl. old DKIM keys"
+      },
+      {
+       "icon": "database",
+       "label": "List your crypto",
+       "note": "Certs, VPNs, backups"
+      }
+     ],
+     "footnote": "Sources: CIRG statement 1; Cloudflare blog."
+    }
+   }
+  ]
+ },
+ "key_numbers": {
+  "title": "Key numbers",
+  "rows": [
+   {
+    "label": "Anthropic lattice papers",
+    "value": "four papers",
+    "note": "Published November 30, 2026"
+   },
+   {
+    "label": "Main theorem statements machine-checked",
+    "value": "132 main statements",
+    "note": "Lean 4, per the repository"
+   },
+   {
+    "label": "Logical qubits the attack needs",
+    "value": "at least billions",
+    "note": "Straightforward implementation, Cloudflare"
+   },
+   {
+    "label": "Size of quantum computers today",
+    "value": "thousands",
+    "note": "Of qubits, Cloudflare"
+   },
+   {
+    "label": "Attack cost vs smallest ML-DSA",
+    "value": "2 to the power of 1,000",
+    "note": "More than this, vs a 2^128 target"
+   },
+   {
+    "label": "Human traffic to Cloudflare that is post-quantum",
+    "value": "73%",
+    "note": "As of December 1, 2026"
+   },
+   {
+    "label": "Cryptographers in CIRG",
+    "value": "21",
+    "note": "Independent review group"
+   },
+   {
+    "label": "Results first shared with reviewers",
+    "value": "November 16",
+    "note": "CIRG statement 1"
+   }
+  ],
+  "source": "Sources: Anthropic formal-math repository; CIRG statement 1; Cloudflare, Post-quantum cryptography is still safe. Checked December 1, 2026."
+ },
+ "faqs": [
+  [
+   "Did Anthropic break post-quantum encryption?",
+   "Not in practice. On November 30, 2026 Anthropic published a quantum algorithm that attacks the lattice math behind ML-KEM and ML-DSA, but its own repository says it is not practical for the standards' parameter sets, and Cloudflare says it would need at least billions of logical qubits."
+  ],
+  [
+   "Is ML-KEM still safe to use?",
+   "No practical attack is known. Anthropic says its algorithms are not practical for the standards' parameter sets, Cloudflare says deployed systems are unaffected, and CIRG and Cloudflare both recommend continuing the move to post-quantum encryption. Choose a higher security level and hybrid key exchange where you can."
+  ],
+  [
+   "What is lattice cryptography?",
+   "It is encryption built on hard problems about huge grids of points in many dimensions, such as finding a short vector or undoing added noise. These problems are believed to be hard even for quantum computers, which is why NIST chose lattice designs for ML-KEM and ML-DSA."
+  ],
+  [
+   "Was this the same as the RSA-2048 rumor?",
+   "No. The rumor claimed an AI lab had cracked RSA-2048, and nobody has shown that. Al Jazeera reports days of unsubstantiated rumours preceded the announcement, and the papers are about lattices, not RSA."
+  ],
+  [
+   "Should my business stop moving to post-quantum encryption?",
+   "No. UC San Diego's Daniele Micciancio says slowing the transition would be the biggest mistake, and Cloudflare notes quantum computers are far more likely to break RSA and elliptic curves first. Keep updating and use hybrid schemes."
+  ],
+  [
+   "Why does this research matter if it is impractical?",
+   "It is a new kind of attack on the math the world is adopting, found by AI. Anthropic said it lowered its long-term confidence in structured lattices, and it follows a July 2026 AI-found attack on the HAWK candidate. It is a reason to build systems that can swap algorithms quickly."
+  ]
+ ],
+ "word_count": 1316,
+ "read_time": 6,
+ "body": "<p><strong>Short answer.</strong> No, not in practice. On <strong>November 30, 2026</strong>, Anthropic published <a href=\"https://github.com/anthropics/formal-math/tree/main/lattices\">four papers on lattice cryptography</a>, found by an internal Claude model, including a quantum algorithm that attacks the math behind ML-KEM and ML-DSA, the post-quantum standards NIST finalized in 2024. Anthropic's own repository says the algorithms \"are not practical for the parameter sets of ML-KEM and ML-DSA.\" Cloudflare says a straightforward version would need <strong>at least billions of logical qubits</strong>, while today's quantum computers have on the order of thousands. No practical attack on post-quantum encryption is known, so it remains the right choice, and CIRG and Cloudflare both say to keep rolling it out.</p>\n<p>So the headline \"Anthropic unveils method to theoretically break post-quantum encryption\" is accurate, but the word that matters is <em>theoretically</em>. This guide explains what was found, why it is not a working attack, why it still matters, and what a business should do about it.</p>\n<h2 id=\"what-anthropic-published\">What Anthropic published on November 30</h2>\n<p>Anthropic <a href=\"https://x.com/AnthropicAI/status/2127538548119339339\">announced on X</a> that it had released a set of theoretical papers on lattice cryptography. The <a href=\"https://github.com/anthropics/formal-math/tree/main/lattices\">repository</a> holds four papers and a Lean 4 formalization, machine-checked proofs of <strong>132 main statements</strong>. It says the results \"were discovered by an internal research Claude model,\" and the formalization was written by AI models.</p>\n<p>The headline paper is titled \"Galactic quasi-polynomial quantum algorithms for integral and module lattices.\" In plain terms: it gives a quantum computer a faster-than-expected shortcut on certain \"module lattice\" problems, including versions of Module-LWE, the hard problem ML-KEM rests on. The other three papers prove reductions between lattice problems, and one builds a new encryption scheme.</p>\n<p>According to the <a href=\"https://cirg.org/statements/1/\">Cryptography Incident Review Group</a> (CIRG), a group of 21 cryptographers serving in a personal capacity, Anthropic shared the results privately with several of its members on <strong>November 16</strong>. <a href=\"https://www.yahoo.com/news/politics/articles/anthropic-sends-warning-shot-cracks-013202902.html\">Politico</a> reports Anthropic also shared them with the US government. Days of unsubstantiated rumours that AI had cracked RSA-2048 preceded the announcement. We covered that separately in <a href=\"/blog/did-ai-crack-rsa-2048/\">Did AI crack RSA-2048?</a></p>\n<h2 id=\"post-quantum-encryption-explained\">Post-quantum encryption in plain English</h2>\n<p>Today's internet locks, RSA and elliptic curves, are safe against ordinary computers but would fall to a large enough quantum computer. Post-quantum encryption is the replacement: new locks built on math problems that are believed to be hard even for quantum machines.</p>\n<p>The main ones are built on <strong>lattices</strong>, which you can picture as a huge grid of points in hundreds of dimensions. Finding a short path through that grid when the starting point has been nudged with random noise is extremely hard. NIST turned two lattice designs into standards in August 2024:</p>\n<ul><li><strong>ML-KEM</strong> (FIPS 203, formerly CRYSTALS-Kyber) sets up the secret key for an encrypted connection. Chrome and Cloudflare already use it, mixed with classic elliptic curves, and Signal adopted its forerunner, Kyber, in 2023 and has since added ML-KEM.</li><li><strong>ML-DSA</strong> (FIPS 204, formerly CRYSTALS-Dilithium) creates digital signatures that prove a website, file or message is genuine.</li></ul>\n<p>Cloudflare says <strong>73% of human traffic</strong> to its network is already post-quantum encrypted, so this is not a lab curiosity. It is protecting a large share of the web right now.</p>\n<h2 id=\"why-it-is-not-a-real-attack\">Why it is not a working attack</h2>\n<p>Three separate limits keep the result on paper:</p>\n<ul><li><strong>It needs a quantum computer nobody has.</strong> <a href=\"https://blog.cloudflare.com/pq-is-still-safe/\">Cloudflare's analysis</a> puts a straightforward implementation at at least billions of logical qubits. Today's machines have thousands of physical qubits, and many physical qubits are needed for each logical one.</li><li><strong>It is slower than what we already had.</strong> CIRG says that against ML-KEM and ML-DSA the attack needs vastly more computation than the best attacks already known, which are themselves out of reach. Cloudflare estimates more than 2 to the power of 1,000 operations against the smallest ML-DSA, whose target is 2 to the power of 128.</li><li><strong>It speeds up the wrong dial.</strong> The shortcut grows stronger as one size setting (the \"degree,\" fixed at 256 in the standards) grows. ML-KEM and ML-DSA add security by turning a different dial, the \"rank.\" So the asymptotic gain does not land where the standards actually live.</li></ul>\n<p>That is why CIRG describes the attack's scale as \"galactic,\" and why the University of Michigan's Chris Peikert told <a href=\"https://www.aljazeera.com/economy/2026/12/1/anthropic-unveils-algorithm-that-could-theoretically-break-post-quantum-enc\">Al Jazeera</a> breaking the standards this way would need a galaxy-sized, perfectly efficient computer.</p>\n<h2 id=\"why-it-still-matters\">Why it still matters</h2>\n<p>If it is impractical, why the headlines? Because it is a new kind of crack in a type of math the world is betting on. <a href=\"https://www.aljazeera.com/economy/2026/12/1/anthropic-unveils-algorithm-that-could-theoretically-break-post-quantum-enc\">Anthropic said</a> it still counts ML-KEM and ML-DSA among the strongest encryption available, but the results lowered its long-term confidence in structured lattices. It called them a limited signal that weaknesses could be found in the future. Jack Cable, a former CISA adviser, told Politico it should serve as a warning shot.</p>\n<p>There is also a pattern. In July 2026, Anthropic's Claude Mythos Preview found a key-recovery attack on HAWK-256, a challenge parameter of the <a href=\"https://thehackernews.com/2026/07/claude-ai-just-cracked-post-quantum.html\">HAWK</a> lattice signature candidate, and its designers withdrew it from NIST's additional signature process. Then in September an Anthropic engineer factored a record 896-bit RSA number with Claude. AI is now doing serious cryptanalysis.</p>\n<p>Peikert put the shift simply: AI models are \"clearly very, very capable.\" UC San Diego's Daniele Micciancio called the findings a significant scientific discovery, with no imminent threat.</p>\n<h2 id=\"what-changes-for-businesses\">What changes for a business</h2>\n<p>For a typical business, the answer is: nothing urgent, and keep going. CIRG, Cloudflare and outside experts agree on that. Micciancio told Al Jazeera that people should not panic or delay upgrading, and that slowing the move to post-quantum encryption would be the biggest mistake organisations could make right now.</p>\n<p>The reason is the bigger, nearer risk. Cloudflare says quantum computers are far more likely to break RSA and elliptic curves before lattices, and that today's machines need roughly a 10x to 100x scale-up to break that classic cryptography. Pausing the upgrade would leave you on the older locks for longer.</p>\n<p>CIRG's practical advice, in plain terms:</p>\n<ul><li><strong>Keep migrating to post-quantum.</strong> Use software and providers that already offer it.</li><li><strong>Use hybrids.</strong> Combine a post-quantum scheme with a classic one, ideally built on different math, so one failure does not break the connection.</li><li><strong>Pick the highest security level you can afford</strong>, for example ML-KEM-768 or ML-KEM-1024 over ML-KEM-512.</li><li><strong>Build for swaps.</strong> Make it easy to change algorithms by configuration, not by rewriting systems.</li></ul>\n<p>NIST already has backups on different math: SLH-DSA (FIPS 205), a hash-based signature, and HQC, a code-based backup for ML-KEM selected in March 2025. CIRG wants more of these standardized.</p>\n<h2 id=\"what-to-do-this-week\">What to do this week</h2>\n<p>If you run a small or mid-size business, here is a short, sane list:</p>\n<ul><li><strong>Update everything.</strong> Browsers, phones, servers and VPNs get post-quantum support through updates. This is the single biggest step.</li><li><strong>Ask your hosting and SaaS providers</strong> whether they support hybrid post-quantum key exchange (often listed as X25519MLKEM768).</li><li><strong>Retire weak classic keys.</strong> The quantum threat to RSA is nearer than the threat to lattices, so 1024-bit RSA keys, including old DKIM email keys, should go first. Our <a href=\"/blog/did-ai-crack-rsa-2048/\">RSA-2048 explainer</a> covers how.</li><li><strong>Make a list of what encrypts your data</strong>: certificates, VPNs, signing keys, backups. You cannot swap what you have not found.</li><li><strong>Ignore panic sellers.</strong> Nothing published on November 30 means your current post-quantum protection stopped working.</li></ul>\n<p>If your sending domains, DKIM keys or outbound infrastructure need an audit as part of this, <a href=\"/email-infrastructure\">talk to us about your email infrastructure</a>.</p>\n<h2 id=\"bottom-line\">Bottom line</h2>\n<p>Anthropic's Claude found a real, machine-checked mathematical result: a quantum shortcut on the lattice problems behind ML-KEM and ML-DSA. It is far too costly to use, it needs a quantum computer billions of logical qubits big, and it is slower than attacks we already knew about. Nothing published breaks the encryption on your connections today. The lesson for everyone else is to keep upgrading, use hybrids, and build systems that can change algorithms quickly, because AI is now producing serious cryptanalysis of its own.</p>"
+}
