@@ -1,0 +1,289 @@
+{
+ "slug": "did-ai-crack-rsa-2048",
+ "title": "Did AI Crack RSA-2048? What Really Happened and What to Do",
+ "desc": "No AI lab has cracked RSA-2048. The record is 896 bits, and the Nov 30 Anthropic papers were about lattices, not RSA. What it means and what to do now.",
+ "date": "2026-12-01",
+ "time": "10:45",
+ "keywords": "rsa-2048 cracked, did ai crack rsa-2048, is rsa-2048 broken, rsa-896, elon musk rsa-2048, anthropic lattice papers, ml-kem, post-quantum encryption, dkim key length, rsa-1024",
+ "category": "Guides",
+ "affiliate_url": "",
+ "question": "Has an AI lab really cracked RSA-2048, and do you need to do anything?",
+ "qtype": "change",
+ "cta": "Check your DKIM keys with us",
+ "offer_box": {
+  "href": "/email-infrastructure"
+ },
+ "image": {
+  "style": "v2",
+  "cluster": "Security explainers",
+  "alt": "Is RSA-2048 broken: no public break of RSA-2048, an 896-bit RSA number factored with AI help in September 2026, the November 30 Anthropic papers are about lattices not RSA, and no practical break of ML-KEM",
+  "explain": {
+   "layout": "rules",
+   "palette": "tide",
+   "kicker": "As of December 1, 2026",
+   "headline": "Has AI cracked RSA-2048?",
+   "subject_icon": "lock",
+   "subject": "RSA-2048",
+   "items": [
+    {
+     "mark": "no",
+     "label": "RSA-2048 broken in public",
+     "note": "No factors, paper or code published"
+    },
+    {
+     "mark": "yes",
+     "label": "RSA-896 factored with AI help",
+     "note": "September 19, 2026, 896 bits"
+    },
+    {
+     "mark": "no",
+     "label": "Nov 30 papers about RSA",
+     "note": "They cover lattice problems"
+    },
+    {
+     "mark": "warn",
+     "label": "RSA-1024 keys",
+     "note": "Within reach of large GPU fleets"
+    }
+   ],
+   "footnote": "Sources: Weis RSA-896 write-up; Anthropic formal-math repository; CIRG statement 1."
+  },
+  "cover": {
+   "headline": "Did AI crack RSA-2048?",
+   "number": "896 bits",
+   "kicker": "Encryption rumor checked"
+  },
+  "figures": [
+   {
+    "under": "what-the-rumor-said",
+    "alt": "Timeline of the RSA-2048 rumor: RSA-896 factored on September 19, the rumor posted on November 26, Musk replies on November 29, and Anthropic publishes lattice papers on November 30",
+    "explain": {
+     "layout": "timeline",
+     "palette": "ember",
+     "kicker": "How the rumor unfolded",
+     "headline": "From record to rumor",
+     "items": [
+      {
+       "icon": "chip",
+       "date": "Sep 19",
+       "label": "RSA-896 factored with Claude"
+      },
+      {
+       "icon": "warning",
+       "date": "Nov 26",
+       "label": "Rumor posted on X"
+      },
+      {
+       "icon": "person",
+       "date": "Nov 29",
+       "label": "Musk replies",
+       "hot": true
+      },
+      {
+       "icon": "shield",
+       "date": "Nov 30",
+       "label": "BSI review, lattice papers"
+      }
+     ],
+     "footnote": "All dates 2026. Sources: posts on X, Reuters, Anthropic repository."
+    }
+   },
+   {
+    "under": "what-ai-has-actually-factored",
+    "alt": "Bar comparison of RSA numbers by size: RSA-250 at 829 bits factored in 2020, RSA-260 at 862 bits and RSA-896 at 896 bits factored in September 2026, and RSA-2048 at 2,048 bits not factored",
+    "explain": {
+     "layout": "compare",
+     "palette": "sage",
+     "kicker": "Public factoring records",
+     "headline": "How close is RSA-2048?",
+     "items": [
+      {
+       "icon": "building",
+       "label": "RSA-250",
+       "value": "829",
+       "unit": "bits",
+       "note": "February 2020",
+       "num": 829
+      },
+      {
+       "icon": "ai",
+       "label": "RSA-260",
+       "value": "862",
+       "unit": "bits",
+       "note": "Sep 3, 2026, Devin",
+       "num": 862
+      },
+      {
+       "icon": "ai",
+       "label": "RSA-896",
+       "value": "896",
+       "unit": "bits",
+       "note": "Sep 19, 2026, Claude",
+       "num": 896
+      },
+      {
+       "icon": "lock",
+       "label": "RSA-2048",
+       "value": "2,048",
+       "unit": "bits",
+       "note": "Not factored",
+       "num": 2048,
+       "hot": true
+      }
+     ],
+     "footnote": "Sources: Wikipedia; Cognition RSA-260 post; Weis RSA-896 write-up."
+    }
+   },
+   {
+    "under": "if-rsa-2048-ever-fell",
+    "alt": "What a break of RSA-2048 would and would not touch: website certificates and signatures would be exposed, while Bitcoin wallets, Signal and WhatsApp chats and AES encrypted files do not rely on RSA",
+    "explain": {
+     "layout": "cards",
+     "palette": "tide",
+     "kicker": "If RSA-2048 ever fell",
+     "headline": "What would and would not break",
+     "items": [
+      {
+       "icon": "globe",
+       "label": "Site certificates",
+       "note": "Impersonation risk",
+       "hot": true
+      },
+      {
+       "icon": "document",
+       "label": "Signed software",
+       "note": "Fake updates possible",
+       "hot": true
+      },
+      {
+       "icon": "coin",
+       "label": "Bitcoin wallets",
+       "note": "Elliptic curves, not RSA"
+      },
+      {
+       "icon": "envelope",
+       "label": "Signal, WhatsApp",
+       "note": "Signal adds post-quantum Kyber"
+      },
+      {
+       "icon": "lock",
+       "label": "AES files, vaults",
+       "note": "Symmetric, not RSA"
+      }
+     ],
+     "footnote": "Elliptic curves face the same quantum deadline as RSA (NIST IR 8547)."
+    }
+   },
+   {
+    "under": "what-to-do-now",
+    "alt": "Four calm steps after the RSA-2048 rumor: check your DKIM key length, move SSH keys to Ed25519, retire 1024-bit keys, and keep browsers, phones and servers updated",
+    "explain": {
+     "layout": "flow",
+     "palette": "ember",
+     "kicker": "No emergency, just hygiene",
+     "headline": "Four steps worth doing",
+     "items": [
+      {
+       "icon": "envelope",
+       "label": "Check DKIM length",
+       "note": "1024 bits? Rotate to 2048",
+       "badge": "Email"
+      },
+      {
+       "icon": "key",
+       "label": "SSH to Ed25519",
+       "note": "Shorter, faster keys",
+       "badge": "Admins"
+      },
+      {
+       "icon": "warning",
+       "label": "Retire 1024-bit",
+       "note": "Certs, VPN, signing keys"
+      },
+      {
+       "icon": "shield",
+       "label": "Keep updating",
+       "note": "Post-quantum comes via updates"
+      }
+     ],
+     "footnote": "Sources: RFC 8301; Weis RSA-896 write-up; CIRG statement 1."
+    }
+   }
+  ]
+ },
+ "key_numbers": {
+  "title": "Key numbers",
+  "rows": [
+   {
+    "label": "Largest RSA number factored in public",
+    "value": "896 bits",
+    "note": "RSA-896, September 19, 2026"
+   },
+   {
+    "label": "Gap to a 2048-bit key",
+    "value": "1,152 bits",
+    "note": "2,048 minus 896"
+   },
+   {
+    "label": "Compute used for RSA-896",
+    "value": "30 GPU-years",
+    "note": "Up to 2,048 GPUs, about 10 days"
+   },
+   {
+    "label": "Extra work for RSA-2048 vs RSA-896",
+    "value": "35 billion times",
+    "note": "Post Quantum estimate"
+   },
+   {
+    "label": "Cryptographers in the review group (CIRG)",
+    "value": "21",
+    "note": "Includes Dan Boneh, Matthew Green"
+   },
+   {
+    "label": "Anthropic lattice papers, November 30",
+    "value": "four papers",
+    "note": "Not about RSA"
+   },
+   {
+    "label": "Qubits to factor RSA-2048 (2025 estimate)",
+    "value": "under one million",
+    "note": "Gidney, Google, under a week"
+   },
+   {
+    "label": "NIST deprecates RSA and elliptic curves",
+    "value": "after 2030",
+    "note": "Disallowed after 2035, NIST IR 8547"
+   }
+  ],
+  "source": "Sources: Stephen Weis, RSA-896 write-up; Post Quantum; CIRG statement 1; Anthropic formal-math repository; arXiv 2505.15917; NIST IR 8547. Checked December 1, 2026."
+ },
+ "faqs": [
+  [
+   "Has RSA-2048 been cracked by AI?",
+   "No. As of December 1, 2026 nobody has published a way to factor a properly generated 2048-bit RSA key, or the factors of one. The largest RSA number factored in public is RSA-896, 896 bits, factored on September 19, 2026 with help from Claude, and its author says it does not affect deployed RSA-2048 keys."
+  ],
+  [
+   "What did Elon Musk say about RSA-2048?",
+   "On November 29, 2026 he replied to a post about the rumor with \"I've heard this from a few people.\" He named no lab, no source and no evidence, and no AI company has claimed an RSA-2048 break."
+  ],
+  [
+   "What did Anthropic announce on November 30, 2026?",
+   "Four papers on lattice problems, with machine-checked proofs, describing a quantum algorithm against the math behind the post-quantum standards ML-KEM and ML-DSA. They are not about RSA, and Anthropic's repository says the algorithms are not practical for the standards' parameter sets."
+  ],
+  [
+   "Is my bank account or crypto wallet at risk?",
+   "Not from this rumor. Banks still use the same encryption as before, and Bitcoin and Ethereum sign with elliptic curves, not RSA. Coinbase said on November 28 that it sees no immediate, practical threat. Keep your apps updated and use strong two-factor sign-in as usual."
+  ],
+  [
+   "How far is 896 bits from 2048 bits?",
+   "It is 1,152 bits short, and difficulty grows far faster than bit count. Post Quantum estimates RSA-2048 needs about 35 billion times the work of RSA-896."
+  ],
+  [
+   "Should I change my DKIM or SSH keys?",
+   "If your DKIM key is 1024-bit RSA, rotate it to 2048 bits: RFC 8301 recommends at least 2048, and RSA-1024 is now within reach of large GPU fleets. For SSH, Ed25519 keys are a sensible upgrade. Neither step is an emergency."
+  ]
+ ],
+ "word_count": 1797,
+ "read_time": 8,
+ "body": "<p><strong>Short answer.</strong> No. As of December 1, 2026, nobody has published a way to factor a properly generated 2048-bit RSA key, or the factors of one. The rumor that a frontier AI lab \"cracked RSA-2048\" spread on X from November 26 and took off when Elon Musk replied on November 29 that he had heard it \"from a few people.\" The biggest RSA number ever factored in public is <strong>896 bits</strong> (RSA-896, September 19, 2026, done with help from Claude), which is <strong>1,152 bits short</strong> of a 2048-bit key. And when Anthropic did publish cryptography results on <strong>November 30</strong>, they were about the lattice math behind the new post-quantum standards, not RSA, and its own repository says the algorithms are not practical for those standards' parameter sets.</p>\n<p>Nothing public suggests the locks on your bank, your email or your browser padlock have been picked. This guide explains the rumor in plain English, what AI has really done to RSA, what the November 30 papers say, and the few things worth doing anyway. One of them matters for anyone who sends email from their own domain.</p>\n<h2 id=\"what-the-rumor-said\">What the rumor said, and who said it</h2>\n<p>On November 26, app developer Franz Bruckhoff <a href=\"https://x.com/franzbruckhoff/status/2125947141730251005\">posted on X</a> that there were rumors one of the frontier labs had cracked 2048-bit RSA. Two days later he <a href=\"https://x.com/franzbruckhoff/status/2126472666718613584\">posted again</a> that the rumors were still going, with a list of ten \"just in case\" steps, starting with replacing RSA SSH keys with Ed25519 and preferring TLS 1.3 with ECDSA certificates. He named no lab and showed no evidence.</p>\n<p>On Sunday, November 29, Elon Musk <a href=\"https://x.com/elonmusk/status/2127095392907248028\">replied</a>: \"I've heard this from a few people.\" He named no lab, no source and no result either. That reply pushed the story much further, though the Guardian had already reported the rumor on November 28.</p>\n<p>The pushback came fast. A group of 21 cryptographers, the Cryptography Incident Review Group (CIRG), including Dan Boneh and Matthew Green, had just been announced to review claims like this. One member, MIT's Vinod Vaikuntanathan, <a href=\"https://x.com/Vinod_MIT/status/2127039884200468856\">wrote on November 29</a> that some of the speculation about AI labs breaking cryptography was \"blown up\" and some \"flat out wrong.\" On Monday, November 30, Germany's federal cyber agency, the BSI, <a href=\"https://www.channelnewsasia.com/business/german-cybersecurity-agency-examines-claim-rsa-2048-encryption-was-cracked-6593351\">told Reuters</a> its cryptography experts were reviewing the claim, the first public reaction from a government cyber agency. Three sources told Reuters the same day that an upcoming Anthropic announcement concerned post-quantum encryption, not RSA-2048.</p>\n<h2 id=\"rsa-2048-in-plain-english\">RSA-2048 in plain English</h2>\n<p>Think of RSA-2048 as a heavy-duty padlock that has guarded everyday digital life for decades. Anyone can snap it shut (encrypt, or check a signature) using a public number. Only the owner can open it, because opening it means knowing the two secret prime numbers that were multiplied together to make that public number. Multiplying two primes takes a computer a split second. Working backwards from a 617-digit product to the two primes is the hard part, and with the best known method on ordinary computers it is out of reach for any machine that exists.</p>\n<p>RSA shows up in four places most people touch every day:</p>\n<ul><li><strong>The padlock icon in your browser.</strong> Many website certificates are RSA keys that prove the site is really who it says it is.</li><li><strong>Server logins over SSH.</strong> Developers and admins often log in with RSA key pairs.</li><li><strong>Digital signatures.</strong> Software updates, PDFs and contracts are often signed with RSA so you can tell they are genuine and untouched.</li><li><strong>Email sender checks.</strong> Domains that sign outgoing mail with DKIM almost always use an RSA key, so inboxes can confirm the mail really came from you. We set these up every week in our <a href=\"/email-infrastructure\">email infrastructure</a> work.</li></ul>\n<h2 id=\"what-ai-has-actually-factored\">What AI has actually factored so far</h2>\n<p>Here is the part of the rumor that is real. AI coding agents have pushed the public factoring record forward twice this year, after it had sat still since 2020:</p>\n<table><thead><tr><th>Number</th><th>Size</th><th>Date</th><th>Who and how</th></tr></thead><tbody><tr><td>RSA-250</td><td>829 bits</td><td>February 2020</td><td>Academic team, classical number field sieve</td></tr><tr><td>RSA-260</td><td>862 bits</td><td>September 3, 2026</td><td>Eric Lu of Cognition, using <a href=\"https://cognition.com/blog/factoring-rsa-260\">Devin agents</a></td></tr><tr><td>RSA-896</td><td>896 bits</td><td>September 19, 2026</td><td>Stephen Weis of Anthropic, with Claude</td></tr><tr><td>RSA-2048</td><td>2,048 bits</td><td>Not factored</td><td>Nobody, in public</td></tr></tbody></table>\n<p>Sources: <a href=\"https://en.wikipedia.org/wiki/Integer_factorization_records\">Integer factorization records</a> (RSA-250), <a href=\"https://cognition.com/blog/factoring-rsa-260\">Cognition</a> (RSA-260) and <a href=\"https://saweis.net/posts/rsa-896.html\">Weis's RSA-896 write-up</a>.</p>\n<p>In <a href=\"https://saweis.net/posts/rsa-896.html\">his write-up</a>, Weis explains that Claude ported the open-source CADO-NFS factoring software to GPUs and ran it on up to 2,048 GPUs during idle time between other jobs, for about 10 days and roughly <strong>30 GPU-years</strong> of compute. He is blunt about the limits: \"It does not impact the security of deployed RSA-2048 keys.\" Neither record came from new mathematics. The AI agents did the engineering, turning existing factoring software into fast GPU code.</p>\n<p>The gap to 2,048 bits is not a short hop. The work needed grows far faster than the bit count: Post Quantum estimates RSA-2048 needs about <strong>35 billion times</strong> the work of RSA-896, and at the same efficiency 2,048 GPUs running nonstop would need roughly 510 million years.</p>\n<p>Weis did flag one real lesson, about smaller keys: the result shows <strong>RSA-1024</strong> keys are vulnerable to many actors with data-center fleets of GPUs. That is the line worth acting on, and we come back to it below.</p>\n<h2 id=\"what-anthropic-announced\">What Anthropic announced on November 30</h2>\n<p>On November 30, Anthropic published <a href=\"https://github.com/anthropics/formal-math/tree/main/lattices\">four papers on lattice problems</a> with machine-checked Lean 4 proofs. Its repository says the results \"were discovered by an internal research Claude model.\" The main paper describes a quantum algorithm that attacks certain module-lattice problems, the math under ML-KEM and ML-DSA, the post-quantum standards NIST finalized in 2024 to replace RSA and elliptic curves.</p>\n<p>Three things matter for a non-specialist:</p>\n<ul><li><strong>It is not about RSA.</strong> The papers concern lattices. CIRG's <a href=\"https://cirg.org/statements/1/\">first statement</a> on them does not mention RSA at all.</li><li><strong>It is not a practical break.</strong> The repository says the algorithms \"are not practical for the parameter sets of ML-KEM and ML-DSA.\" CIRG calls the attack's scale \"galactic\": it needs a large quantum computer and vastly more computation than the best attacks already known.</li><li><strong>It is still a signal.</strong> <a href=\"https://www.aljazeera.com/economy/2026/12/1/anthropic-unveils-algorithm-that-could-theoretically-break-post-quantum-enc\">Al Jazeera reports</a> Anthropic still counts ML-KEM and ML-DSA among the strongest encryption available, but says the results lowered its long-term confidence in structured lattices. UC San Diego's Daniele Micciancio told the outlet people should not panic or delay upgrading.</li></ul>\n<p>One possible source of the chatter: according to CIRG, Anthropic shared these results privately with several of its members on November 16, ten days before the rumor appeared, though nobody has confirmed a link.</p>\n<h2 id=\"if-rsa-2048-ever-fell\">If RSA-2048 ever did fall, what would break</h2>\n<p>It is worth knowing the answer even though it has not happened, because it tells you what to protect first. A real break of RSA-2048 would let an attacker:</p>\n<ul><li><strong>Impersonate websites and people</strong> by forging the certificates and signatures that RSA keys vouch for.</li><li><strong>Fake software updates and signed documents</strong> that look genuine.</li><li><strong>Read data that was encrypted straight to an RSA key</strong>, such as old PGP email or servers that still use the retired RSA key exchange. Data recorded today could be opened later.</li></ul>\n<p>It would <strong>not</strong> directly expose:</p>\n<ul><li><strong>Bitcoin and Ethereum wallets.</strong> They sign with elliptic curves, not RSA. Coinbase <a href=\"https://www.coinbase.com/blog/ai-and-cryptography-what-we-know-and-how-we-protect-client-assets\">wrote on November 28</a> that it does not see an AI breakthrough posing an immediate and practical threat to client assets.</li><li><strong>Signal and WhatsApp chats.</strong> Both use elliptic-curve keys, and Signal also adds post-quantum protection (Kyber, the forerunner of ML-KEM) through its <a href=\"https://signal.org/docs/specifications/pqxdh/\">PQXDH protocol</a>.</li><li><strong>AES-encrypted files,</strong> such as password vaults and encrypted disks, which use a different, symmetric kind of lock.</li><li><strong>Recorded TLS 1.3 browsing sessions.</strong> TLS 1.3 sets up each session with a fresh, temporary key exchange (usually elliptic-curve), so cracking a site's RSA certificate later would allow impersonation, not decryption of past traffic.</li></ul>\n<p>One honest caveat: elliptic curves are not safe forever either. A large enough quantum computer breaks them as well as RSA, which is why the real deadline below covers both.</p>\n<h2 id=\"what-to-do-now\">What to do now, without panicking</h2>\n<p>None of this calls for an emergency. These steps are good practice whatever the rumor turns out to be, and most take minutes:</p>\n<ul><li><strong>Check your DKIM key length.</strong> If your sending domain still signs with a 1024-bit RSA DKIM key, rotate it to 2048 bits. <a href=\"https://www.rfc-editor.org/rfc/rfc8301\">RFC 8301</a> already says signers should use at least 2048-bit keys, and RSA-1024 is the size Weis says GPU fleets can now reach. Our <a href=\"/blog/spf-dkim-dmarc-cold-email-setup\">SPF, DKIM and DMARC setup guide</a> shows how to check and rotate. <a href=\"https://www.rfc-editor.org/rfc/rfc8463\">RFC 8463</a> adds Ed25519 for DKIM, but not every inbox checks it yet, so a 2048-bit RSA key stays the practical default.</li><li><strong>Move SSH keys to Ed25519.</strong> It is faster and shorter than RSA, and every current OpenSSH supports it. This was Bruckhoff's first tip and it is sensible regardless.</li><li><strong>Retire anything at 1024 bits</strong>: old certificates, VPN keys, signing keys on legacy systems.</li><li><strong>Keep browsers, phones and servers updated.</strong> Chrome and Cloudflare already use a hybrid of elliptic curves and ML-KEM for key exchange, so updating is how most people get post-quantum protection.</li><li><strong>Prefer Signal for sensitive chats.</strong> It already layers post-quantum protection on top of its classic keys.</li><li><strong>Ignore anyone selling panic.</strong> A credible claim would come with proof: the two prime factors of a known 2048-bit key, which anyone can check by multiplying them.</li></ul>\n<h2 id=\"the-real-deadline-is-quantum\">The real deadline is quantum, not AI</h2>\n<p>RSA-2048 does have an expiry date, and it was set long before this rumor. Google's Craig Gidney estimated in May 2025 that a quantum computer with <a href=\"https://arxiv.org/abs/2505.15917\">under one million noisy qubits</a> could factor a 2048-bit RSA key in under a week, down from 20 million qubits in his 2019 estimate. No such machine exists yet.</p>\n<p>Governments are not waiting. In its final transition report, <a href=\"https://labs.cloudsecurityalliance.org/research/csa-research-note-nist-ir8547-pqc-transition-20261030-csa-st/\">NIST IR 8547</a>, NIST deprecates RSA and elliptic-curve public-key algorithms <strong>after 2030</strong> and disallows them under its standards <strong>after 2035</strong>. CIRG's advice after the November 30 papers points the same way: keep moving to post-quantum cryptography, use hybrids that mix different kinds of math, and build systems that can swap algorithms quickly.</p>\n<h2 id=\"bottom-line\">Bottom line for non-techies</h2>\n<p>Right now this is gossip in tech circles, not a confirmed breakthrough. The verified facts are an 896-bit record, a theoretical result about post-quantum lattices that its own authors call impractical, and a 2030 to 2035 government timeline that was already in place. If real proof ever appears, it will be a published pair of prime factors, and every major company will move fast. Until then, update your devices, retire 1024-bit keys, and treat the rest as noise worth watching but not panicking over.</p>\n<p>If your outbound email still signs with an old 1024-bit DKIM key, or you are not sure, <a href=\"/email-infrastructure\">talk to us about your email infrastructure</a>. We audit and rotate keys as part of every setup.</p>"
+}
