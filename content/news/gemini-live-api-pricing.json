@@ -1,0 +1,254 @@
+{
+  "slug": "gemini-live-api-pricing",
+  "title": "Gemini Live API Pricing: Gemini 4 Live at $42 per 1,000 Calls",
+  "desc": "Gemini 4 Live keeps Gemini 3.8 Live prices: audio in $0.005 a minute, out $0.018. We work out $42 per 1,000 three-minute calls and what each rate tier allows.",
+  "keywords": "gemini live api pricing, gemini live api, gemini 4 live, gemini-4-live, gemini 4 live pricing, gemini live api rate limits, gemini 3.8 live pricing, ai voice agent cost",
+  "date": "2026-12-03",
+  "read_time": 4,
+  "word_count": 839,
+  "cta": "Want an AI voice agent built on the right model?",
+  "beat": "outbound-tools",
+  "question": "What does the Gemini Live API cost per call with Gemini 4 Live?",
+  "qtype": "cost",
+  "news_test": {
+    "source_published": "2026-12-02",
+    "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
+    "edge_type": "worked cost",
+    "edge": "A model cost of $42 per 1,000 three-minute outbound calls on Gemini 4 Live, worked from Google's per-minute audio rates, plus a Tier 1 and Tier 2 concurrency estimate."
+  },
+  "body": "<p><strong>December 3, 2026.</strong> Google released Gemini 4 Live (<code>gemini-4-live</code>) on the Gemini Live API on December 2, 2026, and kept its token prices the same as Gemini 3.8 Live: audio in at $3.00 per 1M tokens, or $0.005 a minute, and audio out at $12.00 per 1M tokens, or $0.018 a minute. On those rates, our worked example puts the model cost of 1,000 three-minute outbound calls at $42, before telephony. The paid tiers get higher rate limits.</p>\n<h2 id=\"what-changed\">What Google released on December 2</h2>\n<p>The <a href=\"https://ai.google.dev/gemini-api/docs/changelog\" target=\"_blank\" rel=\"noopener\">Gemini API release notes</a> include these changes that matter to teams that run phone agents:</p>\n<ol>\n<li><strong>One endpoint, two speeds.</strong> Leaving out <code>thinking_level</code>, or setting it to MINIMAL, gives what Google calls \"over 3x faster Time to First Audio than Gemini 3.8 Live\". LOW, MEDIUM and HIGH turn on multi-step reasoning and asynchronous tool use.</li>\n<li><strong>Voices.</strong> An extended library of over 2,000 preset voices, and custom voice replication for Tier 3 projects only.</li>\n<li><strong>Mid-call changes.</strong> Instructions and tools can be updated during a session through <code>send_context_update</code>.</li>\n<li><strong>Telephony.</strong> Google lists \"upgraded telephony VAD\" (voice activity detection, the part that decides when the caller has stopped talking). It gives no figures for it.</li>\n</ol>\n<p>The same entry released Gemini 4 Live Translate for speech-to-speech translation across more than 70 languages, priced the same as Gemini 3.5 Live Translate.</p>\n<h2 id=\"prices\">Gemini Live API prices, read December 3</h2>\n<p>The <a href=\"https://ai.google.dev/gemini-api/docs/pricing\" target=\"_blank\" rel=\"noopener\">Gemini Developer API pricing page</a> lists the same paid-tier rates for Gemini 4 Live and Gemini 3.8 Live, so moving an agent to the new model does not change the per-minute bill:</p>\n<table>\n<thead><tr><th>Paid tier, USD</th><th>Gemini 3.8 Live</th><th>Gemini 4 Live</th></tr></thead>\n<tbody>\n<tr><td>Audio input</td><td>$3.00 per 1M tokens or $0.005 a minute</td><td>$3.00 per 1M tokens or $0.005 a minute</td></tr>\n<tr><td>Audio output (thinking tokens included)</td><td>$12.00 per 1M tokens or $0.018 a minute</td><td>$12.00 per 1M tokens or $0.018 a minute</td></tr>\n<tr><td>Text input / output</td><td>$0.75 / $4.50 per 1M tokens</td><td>$0.75 / $4.50 per 1M tokens</td></tr>\n<tr><td>Image or video input</td><td>$1.00 per 1M tokens or $0.002 a minute</td><td>$1.00 per 1M tokens or $0.002 a minute</td></tr>\n</tbody>\n</table>\n<p>The free tier is free of charge, and Google's pricing page says free-tier content is used to improve its products while paid-tier content is not. Note the output line: thinking tokens are billed as output, so an agent set to MEDIUM or HIGH will likely cost more per call than one left at the default.</p>\n<h2 id=\"worked-cost\">What 1,000 outbound calls cost on the model</h2>\n<p>Our assumptions, not Google's: a three-minute call, the model hears all three minutes of audio and speaks for half of it, thinking left at the default.</p>\n<ul>\n<li>Audio in: 3 minutes x $0.005 = $0.015</li>\n<li>Audio out: 1.5 minutes x $0.018 = $0.027</li>\n<li><strong>Per call: $0.042, so $42 per 1,000 calls</strong>, or $0.014 per call minute</li>\n<li>If the agent talks for the whole three minutes: $0.069 per call, $69 per 1,000</li>\n</ul>\n<p>That is the model only. Phone numbers, carrier minutes, speech add-ons and any orchestration platform come on top; our <a href=\"/blog/ai-phone-call-cost-per-minute/\">AI phone call cost per minute</a> breakdown and the <a href=\"/blog/twilio-voice-pricing/\">Twilio voice pricing</a> guide cover those lines. For a hosted comparison, see <a href=\"/blog/grok-voice-api-pricing/\">Grok Voice API pricing</a>, which also prices a 1,000-call month.</p>\n<h2 id=\"rate-limits\">Rate limits: how many calls at once</h2>\n<p>Google's <a href=\"https://ai.google.dev/gemini-api/docs/rate-limits\" target=\"_blank\" rel=\"noopener\">rate limits page</a> sets no requests-per-minute or requests-per-day cap for <code>gemini-4-live</code>. The limit is tokens per minute: 65,000 on the free tier, 250,000 on Tier 1, 600,000 on Tier 2 and 15,000,000 on Tier 3. The page does not show a table for Gemini 3.8 Live, so we cannot print the old numbers next to the new ones.</p>\n<p>Our estimate of what that means: Google's two price forms imply about 1,667 input tokens and 1,500 output tokens per audio minute. A call with both streams running uses about 3,167 tokens a minute, so Tier 1 covers roughly 79 calls talking at the same moment and Tier 2 roughly 189. It assumes both audio streams run the whole call, so it is a rough, cautious figure; text, tool and thinking tokens pull it down, while an agent that talks less leaves more room.</p>\n<h2 id=\"what-it-means\">What it means for teams running AI calls</h2>\n<p>Our view: for an agency or a small sales team, the useful part is Google's latency claim at no extra cost per minute, because a slow first reply is what callers notice. Teams that already run on 3.8 Live can test the new model without a budget change. Our view: test with thinking at the default first, because every step up adds billed output tokens to each call.</p>\n<p>The rules side does not change with the model. For outbound calls with an AI voice, check consent and calling hours first; our <a href=\"/tcpa-compliant-ai-calling\">TCPA compliant AI calling</a> page covers those rules, and calling lists still need the scrubs covered in <a href=\"/blog/real-estate-cold-calling/\">our real estate cold calling guide</a>. If you want the stack built and tested for you, our <a href=\"/ai-voice-agents\">AI voice agents</a> team can help, and home service firms can see the inbound version on <a href=\"/ai-calling-home-services\">AI calling for home services</a>.</p>\n",
+  "faqs": [
+    [
+      "How much does the Gemini Live API cost?",
+      "For Gemini 4 Live on the paid tier, audio input is $3.00 per 1M tokens or $0.005 a minute and audio output is $12.00 per 1M tokens or $0.018 a minute, per Google's pricing page read December 3, 2026. Text is $0.75 in and $4.50 out per 1M tokens. The free tier is free of charge."
+    ],
+    [
+      "Is Gemini 4 Live more expensive than Gemini 3.8 Live?",
+      "No. Google's release notes of December 2, 2026 say token pricing matches Gemini 3.8 Live, and the pricing page lists identical rates for both. Thinking tokens are billed as output, so higher thinking levels raise the cost of each call."
+    ],
+    [
+      "What does a 1,000-call month cost on Gemini 4 Live?",
+      "In our worked example, a three-minute call where the model hears all three minutes and speaks for half costs $0.042 for the model, so $42 per 1,000 calls. If the agent speaks the whole time it is $69. Telephony and other services are extra."
+    ],
+    [
+      "What are the Gemini 4 Live rate limits?",
+      "Google sets tokens-per-minute limits only: 65,000 on the free tier, 250,000 on Tier 1, 600,000 on Tier 2 and 15,000,000 on Tier 3. Requests per minute and per day are not set."
+    ]
+  ],
+  "image": {
+    "style": "v2",
+    "cluster": "Voice AI pricing",
+    "alt": "Worked cost of one three-minute outbound call on Gemini 4 Live: 3 minutes of audio in at $0.005, 1.5 minutes out at $0.018, $0.042 a call, $42 per 1,000 calls",
+    "explain": {
+      "layout": "flow",
+      "palette": "ember",
+      "kicker": "Gemini 4 Live, paid tier",
+      "headline": "One 3-minute call on the model",
+      "items": [
+        {
+          "icon": "wave",
+          "label": "Audio in",
+          "note": "3 min x $0.005",
+          "badge": "$0.015"
+        },
+        {
+          "icon": "wave",
+          "label": "Audio out",
+          "note": "1.5 min x $0.018",
+          "badge": "$0.027"
+        },
+        {
+          "icon": "coin",
+          "label": "Per call",
+          "note": "model only",
+          "badge": "$0.042"
+        },
+        {
+          "icon": "chart",
+          "label": "1,000 calls",
+          "note": "before telephony",
+          "badge": "$42"
+        }
+      ],
+      "footnote": "Our assumptions. Rates from Google's Gemini API pricing page, read 3 Dec 2026."
+    },
+    "cover": {
+      "headline": "Gemini 4 Live keeps 3.8 prices",
+      "number": "$42 per 1K calls",
+      "kicker": "Voice AI pricing"
+    },
+    "figures": [
+      {
+        "under": "what-changed",
+        "alt": "Gemini 4 Live release on December 2, 2026: one endpoint with thinking levels, over 2,000 preset voices, mid-session updates and upgraded telephony voice activity detection",
+        "explain": {
+          "layout": "cards",
+          "palette": "sage",
+          "kicker": "Release notes, Dec 2, 2026",
+          "headline": "What Gemini 4 Live adds",
+          "items": [
+            {
+              "icon": "chip",
+              "label": "Thinking levels",
+              "note": "Google: MINIMAL 3x+ faster vs 3.8",
+              "hot": true
+            },
+            {
+              "icon": "wave",
+              "label": "2,000+ voices",
+              "note": "custom voice replication on Tier 3 only"
+            },
+            {
+              "icon": "document",
+              "label": "Mid-call updates",
+              "note": "send_context_update for tools"
+            },
+            {
+              "icon": "globe",
+              "label": "Telephony VAD",
+              "note": "upgraded, no figures given"
+            }
+          ],
+          "footnote": "Gemini API release notes, entry of December 2, 2026."
+        }
+      },
+      {
+        "under": "prices",
+        "alt": "Gemini Live API audio prices per minute on the paid tier: input $0.005 and output $0.018, the same for Gemini 3.8 Live and Gemini 4 Live",
+        "explain": {
+          "layout": "compare",
+          "palette": "tide",
+          "kicker": "Paid tier, per audio minute",
+          "headline": "Same rates on both models",
+          "items": [
+            {
+              "icon": "wave",
+              "label": "3.8 Live audio in",
+              "value": "$0.005",
+              "unit": "a minute",
+              "note": "$3.00 per 1M",
+              "num": 0.005
+            },
+            {
+              "icon": "wave",
+              "label": "4 Live audio in",
+              "value": "$0.005",
+              "unit": "a minute",
+              "note": "unchanged",
+              "num": 0.005
+            },
+            {
+              "icon": "wave",
+              "label": "3.8 Live audio out",
+              "value": "$0.018",
+              "unit": "a minute",
+              "note": "$12.00 per 1M",
+              "num": 0.018
+            },
+            {
+              "icon": "wave",
+              "label": "4 Live audio out",
+              "value": "$0.018",
+              "unit": "a minute",
+              "note": "thinking billed here",
+              "num": 0.018,
+              "hot": true
+            }
+          ],
+          "footnote": "Gemini Developer API pricing page, read 3 Dec 2026."
+        }
+      },
+      {
+        "under": "rate-limits",
+        "alt": "Gemini 4 Live tokens per minute by tier: free 65,000, Tier 1 250,000, Tier 2 600,000, Tier 3 15,000,000",
+        "explain": {
+          "layout": "compare",
+          "palette": "ember",
+          "kicker": "Tokens per minute",
+          "headline": "Gemini 4 Live rate limits",
+          "items": [
+            {
+              "icon": "chart",
+              "label": "Free tier",
+              "value": "65K",
+              "unit": "tokens a minute",
+              "note": "",
+              "num": 65000
+            },
+            {
+              "icon": "chart",
+              "label": "Tier 1",
+              "value": "250K",
+              "unit": "tokens a minute",
+              "note": "about 79 calls at once",
+              "num": 250000
+            },
+            {
+              "icon": "chart",
+              "label": "Tier 2",
+              "value": "600K",
+              "unit": "tokens a minute",
+              "note": "about 189 calls at once",
+              "num": 600000,
+              "hot": true
+            }
+          ],
+          "footnote": "Google rate limits page, read 3 Dec 2026. Call counts are our estimate. Tier 3: 15M."
+        }
+      }
+    ]
+  },
+  "key_numbers": {
+    "rows": [
+      {
+        "label": "Gemini 4 Live released",
+        "value": "December 2, 2026"
+      },
+      {
+        "label": "Audio input, paid tier",
+        "value": "$0.005 a minute",
+        "note": "$3.00 per 1M tokens"
+      },
+      {
+        "label": "Audio output, paid tier",
+        "value": "$0.018 a minute",
+        "note": "$12.00 per 1M tokens, thinking included"
+      },
+      {
+        "label": "Text input / output per 1M tokens",
+        "value": "$0.75 / $4.50"
+      },
+      {
+        "label": "Price change against Gemini 3.8 Live",
+        "value": "none"
+      },
+      {
+        "label": "Worked cost, 1,000 three-minute calls",
+        "value": "$42",
+        "note": "model only, our assumptions"
+      },
+      {
+        "label": "Tier 1 tokens per minute",
+        "value": "250,000"
+      },
+      {
+        "label": "Tier 2 tokens per minute",
+        "value": "600,000"
+      },
+      {
+        "label": "Tier 3 tokens per minute",
+        "value": "15,000,000"
+      }
+    ],
+    "source": "Prices and limits read on 3 December 2026 from Google's Gemini API release notes, pricing page and rate limits page."
+  },
+  "about": [
+    {
+      "@type": "Organization",
+      "name": "Google"
+    },
+    {
+      "name": "Gemini 4 Live"
+    }
+  ]
+}
