@@ -1,0 +1,187 @@
+{
+ "slug": "ssh-post-quantum-warning",
+ "title": "SSH \"Not Using a Post-Quantum Key Exchange\" Warning: How to Fix",
+ "desc": "Seeing \"connection is not using a post-quantum key exchange algorithm\" in SSH? What OpenSSH 10.1 is warning about, how to check your server and how to fix it.",
+ "date": "2026-12-04",
+ "time": "10:40",
+ "keywords": "connection is not using a post-quantum key exchange algorithm, openssh post-quantum warning, store now decrypt later ssh, mlkem768x25519-sha256, sntrup761x25519, WarnWeakCrypto, ssh post quantum",
+ "category": "Guides",
+ "affiliate_url": "",
+ "question": "What does the OpenSSH \"not using a post-quantum key exchange\" warning mean and how do I fix it?",
+ "qtype": "change",
+ "cta": "Get a security risk assessment",
+ "offer_box": {
+  "href": "/cybersecurity-services"
+ },
+ "image": {
+  "style": "v2",
+  "cluster": "Security explainers",
+  "alt": "OpenSSH post-quantum warning explained: the server did not offer mlkem768x25519 or sntrup761x25519 key exchange, fix by upgrading OpenSSH or adding them to KexAlgorithms; hiding the warning does not fix the risk",
+  "explain": {
+   "layout": "rules",
+   "palette": "tide",
+   "kicker": "OpenSSH 10.1 warning",
+   "headline": "Not using post-quantum kex",
+   "subject_icon": "key",
+   "subject": "SSH server",
+   "items": [
+    {
+     "mark": "warn",
+     "label": "Server lacks PQ kex",
+     "note": "Recorded sessions at risk later"
+    },
+    {
+     "mark": "yes",
+     "label": "Upgrade OpenSSH",
+     "note": "10.0 uses ML-KEM by default"
+    },
+    {
+     "mark": "yes",
+     "label": "Or add to KexAlgorithms",
+     "note": "On version 8.5 or newer"
+    },
+    {
+     "mark": "no",
+     "label": "Just hide the warning",
+     "note": "Hides the risk"
+    }
+   ],
+   "footnote": "Source: openssh.com post-quantum page."
+  },
+  "cover": {
+   "headline": "SSH post-quantum warning",
+   "number": "Fix in 5 min",
+   "kicker": "OpenSSH 10.1 explained"
+  },
+  "figures": [
+   {
+    "under": "check-your-server",
+    "alt": "OpenSSH post-quantum timeline: version 8.5 added sntrup761x25519, 9.0 made it default, 9.9 added mlkem768x25519, 10.0 made it default, 10.1 added the warning",
+    "explain": {
+     "layout": "timeline",
+     "palette": "sage",
+     "kicker": "OpenSSH releases",
+     "headline": "When post-quantum arrived",
+     "items": [
+      {
+       "icon": "key",
+       "date": "8.5",
+       "label": "sntrup added"
+      },
+      {
+       "icon": "shield",
+       "date": "9.0",
+       "label": "sntrup default"
+      },
+      {
+       "icon": "lock",
+       "date": "10.0",
+       "label": "ML-KEM default"
+      },
+      {
+       "icon": "warning",
+       "date": "10.1",
+       "label": "Warning shown",
+       "hot": true
+      }
+     ],
+     "footnote": "Source: openssh.com release notes."
+    }
+   },
+   {
+    "under": "fix-it",
+    "alt": "How to fix the SSH post-quantum warning: upgrade OpenSSH, or add mlkem768x25519-sha256 and sntrup761x25519-sha512 to KexAlgorithms, test with sshd -t, restart while keeping a session open, confirm with ssh -v",
+    "explain": {
+     "layout": "timeline",
+     "palette": "tide",
+     "kicker": "Server fix",
+     "headline": "Fix it in four steps",
+     "items": [
+      {
+       "icon": "chip",
+       "date": "Step 1",
+       "label": "Upgrade OpenSSH"
+      },
+      {
+       "icon": "key",
+       "date": "Step 2",
+       "label": "Set KexAlgorithms"
+      },
+      {
+       "icon": "shield",
+       "date": "Step 3",
+       "label": "Test with sshd -t"
+      },
+      {
+       "icon": "lock",
+       "date": "Step 4",
+       "label": "Confirm with ssh -v",
+       "hot": true
+      }
+     ],
+     "footnote": "Source: openssh.com; RFC 10042."
+    }
+   }
+  ]
+ },
+ "key_numbers": {
+  "title": "Key numbers",
+  "rows": [
+   {
+    "label": "Warning added in",
+    "value": "OpenSSH 10.1",
+    "note": "Shown by default"
+   },
+   {
+    "label": "ML-KEM default since",
+    "value": "OpenSSH 10.0",
+    "note": "April 2025"
+   },
+   {
+    "label": "First post-quantum default",
+    "value": "OpenSSH 9.0",
+    "note": "2022, sntrup761x25519"
+   },
+   {
+    "label": "Oldest version you can enable it on",
+    "value": "OpenSSH 8.5",
+    "note": "sntrup761x25519"
+   },
+   {
+    "label": "Standard for hybrid ML-KEM in SSH",
+    "value": "RFC 10042",
+    "note": "2026"
+   }
+  ],
+  "source": "Sources: openssh.com; RFC 10042. Checked December 4, 2026."
+ },
+ "faqs": [
+  [
+   "What does \"connection is not using a post-quantum key exchange algorithm\" mean?",
+   "It is a warning from OpenSSH 10.1 and newer. It means the SSH server did not offer a post-quantum key exchange such as mlkem768x25519-sha256 or sntrup761x25519-sha512, so the session uses classical elliptic curve key exchange that could be decrypted later if that cryptography is broken."
+  ],
+  [
+   "How do I fix the OpenSSH post-quantum warning?",
+   "Upgrade OpenSSH on the server, or on version 8.5 or newer add mlkem768x25519-sha256 or sntrup761x25519-sha512 to KexAlgorithms in sshd_config, test with sshd -t and restart sshd. Then confirm with ssh -v that the negotiated kex algorithm is post-quantum."
+  ],
+  [
+   "Is my SSH session unsafe if I see this warning?",
+   "The session is still encrypted and safe from anyone trying to break it today. The risk is that recorded traffic could be decrypted in the future, which matters for sessions carrying sensitive data or credentials."
+  ],
+  [
+   "How do I disable the post-quantum warning in SSH?",
+   "OpenSSH lets you turn it off with the WarnWeakCrypto option in ssh_config. That only hides the message; it does not protect the session, so it is better to update the server."
+  ],
+  [
+   "Which OpenSSH version supports post-quantum key exchange?",
+   "OpenSSH 8.5 added sntrup761x25519-sha512, 9.0 made it the default, 9.9 added mlkem768x25519-sha256 and 10.0 made ML-KEM the default. Version 10.1 added the warning."
+  ],
+  [
+   "Are SSH keys like Ed25519 post-quantum?",
+   "No. Ed25519 and RSA user and host keys are classical signatures. The OpenSSH warning concerns the key exchange, which protects recorded sessions. Signature keys will need replacing later, once post-quantum signature support is standard."
+  ]
+ ],
+ "word_count": 702,
+ "read_time": 3,
+ "body": "<p><strong>Short answer.</strong> If your terminal shows <code>WARNING: connection is not using a post-quantum key exchange algorithm</code>, your SSH client (OpenSSH 10.1 or newer) is telling you that the <strong>server</strong> did not offer a post-quantum key exchange. Your session still works and is still encrypted, but someone who records it today could decrypt it later if elliptic curve cryptography is broken. The fix is on the server: upgrade it to a recent OpenSSH, or add <code>mlkem768x25519-sha256</code> or <code>sntrup761x25519-sha512</code> to its <code>KexAlgorithms</code>. You can hide the warning with the <code>WarnWeakCrypto</code> option, but that hides the risk rather than fixing it. After this week's <a href=\"/blog/nsa-post-quantum-warning/\">NSA post-quantum warning</a>, expect to see this message far more often.</p><h2 id=\"what-the-warning-means\">What the warning means</h2><p>The full message reads:</p><pre><code>** WARNING: connection is not using a post-quantum key exchange algorithm.\n** This session may be vulnerable to \"store now, decrypt later\" attacks.\n** The server may need to be upgraded. See https://openssh.com/pq.html</code></pre><p>According to the <a href=\"https://www.openssh.com/pq.html\">OpenSSH post-quantum page</a>, OpenSSH has offered post-quantum key agreement by default since version 9.0 (2022), made <code>mlkem768x25519-sha256</code> the default in 10.0 (April 2025), and started warning in 10.1. The warning appears when neither side can agree on one of the two post-quantum methods. \"Store now, decrypt later\" is the attack where traffic is recorded today and read later; we explain it in <a href=\"/blog/harvest-now-decrypt-later/\">harvest now, decrypt later explained</a>.</p><p>The warning is about the <strong>key exchange</strong> only. Your user key and the server's host key (usually Ed25519 or RSA) are signatures, which matter for impersonation once a break exists, not for recorded sessions.</p><h2 id=\"check-your-server\">Check what your server supports</h2><p>From your own machine, run a verbose connection and look for the negotiated algorithm:</p><pre><code>ssh -v user@your-server 2&gt;&amp;1 | grep \"kex: algorithm\"</code></pre><p>If it shows <code>mlkem768x25519-sha256</code> or <code>sntrup761x25519-sha512</code>, you are protected. If it shows <code>curve25519-sha256</code> or an <code>ecdh-sha2-nistp</code> method, the server is using classical key exchange only. On the server, <code>ssh -V</code> shows the installed version, and <code>ssh -Q kex</code> lists every key exchange it knows.</p><table><thead><tr><th>Server OpenSSH version</th><th>Post-quantum support</th><th>What to do</th></tr></thead><tbody><tr><td>10.0 or newer</td><td>mlkem768x25519 by default</td><td>Nothing; check no config file removed it</td></tr><tr><td>9.9</td><td>mlkem768x25519 available, sntrup default</td><td>Fine as is; upgrade when you can</td></tr><tr><td>9.0 to 9.8</td><td>sntrup761x25519 by default</td><td>Protected; plan the upgrade for ML-KEM</td></tr><tr><td>8.5 to 8.9</td><td>sntrup761x25519 available, not default</td><td>Add it to KexAlgorithms</td></tr><tr><td>8.4 or older</td><td>None</td><td>Upgrade the server or put it behind a bastion</td></tr></tbody></table><h2 id=\"fix-it\">How to fix it on the server</h2><ol><li><strong>Upgrade OpenSSH</strong> through your distribution's normal updates. Newer releases ship post-quantum key exchange on by default.</li><li><strong>If you cannot upgrade yet</strong> but run 8.5 or newer, add the post-quantum methods to the front of the list in <code>/etc/ssh/sshd_config</code>, for example: <code>KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,curve25519-sha256</code>. Leave out any name your version does not know (<code>ssh -Q kex</code> tells you), then test with <code>sshd -t</code> before restarting.</li><li><strong>Restart sshd</strong> while keeping your current session open, and connect again from a second window to confirm.</li><li><strong>Check other SSH servers</strong>: Git hosts, network gear, NAS boxes and appliances often run their own SSH code. Go's SSH library, for example, supports <code>mlkem768x25519</code> from Go 1.24, but some products must turn it on manually.</li></ol><p>The method names come from <a href=\"https://www.rfc-editor.org/rfc/rfc10042.html\">RFC 10042</a>, which standardized hybrid ML-KEM key exchange for SSH in 2026.</p><h2 id=\"should-you-hide-it\">Should you just turn the warning off?</h2><p>You can set <code>WarnWeakCrypto</code> in your <code>ssh_config</code> to stop the message, and that is reasonable for a test box on your own network. For anything carrying customer data, credentials or production access, fix the server instead. SSH sessions often carry database dumps, secrets and admin commands, which is exactly the kind of traffic worth recording now and decrypting later.</p><h2 id=\"beyond-ssh\">SSH is one item on a longer list</h2><p>If one server lacks post-quantum key exchange, the VPN, file transfer box and mail server next to it often do too. Our <a href=\"/blog/rsa-broken-what-is-at-risk/\">guide to what is at risk if RSA breaks</a> ranks the 14 systems to check. Mail servers are another common gap; our <a href=\"/email-infrastructure\">email infrastructure</a> work keeps SPF, DKIM, DMARC and TLS current. If you would rather hand the list to someone, our <a href=\"/cybersecurity-services\">cybersecurity services</a> run the assessment, apply the fixes we can make directly and report each month.</p>"
+}
