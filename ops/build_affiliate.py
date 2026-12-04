@@ -169,7 +169,19 @@ def build_article(meta, tpl):
         print('post-process skipped:', _e); _probs=[]
     if _probs:
         raise AssertionError("%s failed QA: %s" % (slug, "; ".join(_probs)))
+    # ---- news treatment (2026-12-04): timely stories dated 2026-12-05 or later that opt in get NewsArticle
+    # markup, the newsdesk beat and a place in news-sitemap.xml. Every older page builds exactly as before.
+    try:
+        import news_affiliate; s=news_affiliate.apply(s, meta)
+    except Exception as _ne:
+        print('news treatment skipped for %s: %s'%(slug,_ne))
     return s
+
+def _is_news(meta):
+    try:
+        import news_affiliate; return news_affiliate.wants(meta)
+    except Exception:
+        return False
 
 def _lead_thumb(meta):
     """2026-11-27: GTA 6 desk guides use a lead picture, not the image-system-2 cover, so their /blog card
@@ -223,7 +235,7 @@ def main():
                 break
             continue
         kw=meta.get('keywords',''); CAT=meta.get('category','Reviews')
-        posts.insert(0,{"number":0,"filename":f"000-{meta['slug']}.txt","title":meta['title'],"meta_description":meta['desc'],"url_slug":f"/blog/{meta['slug']}","primary_keyword":kw.split(',')[0].strip(),"secondary_keywords":", ".join(k.strip() for k in kw.split(',')[1:]),"category":CAT,"word_count_target":meta.get('word_count',1500),"schema_type":"Article","author":"Zeeshan Waheed","date":meta['date'],"slug":meta['slug'],"word_count":meta.get('word_count',1500),"read_time":meta.get('read_time',8),"has_faq":True,"category_normalized":CAT.lower().replace(' ','-'),**({"thumb":_lead_thumb(meta)} if _lead_thumb(meta) else ({"thumb":meta['_imgs']['cover_webp']} if (meta.get('_imgs') or {}).get('cover_webp') else {}))})
+        posts.insert(0,{"number":0,"filename":f"000-{meta['slug']}.txt","title":meta['title'],"meta_description":meta['desc'],"url_slug":f"/blog/{meta['slug']}","primary_keyword":kw.split(',')[0].strip(),"secondary_keywords":", ".join(k.strip() for k in kw.split(',')[1:]),"category":CAT,"word_count_target":meta.get('word_count',1500),"schema_type":"NewsArticle" if _is_news(meta) else "Article","author":"Zeeshan Waheed","date":meta['date'],"slug":meta['slug'],"word_count":meta.get('word_count',1500),"read_time":meta.get('read_time',8),"has_faq":True,"category_normalized":CAT.lower().replace(' ','-'),**({"thumb":_lead_thumb(meta)} if _lead_thumb(meta) else ({"thumb":meta['_imgs']['cover_webp']} if (meta.get('_imgs') or {}).get('cover_webp') else {}))})
     json.dump(posts if isinstance(d,list) else {**d,'posts':posts},open(pj,'w',encoding='utf-8'),indent=2,ensure_ascii=False)
     sm=open(os.path.join(ROOT,'sitemap.xml')).read(); add=''
     for meta in metas:
@@ -253,6 +265,14 @@ def main():
                 open(os.path.join(ROOT,'feed.xml'),'w').write(ff)
     except Exception as e: print('feed skip',e)
     subprocess.run([sys.executable,os.path.join(ROOT,'ops','sync_blog_index.py')],check=False)
+    # ---- news sitemap and newsdesk (2026-12-04): only when a spec opted into the news treatment.
+    try:
+        import news_affiliate
+        if any(news_affiliate.wants(m) for m in metas):
+            news_affiliate.news_sitemap(metas, ROOT)
+            import build_newsdesk; build_newsdesk.main()
+    except Exception as _nse:
+        print('news sitemap / newsdesk skipped: %s'%_nse)
     # 2026-09-26: only pages whose HTML changed in this run (IndexNow asks for changed URLs only).
     if changed_slugs:
         submit_indexnow([f'https://imisofts.com/blog/{s}/' for s in changed_slugs]+['https://imisofts.com/','https://imisofts.com/blog/'])

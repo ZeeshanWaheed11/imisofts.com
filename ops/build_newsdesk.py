@@ -27,11 +27,23 @@ SITE = 'https://imisofts.com'
 esc = lambda t: html.escape(t or '', quote=True)
 
 BEATS = [
+    {'slug': 'ai', 'name': 'AI',
+     'line': 'Model launches, release dates, prices and limits, and AI agents: what changed and what it means for a business that uses AI.'},
+    {'slug': 'security', 'name': 'Security',
+     'line': 'Breaches, scams and phishing, post-quantum encryption, email security and AI-driven attacks, and what to fix first.'},
+    {'slug': 'ai-and-money', 'name': 'AI and money',
+     'line': 'AI jobs and layoffs, AI stocks and the bubble debate, robots and wages, and the economic signals business owners watch.'},
     {'slug': 'outbound-compliance', 'name': 'Outbound compliance',
      'line': 'The rules for calling, texting and emailing people you want to sell to: TCPA, A2P 10DLC, do not call lists, cold email laws and the regulators behind them.'},
     {'slug': 'outbound-tools', 'name': 'Tools outbound teams run on',
      'line': 'Changes to the platforms sales teams depend on: Twilio, HighLevel, Google, Microsoft, the AI models and what they cost.'},
+    {'slug': 'tech', 'name': 'Tech',
+     'line': 'Big tech, chips, games and the deals that move them, when the whole internet is talking about it.'},
 ]
+# 2026-12-04: the four beats above (AI, Security, AI and money, Tech) were added for stories published from
+# NEW_FROM on. A spec may name any beat; the guess uses the new beats only for specs dated NEW_FROM or later,
+# so every older story keeps the beat, breadcrumb and listing it had.
+NEW_FROM = '2026-12-05'
 _CORE = r'tcpa|can-spam|can spam|10dlc|a2p|robocall|stir.?shaken|do not call|do-not-call|\bdnc\b|telemarketing|toll.?free verification|caller id|opt.?out|consent|unsubscribe|sender (requirements|guidelines)|cold (email|calling) laws?|\bspam'
 _CHANNEL = r'\bcall|dial|voice|\bsms\b|\btext|email|outreach|outbound|messag|whatsapp|linkedin|lead gen'
 _RULE = r'\blaws?\b|legal|complian|gdpr|\bfcc\b|\bftc\b|regulat|ruling|lawsuit|settlement|penalt|\bfines?\b|\bban|\brules?\b|privacy|disclosure|registry|solicitation'
@@ -42,16 +54,37 @@ def guess_beat(text):
     if re.search(_TOOLS, text): return 'outbound-tools'
     return None
 
+_SEC = r'secur|cyber|breach|hack|ransomware|phish|malware|vulnerab|exploit|pentest|encrypt|quantum|\brsa\b|zero.?day|dmarc|spoof|scam|fraud|password|passkey|\bmfa\b|\b2fa\b|deepfake'
+_MONEY = r'stocks?\b|shares\b|market cap|valuation|\bipo\b|bubble|recession|econom|inflation|interest rates?|tariff|layoff|\bjobs?\b|wages|bitcoin|crypto|earnings|acquisition|acquires|merger|funding round|raises \$|trillion|billion'
+_AI = r'\bai\b|\bgpt|chatgpt|openai|anthropic|claude|gemini|\bllms?\b|\bmodel|agent|copilot|grok|deepseek|llama|mistral|\bsora\b|\bveo\b|midjourney|superintelligence|\bagi\b'
+
+def guess_beat_new(text):
+    """The guess for specs dated NEW_FROM or later: compliance first, then security, money, AI, outbound tools, tech."""
+    if re.search(_CORE, text) or (re.search(_CHANNEL, text) and re.search(_RULE, text)): return 'outbound-compliance'
+    if re.search(_SEC, text): return 'security'
+    if re.search(_MONEY, text): return 'ai-and-money'
+    if re.search(_AI, text): return 'ai'
+    if re.search(_TOOLS, text): return 'outbound-tools'
+    return 'tech'
+
 def beat_for(o):
     """The beat of a spec: the one it names, else the guess. Also used by ops/news_template.py for the breadcrumb."""
     if o.get('beat') in [b['slug'] for b in BEATS]: return o['beat']
-    return guess_beat((str(o.get('title', '')) + ' ' + str(o.get('keywords', '')) + ' ' + str(o.get('slug', ''))).lower())
+    text = (str(o.get('title', '')) + ' ' + str(o.get('keywords', '')) + ' ' + str(o.get('slug', ''))).lower()
+    if str(o.get('date', ''))[:10] >= NEW_FROM: return guess_beat_new(text)
+    return guess_beat(text)
 
 def load_news():
     out = []
-    for f in glob.glob(os.path.join(ROOT, 'content', 'news', '*.json')):
+    try:
+        import news_affiliate as NA
+    except Exception:
+        NA = None
+    files = glob.glob(os.path.join(ROOT, 'content', 'news', '*.json')) + glob.glob(os.path.join(ROOT, 'content', 'affiliate', '*.json'))
+    for f in files:
         try: o = json.load(open(f, encoding='utf-8'))
         except Exception: continue
+        if os.sep + 'affiliate' + os.sep in f and not (NA and NA.wants(o)): continue   # 2026-12-04: only affiliate stories that opted into news
         slug = o.get('slug'); page = os.path.join(ROOT, 'blog', str(slug), 'index.html')
         if not slug or not o.get('title') or not os.path.exists(page): continue
         h = open(page, encoding='utf-8').read()
@@ -286,35 +319,40 @@ def tracker_page(t, rows):
     ld['@graph'][0]['dateModified'] = newest
     return render(p, t['title'], t['desc'], m, ld)
 
+def live_beats(news):
+    """2026-12-04: a beat added on that day gets its page, card and sitemap entry only once it has a story."""
+    have = {a['beat'] for a in news}
+    return [b for b in BEATS if b['slug'] in ('outbound-compliance', 'outbound-tools') or b['slug'] in have]
+
 def main():
     news = load_news(); made = []
     tracks = {t['slug']: load_rows(t) for t in TRACKERS}
     live = [t for t in TRACKERS if tracks[t['slug']]]            # a tracker with no valid row is not built or linked
     # ---- /newsdesk
     top, rest = news[0], news[1:13]
-    beats = ''.join('<a class="nd-card" href="/newsdesk/%s/"><h3>%s</h3><p>%s</p><span>%d stories &rarr;</span></a>' % (b['slug'], esc(b['name']), esc(b['line']), sum(1 for a in news if a['beat'] == b['slug'])) for b in BEATS)
+    beats = ''.join('<a class="nd-card" href="/newsdesk/%s/"><h3>%s</h3><p>%s</p><span>%d stories &rarr;</span></a>' % (b['slug'], esc(b['name']), esc(b['line']), sum(1 for a in news if a['beat'] == b['slug'])) for b in live_beats(news))
     desk = ''.join('<a class="nd-card" href="/newsdesk/%s/"><h3>%s</h3><p>%s</p><span>Read &rarr;</span></a>' % x for x in (
         ('how-we-report', 'How we report', 'Where a story starts, how we check it, and what we do when we cannot confirm something.'),
         ('editorial-standards', 'Editorial standards', 'The rules every story follows: sources, accuracy, opinion, and what we sell.'),
         ('corrections', 'Corrections', 'How to tell us we got something wrong, and how we fix it in the open.')))
     m = ('<main id="main" class="nd-page">\n<section class="nd-hero" aria-labelledby="nd-title"><div class="container">%s<p class="nd-eyebrow">imisofts Newsdesk</p>'
-         '<h1 id="nd-title">News for teams that sell by <em>email, phone and text</em></h1>'
-         '<p class="nd-lead">Rule changes, platform changes and price changes that affect outbound sales. Reported from the primary source, with the date and time we published.</p>'
+         '<h1 id="nd-title">Tech, AI and security news for <em>people who run a business</em></h1>'
+         '<p class="nd-lead">AI launches and prices, security threats, the AI economy and the rule changes that affect selling. Reported from the primary source, with the date and time we published.</p>'
          '<div class="nd-actions"><a class="nd-btn nd-btn-primary" href="#latest">Latest news <span aria-hidden="true">&darr;</span></a><a class="nd-btn nd-btn-secondary" href="/newsdesk/how-we-report/">How we report</a></div></div></section>\n'
          '<section class="nd-section" id="latest" aria-labelledby="nd-latest"><div class="container"><div class="nd-wrap"><div class="nd-head"><h2 id="nd-latest">Latest</h2><p>Times are Dubai time, GMT+4</p></div>'
          '<a class="nd-lede" href="/blog/%s/"><div class="nd-meta">%s%s</div><h3>%s</h3><p>%s</p></a>'
          '<ul class="nd-list">%s</ul><a class="nd-more" href="/blog">All articles <span aria-hidden="true">&rarr;</span></a> <a class="nd-more" href="/newsdesk/feed.xml" style="margin-left:22px">RSS feed</a></div></div></section>\n'
-         '<section class="nd-section nd-section--grey" aria-labelledby="nd-beats"><div class="container"><div class="nd-wrap"><div class="nd-head"><h2 id="nd-beats">What we cover</h2><p>The two areas this desk follows</p></div><div class="nd-cards">%s</div></div></div></section>\n'
+         '<section class="nd-section nd-section--grey" aria-labelledby="nd-beats"><div class="container"><div class="nd-wrap"><div class="nd-head"><h2 id="nd-beats">What we cover</h2><p>The areas this desk follows</p></div><div class="nd-cards">%s</div></div></div></section>\n'
          '%s'
          '<section class="nd-section%s" aria-labelledby="nd-desk"><div class="container"><div class="nd-wrap"><div class="nd-head"><h2 id="nd-desk">How this desk works</h2><p>Editor: <a href="/author/zeeshan-waheed/" style="text-decoration:underline">Zeeshan Waheed</a></p></div><div class="nd-cards nd-cards--3">%s</div></div></div></section>\n</main>\n'
          ) % (crumbs([('Home', '/'), ('Newsdesk', None)]), top['slug'], when(top), ('<span class="nd-chip">%s</span>' % esc(bname[top['beat']])) if top['beat'] else '', esc(top['title']), esc(top['desc']), ''.join(story(a) for a in rest), beats,
               ('<section class="nd-section" aria-labelledby="nd-trackers"><div class="container"><div class="nd-wrap"><div class="nd-head"><h2 id="nd-trackers">Trackers</h2><p>One dated table per beat. A row is added with every story</p></div><div class="nd-cards">%s</div></div></div></section>\n'
                % ''.join('<a class="nd-card" href="/newsdesk/%s/"><h3>%s</h3><p>%s</p><span>%d changes &rarr;</span></a>' % (t['slug'], esc(t['name']), esc(t['card']), len(tracks[t['slug']])) for t in live)) if live else '',
               ' nd-section--grey' if live else '', desk)
-    d = 'News for outbound sales teams from the imisofts Newsdesk: rule changes, platform changes and price changes, reported from the primary source with real publish times.'
-    made.append(render('/newsdesk/', 'imisofts Newsdesk: News for Outbound Sales Teams', d, m, ld_page('/newsdesk/', 'imisofts Newsdesk', d, [('Home', '/'), ('Newsdesk', None)], itemlist('/newsdesk/', news[:13]))))
+    d = 'Tech, AI and security news for business owners from the imisofts Newsdesk: AI launches and prices, threats, the AI economy and outbound rule changes, with real publish times.'
+    made.append(render('/newsdesk/', 'imisofts Newsdesk: Tech, AI and Security News for Business', d, m, ld_page('/newsdesk/', 'imisofts Newsdesk', d, [('Home', '/'), ('Newsdesk', None)], itemlist('/newsdesk/', news[:13]))))
     # ---- beat pages
-    for b in BEATS:
+    for b in live_beats(news):
         arts = [a for a in news if a['beat'] == b['slug']]; p = '/newsdesk/' + b['slug'] + '/'
         m = ('<main id="main" class="nd-page">\n<section class="nd-hero nd-hero--slim"><div class="container">%s<p class="nd-eyebrow">Newsdesk beat</p><h1>%s</h1><p class="nd-lead">%s</p></div></section>\n'
              '<section class="nd-section"><div class="container"><div class="nd-wrap"><div class="nd-head"><h2>Latest in this beat</h2><p>%d stories in all. Times are Dubai time, GMT+4</p></div>%s<ul class="nd-list">%s</ul>'
@@ -370,7 +408,7 @@ def feed(news):
     if not items: return
     x = ['<?xml version="1.0" encoding="UTF-8"?>', '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">', '<channel>',
          '<title>imisofts Newsdesk</title>', '<link>%s/newsdesk/</link>' % SITE,
-         '<description>News for outbound sales teams: rule changes, platform changes and price changes, reported from the primary source.</description>',
+         '<description>Tech, AI and security news for business owners: AI launches and prices, threats, the AI economy and outbound rule changes, reported from the primary source.</description>',
          '<language>en</language>', '<lastBuildDate>%s</lastBuildDate>' % rfc822(items[0]['stamp']),
          '<atom:link href="%s/newsdesk/feed.xml" rel="self" type="application/rss+xml"/>' % SITE]
     for a in items:
@@ -387,7 +425,7 @@ def sitemap(news, trackers=()):
     except OSError: return
     newest = lambda arts: arts[0]['date'] if arts else '2026-11-14'
     want = [('/newsdesk/', newest(news), 'daily', '0.8')]
-    want += [('/newsdesk/%s/' % b['slug'], newest([a for a in news if a['beat'] == b['slug']]), 'daily', '0.6') for b in BEATS]
+    want += [('/newsdesk/%s/' % b['slug'], newest([a for a in news if a['beat'] == b['slug']]), 'daily', '0.6') for b in live_beats(news)]
     want += [('/newsdesk/%s/' % t[0], '2026-11-14', 'monthly', '0.4') for t in TEXT_PAGES]
     want += [('/newsdesk/%s/' % t['slug'], max(r['added'] for r in rows), 'weekly', '0.6') for t, rows in trackers]
     orig = s
