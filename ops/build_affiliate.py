@@ -211,7 +211,7 @@ def main():
             for i,pp in enumerate(posts):
                 if pp.get('slug')!=meta['slug']: continue
                 _lt=_lead_thumb(meta)
-                if _lt and not pp.get('thumb'): pp['thumb']=_lt; print('card picture added for %s'%meta['slug'])
+                if _lt and pp.get('thumb')!=_lt: pp['thumb']=_lt; print('card picture set to lead photo for %s'%meta['slug'])   # 2026-12-04: a lead photo wins over the image-system-2 cover
                 changed = (pp.get('date')!=meta['date'] or pp.get('title')!=meta['title'] or pp.get('meta_description')!=meta['desc'])
                 fwd = meta['date'] > (pp.get('date') or '')
                 if changed:
@@ -223,7 +223,7 @@ def main():
                 break
             continue
         kw=meta.get('keywords',''); CAT=meta.get('category','Reviews')
-        posts.insert(0,{"number":0,"filename":f"000-{meta['slug']}.txt","title":meta['title'],"meta_description":meta['desc'],"url_slug":f"/blog/{meta['slug']}","primary_keyword":kw.split(',')[0].strip(),"secondary_keywords":", ".join(k.strip() for k in kw.split(',')[1:]),"category":CAT,"word_count_target":meta.get('word_count',1500),"schema_type":"Article","author":"Zeeshan Waheed","date":meta['date'],"slug":meta['slug'],"word_count":meta.get('word_count',1500),"read_time":meta.get('read_time',8),"has_faq":True,"category_normalized":CAT.lower().replace(' ','-'),**({"thumb":meta['_imgs']['cover_webp']} if (meta.get('_imgs') or {}).get('cover_webp') else ({"thumb":_lead_thumb(meta)} if _lead_thumb(meta) else {}))})
+        posts.insert(0,{"number":0,"filename":f"000-{meta['slug']}.txt","title":meta['title'],"meta_description":meta['desc'],"url_slug":f"/blog/{meta['slug']}","primary_keyword":kw.split(',')[0].strip(),"secondary_keywords":", ".join(k.strip() for k in kw.split(',')[1:]),"category":CAT,"word_count_target":meta.get('word_count',1500),"schema_type":"Article","author":"Zeeshan Waheed","date":meta['date'],"slug":meta['slug'],"word_count":meta.get('word_count',1500),"read_time":meta.get('read_time',8),"has_faq":True,"category_normalized":CAT.lower().replace(' ','-'),**({"thumb":_lead_thumb(meta)} if _lead_thumb(meta) else ({"thumb":meta['_imgs']['cover_webp']} if (meta.get('_imgs') or {}).get('cover_webp') else {}))})
     json.dump(posts if isinstance(d,list) else {**d,'posts':posts},open(pj,'w',encoding='utf-8'),indent=2,ensure_ascii=False)
     sm=open(os.path.join(ROOT,'sitemap.xml')).read(); add=''
     for meta in metas:

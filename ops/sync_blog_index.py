@@ -105,6 +105,22 @@ def main():
     if pictured:
         open(IDX,'w',encoding='utf-8').write(s)
         print('card picture added for %d card(s): %s' % (len(pictured), ', '.join(pictured)))
+    # PHOTO SWAP PASS (2026-12-04). A post whose thumb is now a lead photo (/lead-...webp) but whose card still
+    # shows an older picture (the image-system-2 cover) gets the photo. Only that one img src changes.
+    swapped = []
+    for p in posts:
+        slug = p.get('slug'); thumb = p.get('thumb') or ''
+        if not slug or '/lead-' not in thumb: continue
+        m = re.search(r'<a href="/blog/%s/" class="post-card".*?</a>' % re.escape(slug), s, re.S)
+        if not m: continue
+        im = re.search(r'(<div class="card-thumbnail"[^>]*><img src=")([^"]+)(")', m.group(0))
+        if not im or im.group(2) == thumb: continue
+        newcard = m.group(0)[:im.start(2)] + esc(thumb) + m.group(0)[im.end(2):]
+        s = s[:m.start()] + newcard + s[m.end():]
+        swapped.append(slug)
+    if swapped:
+        open(IDX,'w',encoding='utf-8').write(s)
+        print('card photo swapped for %d card(s): %s' % (len(swapped), ', '.join(swapped)))
     existing = set(re.findall(r'href="/blog/([a-z0-9-]+)/"', s))
     # newest first by date then by list order
     def keyf(p): return (p.get('date',''), )
