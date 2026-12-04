@@ -1,0 +1,183 @@
+{
+ "slug": "dmarc-p-none-to-p-reject",
+ "title": "DMARC p=none to p=reject: How to Enforce Safely in 2026",
+ "desc": "How to move DMARC from p=none to p=reject without losing real email: the sender inventory, a week by week rollout, sp=reject, and why Gmail enforcement matters.",
+ "date": "2026-12-04",
+ "time": "10:58",
+ "keywords": "dmarc p=none to p=reject, dmarc enforcement, move dmarc to reject, dmarc quarantine vs reject, dmarc policy rollout, sp=reject, dmarc 2026",
+ "category": "Guides",
+ "affiliate_url": "",
+ "question": "How do I move DMARC from p=none to p=reject without blocking my own email?",
+ "qtype": "change",
+ "cta": "Get a security risk assessment",
+ "offer_box": {
+  "href": "/cybersecurity-services"
+ },
+ "image": {
+  "style": "v2",
+  "cluster": "Email security",
+  "alt": "DMARC p=none to p=reject: p=none only monitors, p=quarantine sends failing mail to spam, p=reject blocks spoofing; rollout over four to eight weeks after listing every legitimate sender",
+  "explain": {
+   "layout": "rules",
+   "palette": "tide",
+   "kicker": "DMARC policies",
+   "headline": "none, quarantine, reject",
+   "subject_icon": "envelope",
+   "subject": "Your domain",
+   "items": [
+    {
+     "mark": "no",
+     "label": "p=none",
+     "note": "Monitors only, no protection"
+    },
+    {
+     "mark": "warn",
+     "label": "p=quarantine",
+     "note": "Failing mail goes to spam"
+    },
+    {
+     "mark": "yes",
+     "label": "p=reject",
+     "note": "Spoofed mail refused"
+    }
+   ],
+   "footnote": "Enforce only after every real sender passes."
+  },
+  "cover": {
+   "headline": "DMARC to p=reject",
+   "number": "4 to 8 weeks",
+   "kicker": "Enforce without losing mail"
+  },
+  "figures": [
+   {
+    "under": "the-rollout",
+    "alt": "DMARC rollout timeline: weeks 1 to 3 at p=none with reports, weeks 4 to 5 at p=quarantine, weeks 6 to 8 at p=reject, then add sp=reject for subdomains",
+    "explain": {
+     "layout": "timeline",
+     "palette": "sage",
+     "kicker": "Safe rollout",
+     "headline": "From none to reject",
+     "items": [
+      {
+       "icon": "chart",
+       "date": "Wk 1 to 3",
+       "label": "p=none, read reports"
+      },
+      {
+       "icon": "envelope",
+       "date": "Wk 4 to 5",
+       "label": "p=quarantine"
+      },
+      {
+       "icon": "shield",
+       "date": "Wk 6 to 8",
+       "label": "p=reject",
+       "hot": true
+      },
+      {
+       "icon": "lock",
+       "date": "Ongoing",
+       "label": "sp=reject, monitor"
+      }
+     ],
+     "footnote": "Typical small company timeline."
+    }
+   },
+   {
+    "under": "why-now",
+    "alt": "DMARC enforcement dates: Microsoft enforces for Outlook.com bulk senders since May 5 2025, Gmail active enforcement since November 2025",
+    "explain": {
+     "layout": "timeline",
+     "palette": "ember",
+     "kicker": "Mailbox providers",
+     "headline": "Enforcement is here",
+     "items": [
+      {
+       "icon": "envelope",
+       "date": "Feb 2024",
+       "label": "Gmail, Yahoo rules"
+      },
+      {
+       "icon": "building",
+       "date": "May 2025",
+       "label": "Microsoft enforces"
+      },
+      {
+       "icon": "warning",
+       "date": "Nov 2025",
+       "label": "Gmail rejections",
+       "hot": true
+      }
+     ],
+     "footnote": "Sources: PowerDMARC; EasyDMARC; Valimail."
+    }
+   }
+  ]
+ },
+ "key_numbers": {
+  "title": "Key numbers",
+  "rows": [
+   {
+    "label": "Bulk sender threshold",
+    "value": "5,000 messages a day",
+    "note": "Gmail, Yahoo, Outlook.com"
+   },
+   {
+    "label": "Microsoft enforcement began",
+    "value": "May 5, 2025",
+    "note": "Outlook.com bulk senders"
+   },
+   {
+    "label": "Gmail active enforcement",
+    "value": "November 2025",
+    "note": "Temporary and permanent rejections"
+   },
+   {
+    "label": "Typical time from none to reject",
+    "value": "4 to 8 weeks",
+    "note": "Small and mid-size companies"
+   },
+   {
+    "label": "Policy that blocks spoofing",
+    "value": "p=reject",
+    "note": "Plus sp=reject for subdomains"
+   }
+  ],
+  "source": "Sources: PowerDMARC; EasyDMARC; Valimail. Checked December 4, 2026."
+ },
+ "faqs": [
+  [
+   "What is the difference between DMARC p=none and p=reject?",
+   "p=none tells receivers to deliver failing mail normally and only send reports, so it gives no protection. p=reject tells them to refuse mail that fails DMARC, which stops others sending email as your domain. p=quarantine is the middle step that sends failing mail to spam."
+  ],
+  [
+   "How long does it take to move DMARC from p=none to p=reject?",
+   "For most small and mid-size companies, four to eight weeks: two to four weeks of reports to find every sender, a couple of weeks at p=quarantine, then p=reject once only unknown sources are failing."
+  ],
+  [
+   "Will p=reject block my own emails?",
+   "Only if a legitimate sender is not aligned with SPF or DKIM. That is why you read the aggregate reports and fix every sending tool before enforcing. Forwarded mail is the most common edge case, and DKIM signing reduces it."
+  ],
+  [
+   "Is DMARC p=none enough for Gmail and Yahoo?",
+   "It meets the minimum bulk sender requirement of having a DMARC record, but it does not protect your domain from spoofing. Gmail moved to active enforcement in November 2025, and reaching p=reject is the recommended end state."
+  ],
+  [
+   "What does sp=reject do in DMARC?",
+   "The sp tag sets the policy for subdomains. Setting sp=reject stops attackers sending email from made-up subdomains of your domain that have no DMARC record of their own."
+  ],
+  [
+   "Does Microsoft require DMARC?",
+   "Since May 5, 2025, Microsoft requires SPF, DKIM and DMARC for bulk senders sending over 5,000 messages a day to Outlook.com, Hotmail and Live addresses."
+  ]
+ ],
+ "word_count": 639,
+ "read_time": 3,
+ "body": "<p><strong>Short answer.</strong> A DMARC record set to <code>p=none</code> only watches; it does not stop anyone sending email as your domain. To protect the domain you move to <code>p=quarantine</code> and then <code>p=reject</code>, but only after every legitimate sender (your mail provider, CRM, invoicing tool, cold email platform) passes SPF or DKIM in alignment. Done in order, most small companies get from none to reject in four to eight weeks without losing real mail. The pressure is higher in 2026: Gmail moved to active enforcement in November 2025, including permanent rejections for senders that fail its rules (<a href=\"https://easydmarc.com/blog/dmarc-best-practices/?page=3\">EasyDMARC</a>), and Microsoft has enforced SPF, DKIM and DMARC for bulk senders to Outlook.com since May 5, 2025 (<a href=\"https://powerdmarc.com/dmarc-requirements\">PowerDMARC</a>).</p><h2 id=\"none-quarantine-reject\">What p=none, p=quarantine and p=reject do</h2><table><thead><tr><th>Policy</th><th>What receivers do with failing mail</th><th>Protects you?</th></tr></thead><tbody><tr><td><code>p=none</code></td><td>Deliver as normal, send you reports</td><td>No, monitoring only</td></tr><tr><td><code>p=quarantine</code></td><td>Send to spam or junk</td><td>Partly</td></tr><tr><td><code>p=reject</code></td><td>Refuse the message</td><td>Yes, full protection</td></tr></tbody></table><p>Many companies published <code>p=none</code> in 2024 to meet the Google and Yahoo bulk sender rules and stopped there. That passes the minimum check, but anyone can still send phishing as your domain. If you have not set up reporting yet, start with our <a href=\"/blog/dmarc-monitoring-setup-guide/\">DMARC monitoring setup guide</a>.</p><h2 id=\"before-you-enforce\">Before you enforce: the sender inventory</h2><p>Every tool that sends email as your domain must pass DMARC first. Read two to four weeks of aggregate (rua) reports and list each source:</p><ul><li><strong>Your mailbox provider:</strong> Google Workspace or Microsoft 365, with DKIM turned on for your domain.</li><li><strong>Marketing and CRM:</strong> HubSpot, Mailchimp, Klaviyo and similar, each with its own DKIM key on your domain.</li><li><strong>Transactional mail:</strong> invoices, password resets, receipts from your app or billing system.</li><li><strong>Cold email:</strong> best kept on separate sending domains so outreach never risks your main domain.</li><li><strong>Forgotten senders:</strong> the old website contact form, a scanner, a helpdesk, a payroll tool.</li></ul><p>Anything that fails alignment needs fixing at the source, not by loosening DMARC. Our <a href=\"/blog/dmarc-failing-fix/\">DMARC failing fix guide</a> covers the common alignment problems, and the <a href=\"/blog/spf-record-too-many-lookups-fix/\">SPF too many lookups fix</a> handles the 10-lookup limit that often breaks SPF.</p><h2 id=\"the-rollout\">The rollout, week by week</h2><table><thead><tr><th>Week</th><th>Record</th><th>What you check</th></tr></thead><tbody><tr><td>1 to 3</td><td><code>p=none; rua=...</code></td><td>Every legitimate source listed and passing</td></tr><tr><td>4 to 5</td><td><code>p=quarantine</code></td><td>Spam complaints, missing invoices, reports of mail in junk</td></tr><tr><td>6 to 8</td><td><code>p=reject</code></td><td>Reports show only unknown sources failing</td></tr><tr><td>Ongoing</td><td><code>p=reject; sp=reject</code></td><td>Subdomains covered; new tools added before they send</td></tr></tbody></table><p>Two details catch people out. First, the <code>sp=</code> tag sets the policy for subdomains; leave it out and attackers can spoof <code>billing.yourdomain.com</code>. Second, forwarding and mailing lists can break SPF and sometimes DKIM. The updated DMARC standard tells receivers to treat <code>p=reject</code> as quarantine for indirect mail such as forwarding (<a href=\"https://easydmarc.com/blog/dmarc-best-practices/?page=3\">EasyDMARC</a>), so make sure DKIM is set up everywhere: it survives forwarding far better than SPF.</p><h2 id=\"why-now\">Why do it now</h2><ul><li><strong>Mailbox providers:</strong> Gmail stopped tolerating non-compliant bulk mail in November 2025 (<a href=\"https://www.valimail.com/?p=11424\">Valimail</a>), and Microsoft enforces for Outlook.com senders above 5,000 messages a day.</li><li><strong>Governments and regulators:</strong> US federal agencies, the UK public sector and others require <code>p=reject</code> on their own domains (<a href=\"https://powerdmarc.com/dmarc-requirements\">PowerDMARC</a>), and customers increasingly ask about it in security questionnaires.</li><li><strong>AI-written phishing:</strong> convincing fake invoices are now cheap to produce. A domain at <code>p=reject</code> cannot be used for them at the big mailbox providers.</li></ul><p>DMARC is also one of the few security fixes that improves deliverability at the same time. It is the first item in our <a href=\"/blog/post-quantum-checklist-small-business/\">security checklist</a> work for email and part of every <a href=\"/email-infrastructure\">email infrastructure</a> build.</p><h2 id=\"get-it-done\">Want it done for you?</h2><p>Our <a href=\"/cybersecurity-services\">cybersecurity services</a> include SPF, DKIM and DMARC on every plan: we publish the records, read the reports, fix each failing sender and move the policy to <code>p=reject</code> step by step, then keep monitoring it monthly. Quoted after a free call and billed monthly.</p>",
+ "lead": {
+  "alt": "Person typing on a MacBook Pro at a desk",
+  "caption": "Moving DMARC from p=none to p=reject stops others sending email as your domain.",
+  "credit": "Photo: Glenn Carstens-Peters on Unsplash",
+  "fit": "cover"
+ }
+}

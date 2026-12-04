@@ -1,0 +1,189 @@
+{
+ "slug": "microsoft-365-google-workspace-security-checklist",
+ "title": "Microsoft 365 and Google Workspace Security Checklist for 2026",
+ "desc": "A 12-step Microsoft 365 and Google Workspace security checklist for 2026: MFA, admin accounts, legacy auth, forwarding, app access, DMARC and alerts to set.",
+ "date": "2026-12-04",
+ "time": "10:58",
+ "keywords": "microsoft 365 security checklist, google workspace security checklist, microsoft 365 hardening, google workspace hardening, m365 admin center mfa, security defaults, block legacy authentication",
+ "category": "Guides",
+ "affiliate_url": "",
+ "question": "Which Microsoft 365 and Google Workspace security settings should a small business turn on first?",
+ "qtype": "change",
+ "cta": "Get a security risk assessment",
+ "offer_box": {
+  "href": "/cybersecurity-services"
+ },
+ "image": {
+  "style": "v2",
+  "cluster": "Security explainers",
+  "alt": "Microsoft 365 and Google Workspace security checklist: MFA for everyone, phishing-resistant admin sign-in, block legacy authentication, stop external forwarding, review app access, DKIM and DMARC, alerts",
+  "explain": {
+   "layout": "rules",
+   "palette": "sage",
+   "kicker": "12 settings that matter",
+   "headline": "Lock down your suite",
+   "subject_icon": "building",
+   "subject": "M365 and Workspace",
+   "items": [
+    {
+     "mark": "yes",
+     "label": "MFA for everyone",
+     "note": "Admin center requires it"
+    },
+    {
+     "mark": "yes",
+     "label": "Block legacy auth",
+     "note": "Old protocols skip MFA"
+    },
+    {
+     "mark": "yes",
+     "label": "Stop external forwarding",
+     "note": "Classic takeover sign"
+    },
+    {
+     "mark": "yes",
+     "label": "DKIM and DMARC",
+     "note": "Move to p=reject"
+    }
+   ],
+   "footnote": "Sources: Microsoft MC1215070; Kaseya; Decryption Digest."
+  },
+  "cover": {
+   "headline": "M365 and Workspace security",
+   "number": "12 settings",
+   "kicker": "2026 security checklist"
+  },
+  "figures": [
+   {
+    "under": "identity-first",
+    "alt": "Microsoft 365 admin center MFA enforcement from February 9 2026 covering admin.microsoft.com, admin.cloud.microsoft and portal.office.com",
+    "explain": {
+     "layout": "timeline",
+     "palette": "tide",
+     "kicker": "Microsoft MFA push",
+     "headline": "MFA is now required",
+     "items": [
+      {
+       "icon": "key",
+       "date": "2024",
+       "label": "Azure portal first"
+      },
+      {
+       "icon": "building",
+       "date": "Feb 9, 2026",
+       "label": "M365 admin center",
+       "hot": true
+      },
+      {
+       "icon": "lock",
+       "date": "Your move",
+       "label": "MFA for every user"
+      }
+     ],
+     "footnote": "Source: Microsoft message MC1215070."
+    }
+   },
+   {
+    "under": "watch-it",
+    "alt": "Four alerts to set: new admin role assigned, MFA disabled, new external forwarding rule, sign-in from a new country",
+    "explain": {
+     "layout": "rules",
+     "palette": "ember",
+     "kicker": "Keep watching",
+     "headline": "Four alerts to switch on",
+     "subject_icon": "warning",
+     "subject": "Alerts",
+     "items": [
+      {
+       "mark": "warn",
+       "label": "New admin role",
+       "note": "First attacker move"
+      },
+      {
+       "mark": "warn",
+       "label": "MFA disabled",
+       "note": "Precedes takeover"
+      },
+      {
+       "mark": "warn",
+       "label": "External forwarding rule",
+       "note": "Mail copied out"
+      },
+      {
+       "mark": "warn",
+       "label": "New country sign-in",
+       "note": "Stolen password"
+      }
+     ],
+     "footnote": "Route each alert to a named person."
+    }
+   }
+  ]
+ },
+ "key_numbers": {
+  "title": "Key numbers",
+  "rows": [
+   {
+    "label": "M365 admin center MFA enforced",
+    "value": "February 9, 2026",
+    "note": "Microsoft MC1215070"
+   },
+   {
+    "label": "Settings in this checklist",
+    "value": "12",
+    "note": "Identity, side doors, email, devices"
+   },
+   {
+    "label": "Workspace tenants with a critical misconfiguration",
+    "value": "68%",
+    "note": "Obsidian Security, via Decryption Digest"
+   },
+   {
+    "label": "Break-glass accounts to keep",
+    "value": "2",
+    "note": "Excluded from policies, alerted"
+   },
+   {
+    "label": "Review cadence",
+    "value": "every quarter",
+    "note": "Admins, app consents, sharing"
+   }
+  ],
+  "source": "Sources: Microsoft MC1215070; Exclaimer; Kaseya; Decryption Digest. Checked December 4, 2026."
+ },
+ "faqs": [
+  [
+   "What are the most important Microsoft 365 security settings?",
+   "Multi-factor login for every user through Security defaults or Conditional Access, phishing-resistant MFA for admins, separate admin accounts, blocking legacy authentication, stopping automatic external forwarding, reviewing third-party app consents, DKIM and DMARC, and alerts for new admin roles and forwarding rules."
+  ],
+  [
+   "Is MFA required for the Microsoft 365 admin center?",
+   "Yes. Microsoft message MC1215070 says that from February 9, 2026, users cannot sign in to the Microsoft 365 admin center without completing multi-factor authentication. It covers admin.microsoft.com, admin.cloud.microsoft and portal.office.com/adminportal/home."
+  ],
+  [
+   "How do I secure Google Workspace?",
+   "Enforce 2-Step Verification for everyone, use security keys or passkeys for admins, keep super admin accounts separate and unlicensed, restrict third-party app access, limit Drive sharing, turn on DKIM and DMARC, enable advanced phishing and malware protection, and set admin alerts."
+  ],
+  [
+   "What are Microsoft 365 Security defaults?",
+   "Security defaults are a free setting on every Microsoft 365 plan that turns on multi-factor authentication for all users, requires it for admins, and blocks legacy authentication, with no custom configuration."
+  ],
+  [
+   "What is a break-glass account?",
+   "A break-glass account is an emergency admin account kept outside normal sign-in policies, with a long password stored offline and alerts on every use, so a broken policy or lost MFA device cannot lock the company out of its own tenant."
+  ],
+  [
+   "How often should I review Microsoft 365 or Google Workspace security?",
+   "Keep alerts on all the time and review the admin list, app consents, sharing settings and forwarding rules every quarter, because exceptions and new tools cause settings to drift."
+  ]
+ ],
+ "word_count": 672,
+ "read_time": 3,
+ "body": "<p><strong>Short answer.</strong> Most small-company breaches start inside the email and office suite: a stolen password, an admin account without multi-factor login, an old protocol that skips it, or a forwarding rule nobody noticed. The checklist below covers the twelve settings that matter most in Microsoft 365 and Google Workspace. Microsoft has been forcing the issue: since <strong>February 9, 2026</strong> nobody can sign in to the Microsoft 365 admin center without multi-factor authentication (<a href=\"https://mc.merill.net/message/MC1215070\">Microsoft message MC1215070</a>). On the Google side, one security guide cites Obsidian Security research that 68% of Workspace tenants have at least one critical misconfiguration (<a href=\"https://www.decryptiondigest.com/blog/google-workspace-security-hardening\">Decryption Digest</a>). Most of the list takes an afternoon.</p><h2 id=\"identity-first\">Identity first: sign-in and admin accounts</h2><ol><li><strong>Multi-factor login for everyone.</strong> In Microsoft 365, Security defaults turn on organisation-wide MFA on every plan in minutes (<a href=\"https://exclaimer.com/email-signature-handbook/microsoft-365-mfa-setup-guide/\">Exclaimer</a>); use Conditional Access instead if you have E3, E5 or Business Premium. In Google Workspace, enforce 2-Step Verification for every organisational unit.</li><li><strong>Phishing-resistant methods for admins.</strong> Passkeys or security keys for anyone with admin rights. Text message codes are the weakest option.</li><li><strong>Separate admin accounts.</strong> Admins use a normal account for daily work and a separate admin account only for admin tasks. Google guidance recommends that super admin accounts do not carry a Workspace licence at all (<a href=\"https://www.decryptiondigest.com/blog/google-workspace-security-hardening\">Decryption Digest</a>).</li><li><strong>Two break-glass accounts.</strong> Two emergency admin accounts with long passwords stored offline, excluded from Conditional Access but alerted on every sign-in, so a misconfigured policy cannot lock you out.</li><li><strong>Fewer admins.</strong> Count global admins and super admins. Two to four is plenty for a small company; everyone else gets a narrower role.</li></ol><h2 id=\"close-the-side-doors\">Close the side doors</h2><ol><li><strong>Block legacy authentication.</strong> Old protocols such as basic auth, POP and IMAP with passwords skip MFA entirely. Disable basic authentication and allow IMAP and POP only through OAuth (<a href=\"https://www.kaseya.com/download/25774\">Kaseya</a>).</li><li><strong>Stop automatic external forwarding.</strong> Attackers who get into a mailbox set a rule that copies every email out. Block auto-forwarding to outside addresses by default and allow exceptions on request.</li><li><strong>Review third-party app access.</strong> List the apps users have granted access to mail and files (OAuth consents). Remove what nobody uses and require admin approval for new ones.</li><li><strong>Limit external sharing.</strong> Default sharing in SharePoint, OneDrive and Google Drive to people inside the company, or to named people only, never \"anyone with the link.\"</li></ol><h2 id=\"email-and-devices\">Email and devices</h2><ol><li><strong>SPF, DKIM and DMARC.</strong> Turn on DKIM signing in the admin console and move DMARC to enforcement with our <a href=\"/blog/dmarc-p-none-to-p-reject/\">p=none to p=reject guide</a>. Our <a href=\"/email-infrastructure\">email infrastructure</a> work sets these up for every domain you send from.</li><li><strong>Turn on built-in mail protection.</strong> Defender for Office 365 safe links and attachments where your plan includes them, and Gmail's advanced phishing and malware protection settings in Google Workspace.</li><li><strong>Manage devices that hold company data.</strong> Require a screen lock and encryption on phones and laptops that sync mail and files, and keep the ability to wipe company data from a lost device.</li></ol><h2 id=\"watch-it\">Then watch it</h2><p>Settings drift. A temporary exception for a new hire becomes permanent, a contractor keeps access, a test policy is never switched on. Set alerts for new admin role assignments, MFA being disabled, new forwarding rules and sign-ins from unusual countries, and review the admin list and app consents every quarter.</p><table><thead><tr><th>Alert</th><th>Why it matters</th></tr></thead><tbody><tr><td>New admin role assigned</td><td>The first thing an attacker does after getting in</td></tr><tr><td>MFA disabled or reset</td><td>Often precedes account takeover</td></tr><tr><td>New external forwarding rule</td><td>Classic sign of a compromised mailbox</td></tr><tr><td>Sign-in from a new country</td><td>Stolen password being used</td></tr></tbody></table><h2 id=\"get-help\">Want it done for you?</h2><p>This checklist is the \"cloud security hardening\" part of our <a href=\"/cybersecurity-services\">cybersecurity services</a>. The Protect plan hardens one Microsoft 365 or Google Workspace environment, sets up the alerts above so they reach a named person, and reviews them monthly. We start read-only and change nothing without your approval. If you are also preparing for the post-quantum change, the <a href=\"/blog/post-quantum-checklist-small-business/\">post-quantum checklist</a> uses the same inventory, and our <a href=\"/blog/ai-pentesting-explained/\">AI pentesting guide</a> explains why these basics are the first thing automated attackers check.</p>",
+ "lead": {
+  "alt": "Team working together on laptops around a table",
+  "caption": "Most small-company breaches start in the email and office suite: one stolen password or one admin without multi-factor login.",
+  "credit": "Photo: Annie Spratt on Unsplash",
+  "fit": "cover"
+ }
+}
