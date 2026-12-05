@@ -486,6 +486,8 @@
    <button class="faq-question">, and iPhone Safari paints unstyled button text in its blue.
    Give the button its own dark, bold text so every phone shows what desktop shows. The +
    turns into a close mark when the answer is open. Long answers are never cut off.
+   The icon rule is span:last-child only: 127 older FAQs put the question itself in a <span>
+   followed by an <svg> arrow, and that span must keep its full width.
    Style only: no question, answer, heading or FAQ markup changes. */
 .faq-question {
   color: #1e293b;
@@ -498,7 +500,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.faq-question > span {
+.faq-question > span:last-child {
   flex-shrink: 0;
   width: 24px;
   text-align: center;
@@ -509,7 +511,7 @@
   transition: transform 0.2s ease, color 0.2s ease;
 }
 
-.faq-item.active .faq-question > span {
+.faq-item.active .faq-question > span:last-child {
   transform: rotate(45deg);
   color: #F45407;
 }
