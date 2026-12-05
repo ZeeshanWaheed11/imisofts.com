@@ -45,6 +45,13 @@ OFFERS = {
     '/gohighlevel-services': ('Need GoHighLevel set up or automated?',
         'Our GoHighLevel team builds the automations, funnels, A2P registration and white-label SaaS setup for you.',
         'See GoHighLevel services'),
+    # 2026-12-06: security stories (Engine Rules section 21: the security beat sells /cybersecurity-services).
+    # Only a spec that asks for it with "offer_box": {"href": "/cybersecurity-services"} gets this box; pick() never
+    # chooses it. The seven security guides of 4 Dec 2026 that already name it are on ops/offer_box_existing.txt,
+    # so those published pages stay exactly as they are.
+    '/cybersecurity-services': ('Want to find your security gaps before an attacker does?',
+        'imisofts runs security risk assessments, hardens cloud and email accounts and sets up monitoring, with the fixes included. Monthly plans, quoted to your scope.',
+        'See cybersecurity services'),
     '/ai-automation': ('Want this workflow automated for your business?',
         'imisofts builds custom AI agents and n8n workflows that take repetitive work off your team, connected to the tools you already use.',
         'See AI automation'),
