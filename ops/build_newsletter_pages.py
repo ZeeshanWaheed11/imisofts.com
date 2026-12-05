@@ -49,32 +49,37 @@ def render(path, title, desc, main, ld, noindex=False):
     return ND.put(os.path.join(ROOT, path.strip('/'), 'index.html'), s + main + tail)
 
 
+def rows(items):
+    """Plain rows in the newsdesk style: a title and one line under it."""
+    return '<ul class="nd-rows">%s</ul>' % ''.join(
+        '<li><div class="nd-row"><strong>%s</strong><span class="nd-x">%s</span></div></li>' % x for x in items)
+
+
 def newsletter_page():
     news = ND.load_news()
     card = NL.card_html("page", "page", "Join imisofts AI, free",
-                        "Twice a week, five minutes. Your first email arrives the moment you join.", "imi-nl-hero")
-    gets = ''.join('<div class="nd-card"><h3>%s</h3><p>%s</p></div>' % x for x in (
-        ('The big story', 'What changed in AI or security this week, and what it means for a business like yours.'),
-        ('Security watch', 'One threat worth knowing about, and a fix you can make in five minutes.'),
-        ('Do this today', 'One AI workflow or tool you can set up today, not someday.')))
-    how = ''.join('<div class="nd-card"><h3>%s</h3><p>%s</p></div>' % x for x in (
-        ('Five minutes, twice a week', 'Short enough to read with your morning coffee. Long enough to stay ahead.'),
-        ('Checked at the source', 'Written to the same rules as our newsdesk: the primary source, a date, and corrections in the open.'),
-        ('No spam, ever', 'One click unsubscribes you from any email. We never sell or share your address.')))
-    m = ('<main id="main" class="nd-page">\n'
-         '<section class="nd-hero" aria-labelledby="nl-title"><div class="container">%s<p class="nd-eyebrow">imisofts AI</p>'
-         '<h1 id="nl-title">Stay ahead of AI in <em>5 minutes, twice a week</em></h1>'
-         '<p class="nd-lead">The AI, security and growth news that matters for people who run a business, plus one thing you can do today. Free, from the imisofts newsdesk.</p>'
-         '%s</div></section>\n'
-         '<section class="nd-section" aria-labelledby="nl-get"><div class="container"><div class="nd-wrap"><div class="nd-head"><h2 id="nl-get">What you get in every email</h2><p>Same order every time</p></div>'
-         '<div class="nd-cards nd-cards--3">%s</div></div></div></section>\n'
-         '<section class="nd-section nd-section--grey" aria-labelledby="nl-how"><div class="container"><div class="nd-wrap"><div class="nd-head"><h2 id="nl-how">How it works</h2><p>Sent from growth@imisofts.com</p></div>'
-         '<div class="nd-cards nd-cards--3">%s</div></div></div></section>\n'
-         '<section class="nd-section" aria-labelledby="nl-latest"><div class="container"><div class="nd-wrap"><div class="nd-head"><h2 id="nl-latest">Recent stories from the desk</h2><p>The kind of news each email covers</p></div>'
-         '<ul class="nd-list">%s</ul><a class="nd-more" href="/newsdesk/">Open the newsdesk <span aria-hidden="true">&rarr;</span></a>'
-         '<p class="nd-lead" style="font-size:14px;margin-top:28px">By joining you agree to get imisofts AI by email. Read our <a href="/privacy-policy" style="text-decoration:underline">privacy policy</a>.</p>'
-         '</div></div></section>\n</main>\n'
-         ) % (ND.crumbs([('Home', '/'), ('Newsletter', None)]), card, gets, how, ''.join(ND.story(a) for a in news[:6]))
+                        "Twice a week, five minutes. Your first email arrives the moment you join.")
+    gets = rows((('The big story', 'What changed in AI or security this week, and what it means for a business like yours.'),
+                 ('Security watch', 'One threat worth knowing about, and a fix you can make in five minutes.'),
+                 ('Do this today', 'One AI workflow or tool you can set up today, not someday.')))
+    how = rows((('Five minutes, twice a week', 'Short enough to read with your morning coffee. Long enough to stay ahead.'),
+                ('Checked at the source', 'Written to the same rules as our newsdesk: the primary source, a date, and corrections in the open.'),
+                ('No spam, ever', 'One click unsubscribes you from any email. We never sell or share your address.')))
+    recent = '<ol class="nd-rows">%s</ol>' % ''.join(
+        '<li><a class="nd-row" href="/blog/%s/"><strong>%s</strong><span class="nd-m"><time datetime="%s">%s</time>%s</span></a></li>'
+        % (a['slug'], esc(a['title']), a['date'], ND.dayname(a['date']), ('<span>%s</span>' % esc(ND.bname[a['beat']])) if a['beat'] else '') for a in news[:6])
+    m = ('<main id="main" class="nd-page">\n<div class="container"><div class="nd-shell">'
+         + ND.mast([('Home', '/'), ('Newsletter', None)], 'Stay ahead of AI in 5 minutes, twice a week',
+                   'The AI, security and growth news that matters for people who run a business, plus one thing you can do today. Free, from the imisofts Newsdesk.', hid='nl-title')
+         + '<hr class="nd-rule"><div class="nd-grid">'
+         + '<div class="nd-sub nd-sticky" style="padding-top:0">' + card + '</div>'
+         + '<div class="nd-feed">'
+         + '<section aria-labelledby="nl-get"><div class="nd-feedhead" style="padding-top:0"><h2 id="nl-get">What you get in every email</h2><p>Same order every time</p></div>' + gets + '</section>'
+         + '<section aria-labelledby="nl-how"><div class="nd-feedhead"><h2 id="nl-how">How it works</h2><p>Sent from growth@imisofts.com</p></div>' + how + '</section>'
+         + '<section aria-labelledby="nl-latest"><div class="nd-feedhead"><h2 id="nl-latest">Recent stories from the desk</h2><p>The kind of news each email covers</p></div>' + recent
+         + '<p class="nd-links"><a href="/newsdesk/">Open the newsdesk</a></p></section>'
+         + '<p class="nd-fine">By joining you agree to get imisofts AI by email. Read our <a href="/privacy-policy">privacy policy</a>.</p>'
+         + '</div></div></div></div>\n</main>\n')
     title = 'imisofts AI Newsletter: AI, Security and Growth News, Free'
     desc = 'imisofts AI is a free email for people who run a business: the AI, security and growth news that matters, and one thing to do today. Five minutes, twice a week.'
     ld = ND.ld_page('/newsletter/', 'imisofts AI newsletter', desc, [('Home', '/'), ('Newsletter', None)])
@@ -82,12 +87,11 @@ def newsletter_page():
 
 
 def welcome_page():
-    m = ('<main id="main" class="nd-page">\n'
-         '<section class="nd-hero" aria-labelledby="nl-title"><div class="container"><p class="nd-eyebrow">imisofts AI</p>'
-         '<h1 id="nl-title">You\'re in. <em>Day one starts now.</em></h1>'
-         '<p class="nd-lead">Your welcome email is on its way from growth@imisofts.com. If it is not in your inbox in a minute, check Promotions or Spam, and drag it to Primary so the next one finds you.</p>'
-         '<div class="nd-actions"><a class="nd-btn nd-btn-primary" href="/newsdesk/">Read today\'s AI news <span aria-hidden="true">&rarr;</span></a>'
-         '<a class="nd-btn nd-btn-secondary" href="/">Back to imisofts.com</a></div></div></section>\n</main>\n')
+    m = ('<main id="main" class="nd-page">\n<div class="container"><div class="nd-shell">'
+         + '<header class="nd-mast"><h1 id="nl-title">You\'re in. Day one starts now.</h1>'
+         '<p class="nd-dek">Your welcome email is on its way from growth@imisofts.com. If it is not in your inbox in a minute, check Promotions or Spam, and drag it to Primary so the next one finds you.</p>'
+         '<div class="nd-actions"><a class="nd-btn nd-btn-primary" href="/newsdesk/">Read today\'s AI news</a>'
+         '<a class="nd-btn nd-btn-secondary" href="/">Back to imisofts.com</a></div></header></div></div>\n</main>\n')
     title = 'You are in | imisofts AI'
     desc = 'Welcome to imisofts AI. Your first email is on its way.'
     ld = ND.ld_page('/newsletter/welcome/', 'Welcome to imisofts AI', desc, [('Home', '/'), ('Newsletter', '/newsletter/'), ('Welcome', None)])
