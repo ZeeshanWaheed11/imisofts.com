@@ -206,9 +206,26 @@ ALLOWED_DIRS = ("newsdesk", "newsletter")
 V2_MARK = 'data-article-design="v2"'
 
 
-def allowed(path, html):
+# Existing articles Zeeshan has opened to the box (5 Dec 2026, 20:30: "add on one article and show
+# me the position of the box first ... If everything goes smooth then add on all"). One slug per line.
+OPTED_IN = os.path.join(ROOT, "ops", "newsletter_pages.txt")
+
+
+def opted_in():
+    try:
+        return {l.strip() for l in open(OPTED_IN, encoding="utf-8") if l.strip() and not l.startswith("#")}
+    except OSError:
+        return set()
+
+
+def allowed(path, html, _opt=[]):
     rel = os.path.relpath(path, ROOT).replace(os.sep, "/")
     if rel.split("/", 1)[0] in ALLOWED_DIRS:
+        return True
+    if not _opt:
+        _opt.append(opted_in())
+    parts = rel.split("/")
+    if len(parts) == 3 and parts[0] == "blog" and parts[2] == "index.html" and parts[1] in _opt[0]:
         return True
     return V2_MARK in html
 

@@ -531,6 +531,13 @@ def main():
     feed(news); sitemap(news, [(t, tracks[t['slug']]) for t in live])
     try: home_latest(news)
     except Exception as e: print('home latest: skipped (%s)' % e)
+    # 2026-12-05: these pages copy the footer from an article without the signup box, so the box
+    # (footer block, CSS, script) is put back on every page allowed to carry it. Never blocks a build.
+    try:
+        import inject_newsletter
+        inject_newsletter.main()
+    except Exception as e:
+        print('newsletter box: skipped (%s)' % e)
     print('newsdesk: built', len(made), 'pages | news articles', len(news), '| with a real publish time', sum(1 for a in news if a['stamp']), '| beats', {b['slug']: sum(1 for a in news if a['beat'] == b['slug']) for b in BEATS}, '| in no beat', sum(1 for a in news if not a['beat']))
 
 _HOME_CARD = re.compile(r'(<a href=")/blog/[^"]+(" style="[^"]*">\s*<span style="[^"]*">Industry News</span>\s*<span style="[^"]*">)[^<]*(</span>)')

@@ -26,6 +26,9 @@ jobs:
       - name: Phone-first design (v2) for new articles only
         run: python3 ops/article_v2.py
         continue-on-error: true
+      - name: Newsletter signup box on the pages allowed to carry it
+        run: python3 ops/inject_newsletter.py
+        continue-on-error: true
       - name: Phone check of new pages (iPhone and Android), report only
         timeout-minutes: 12
         run: |
