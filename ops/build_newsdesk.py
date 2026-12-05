@@ -44,6 +44,15 @@ BEATS = [
 # NEW_FROM on. A spec may name any beat; the guess uses the new beats only for specs dated NEW_FROM or later,
 # so every older story keeps the beat, breadcrumb and listing it had.
 NEW_FROM = '2026-12-05'
+# Search titles of the beat pages (2026-12-05). The heading on the page stays the beat name.
+BEAT_TITLES = {
+    'ai': 'AI News: Model Launches, Prices and Agents | imisofts Newsdesk',
+    'security': 'Security News: Breaches, Scams and Fixes | imisofts Newsdesk',
+    'ai-and-money': 'AI and Money: Jobs, Stocks, the AI Economy | imisofts Newsdesk',
+    'outbound-compliance': 'Outbound Compliance News: TCPA, 10DLC, Email | imisofts Newsdesk',
+    'outbound-tools': 'Sales Tool News: Prices, Limits and Launches | imisofts Newsdesk',
+    'tech': 'Tech News: Big Tech, Chips and Deals | imisofts Newsdesk',
+}
 _CORE = r'tcpa|can-spam|can spam|10dlc|a2p|robocall|stir.?shaken|do not call|do-not-call|\bdnc\b|telemarketing|toll.?free verification|caller id|opt.?out|consent|unsubscribe|sender (requirements|guidelines)|cold (email|calling) laws?|\bspam'
 _CHANNEL = r'\bcall|dial|voice|\bsms\b|\btext|email|outreach|outbound|messag|whatsapp|linkedin|lead gen'
 _RULE = r'\blaws?\b|legal|complian|gdpr|\bfcc\b|\bftc\b|regulat|ruling|lawsuit|settlement|penalt|\bfines?\b|\bban|\brules?\b|privacy|disclosure|registry|solicitation'
@@ -53,8 +62,8 @@ def nl_box():
     """imisofts AI signup card in the newsdesk sidebar (added 2026-12-05). Markup and CSS come from
     ops/inject_newsletter.py, which also puts the shared script in the footer these pages copy."""
     import inject_newsletter as NL
-    return NL.card_html("newsdesk", "newsdesk", "Get this desk in your inbox",
-                        "imisofts AI: the AI, security and growth stories that matter, plus one thing to do today. Twice a week, free.")
+    return NL.card_html("newsdesk", "newsdesk", "Stay ahead of AI in 5 minutes",
+                        "The AI and security news that matters to your business, twice a week. Free.", points=True)
 
 def guess_beat(text):
     if re.search(_CORE, text) or (re.search(_CHANNEL, text) and re.search(_RULE, text)): return 'outbound-compliance'
@@ -161,13 +170,16 @@ CSS = '''
 .rt-item p.rt-sum{font-size:15px;line-height:1.6;margin:0;color:var(--body)}
 .nd-links{display:flex;flex-wrap:wrap;gap:8px 28px;margin:0;padding:20px 0 0;font-size:15px}
 .nd-desk{align-self:start}
-.nd-page .imi-nl-card{margin:0;padding:22px;border:1px solid var(--rule);border-radius:0;background:var(--wash)}
-.nd-page .imi-nl-card .imi-nl-title{font-size:19px;color:var(--ink)}
-.nd-page .imi-nl-card .imi-nl-sub{color:var(--body)}
-.nd-page .imi-nl-card .imi-nl-input{background:#fff;border-radius:4px}
-.nd-page .imi-nl-card .imi-nl-btn{border-radius:4px}
+.nd-page .imi-nl-card{margin:0;padding:22px;border:1px solid var(--rule);border-top:3px solid var(--ink);border-radius:0;background:#fff;box-shadow:none}
+.nd-page .imi-nl-card .imi-nl-kicker,.nd-page .imi-nl-card .imi-nl-title{color:var(--ink)}
+.nd-page .imi-nl-card .imi-nl-title{font-size:21px}
+.nd-page .imi-nl-card .imi-nl-sub,.nd-page .imi-nl-card .imi-nl-points li{color:var(--body)}
+.nd-page .imi-nl-card .imi-nl-points li::before{border-color:var(--ink)}
+.nd-page .imi-nl-card .imi-nl-input,.nd-page .imi-nl-card .imi-nl-btn{border-radius:4px}
 .rt-hero-side .imi-nl-row,.nd-sub .imi-nl-row{flex-direction:column}
 .rt-hero-side .imi-nl-btn,.nd-sub .imi-nl-btn{width:100%}
+.rt-three li,.rt-c,.rt-item{position:relative}
+.rt-three h3 a::after,.rt-c h3 a::after,.rt-item h3 a::after{content:"";position:absolute;inset:0}
 .nd-box{margin-top:28px}
 .nd-box h2{font-size:18px;margin:0;padding:0 0 10px;border-bottom:1px solid var(--rule);line-height:1.4}
 .nd-box ul{list-style:none;margin:0;padding:0}
@@ -217,8 +229,8 @@ a.nd-row:hover strong{text-decoration:underline;text-underline-offset:3px}
 .nd-how p{font-size:15px;color:var(--body);margin:0 0 10px}
 .nd-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .nd-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;border-radius:4px;padding:12px 22px;font-size:15px;font-weight:600;line-height:1.2}
-.nd-btn-primary{background:var(--brand);color:#fff!important}
-.nd-btn-primary:hover{background:#D94A05}
+.nd-btn-primary{background:#D24704;color:#fff!important}
+.nd-btn-primary:hover{background:#B53C03}
 .nd-btn-secondary{background:#fff;color:var(--ink)!important;border:1px solid var(--rule)}
 .nd-btn-secondary:hover{border-color:var(--ink)}
 .nd-fine{font-size:14px;color:var(--meta);margin:28px 0 0}
@@ -230,11 +242,26 @@ a.nd-row:hover strong{text-decoration:underline;text-underline-offset:3px}
 .nd-track tr{padding:16px 0;border-bottom:1px solid var(--rule)}.nd-track td{padding:0;border:0}.nd-track td+td{margin-top:12px}
 .nd-track td[data-th]::before{content:attr(data-th);display:block;font-size:12.5px;font-weight:600;color:var(--meta);margin-bottom:2px}
 .nd-track td.nd-empty{display:none}.nd-how{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:767px){.nd-page{padding:96px 0 64px}.nd-mast h1{font-size:34px!important}.nd-dek{font-size:16px}
-.rt-hero{grid-template-columns:minmax(0,1fr)}.rt-hero .rt-img{grid-column:1;grid-row:1;margin-bottom:14px}.rt-hero-text h2{font-size:26px}
-.rt-three{grid-template-columns:minmax(0,1fr);margin-top:20px}.rt-three li{padding:14px 0;border-top:1px solid var(--rule)}
-.rt-cards{grid-template-columns:minmax(0,1fr);gap:24px}.rt-col{gap:14px}.rt-three h3,.rt-col h3,.rt-item h3,.nd-row strong{font-size:17px}
-.rt-item{grid-template-columns:minmax(0,1fr) 112px;gap:0 16px}.rt-item p.rt-sum{display:none}.nd-prose p,.nd-prose li{font-size:16.5px}}
+@media (max-width:767px){.nd-page{padding:88px 0 56px}.nd-mast{padding-bottom:12px}.nd-mast h1{font-size:30px!important}.nd-dek{font-size:15.5px;margin-top:8px}
+.nd-beats{margin:0 -16px 20px;padding:0 16px;gap:0 22px;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
+.nd-beats a:last-child{margin-right:40px}
+.rt-hero{grid-template-columns:minmax(0,1fr)}.rt-hero .rt-img{grid-column:1;grid-row:1;margin:0 -16px 14px}
+.rt-hero-text h2{font-size:24px;line-height:1.25;margin-bottom:8px}.rt-hero-text p.rt-sum{font-size:15px;line-height:1.5}
+.rt-hero-side{margin:24px 0 4px}.nd-page .imi-nl-card{padding:20px 18px}.nd-page .imi-nl-card .imi-nl-title{font-size:20px}
+.rt-three{grid-template-columns:minmax(0,1fr);margin-top:12px}.rt-three li{padding:14px 0;border-top:1px solid var(--rule)}
+.rt-band{display:none}.rt-cards{display:block}.rt-col{display:block}
+.rt-c{display:grid;grid-template-columns:minmax(0,1fr) 104px;column-gap:14px;align-items:start;padding:14px 0;border-top:1px solid var(--rule)}
+.rt-c .rt-img{grid-column:2;grid-row:1/3;margin:0}.rt-c h3{grid-column:1;grid-row:1}.rt-c .rt-time{grid-column:1;grid-row:2}
+.rt-c--text{grid-template-columns:minmax(0,1fr)}
+.rt-c .rt-img img,.rt-item .rt-img img{border-radius:4px}
+.rt-three h3,.rt-col h3,.rt-item h3,.nd-row strong{font-size:16.5px;line-height:1.38}
+.rt-river-wrap{margin-top:0;border-top:1px solid var(--rule);padding-top:0}
+.rt-river h2.rt-sec{font-size:20px;margin:28px 0 0;padding-bottom:10px;border-bottom:1px solid var(--ink)}
+.rt-item{grid-template-columns:minmax(0,1fr) 104px;gap:0 14px;padding:14px 0}.rt-item--text{grid-template-columns:minmax(0,1fr)}
+.rt-item>div{display:flex;flex-direction:column;min-width:0}.rt-item h3{order:1;margin:0 0 4px}
+.rt-item .rt-kick{order:2;margin:0;display:flex;gap:0 8px;white-space:nowrap;min-width:0}.rt-item .rt-kick span+span::before{content:none}.rt-item .rt-kick span:last-child{order:-1;flex:none}.rt-item .rt-kick span:first-child:not(:last-child){overflow:hidden;text-overflow:ellipsis;min-width:0}.rt-item .rt-kick span:first-child:not(:last-child)::before{content:"\\00B7";margin-right:8px}.rt-item p.rt-sum{display:none}
+.rt-list li:last-child{border-bottom:0}.nd-links{border-top:1px solid var(--rule)}
+.nd-box{margin-top:32px}.nd-prose p,.nd-prose li{font-size:16.5px}}
 '''
 
 def chrome():
@@ -281,9 +308,12 @@ def ld_page(path, name, desc, trail, extra=None):
     if extra: g[0]["mainEntity"] = {"@id": SITE + path + "#list"}; g.append(extra)
     if path == '/newsdesk/':
         g[0]["about"] = {"@id": SITE + "/newsdesk/#newsdesk"}
-        g.append({"@type": "Organization", "@id": SITE + "/newsdesk/#newsdesk", "name": "imisofts Newsdesk", "url": SITE + "/newsdesk/",
+        g.append({"@type": "NewsMediaOrganization", "@id": SITE + "/newsdesk/#newsdesk", "name": "imisofts Newsdesk", "url": SITE + "/newsdesk/",
                   "parentOrganization": {"@id": SITE + "/#organization"}, "publishingPrinciples": SITE + "/newsdesk/editorial-standards/",
-                  "correctionsPolicy": SITE + "/newsdesk/corrections/"})
+                  "ethicsPolicy": SITE + "/newsdesk/editorial-standards/", "verificationFactCheckingPolicy": SITE + "/newsdesk/how-we-report/",
+                  "correctionsPolicy": SITE + "/newsdesk/corrections/", "actionableFeedbackPolicy": SITE + "/newsdesk/corrections/",
+                  "masthead": SITE + "/author/zeeshan-waheed/",
+                  "contactPoint": {"@type": "ContactPoint", "contactType": "Newsroom", "email": "growth@imisofts.com"}})
     return {"@context": "https://schema.org", "@graph": g}
 def itemlist(path, arts):
     return {"@type": "ItemList", "@id": SITE + path + "#list", "numberOfItems": len(arts), "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": "%s/blog/%s/" % (SITE, a['slug']), "name": a['title']} for i, a in enumerate(arts)]}
@@ -330,7 +360,9 @@ def rhead(a, tag='h3'):
 
 REL_JS = ('<script>(function(){var n=Date.now();document.querySelectorAll(".nd-page time[data-rel]").forEach(function(t){'
           'var d=Date.parse(t.getAttribute("datetime"));if(!d)return;var m=Math.round((n-d)/60000);if(m<0||m>=1440)return;'
-          'var h=Math.round(m/60);t.textContent=m<60?(m<2?"1 min ago":m+" mins ago"):(h<2?"1 hour ago":h+" hours ago");});})();</script>\n')
+          'var h=Math.round(m/60);t.textContent=m<60?(m<2?"1 min ago":m+" mins ago"):(h<2?"1 hour ago":h+" hours ago");});'
+          'var b=document.querySelector(".nd-beats"),c=b&&b.querySelector("[aria-current]");if(b&&c&&b.scrollWidth>b.clientWidth)b.scrollLeft=Math.max(0,c.offsetLeft-b.offsetLeft-16);'
+          '})();</script>\n')
 
 def front(pool, beats=True, desk='', river_title='Latest news'):
     """The Reuters-style front for /newsdesk/ and each beat page. Returns the html and the stories shown, in order."""
@@ -351,7 +383,8 @@ def front(pool, beats=True, desk='', river_title='Latest news'):
         h.append('<hr class="rt-band"><section class="rt-cards" aria-label="More top stories">')
         for i, a in enumerate(cards):
             t = texts[i] if i < len(texts) else None
-            h.append('<div class="rt-col"><div>' + rimg(a) + rhead(a) + rtime(a) + '</div>' + (('<div>' + rhead(t) + rtime(t) + '</div>') if t else '') + '</div>')
+            h.append('<div class="rt-col"><div class="rt-c">' + rimg(a) + rhead(a) + rtime(a) + '</div>'
+                     + (('<div class="rt-c rt-c--text">' + rhead(t) + rtime(t) + '</div>') if t else '') + '</div>')
         h.append('</section>')
     items = []
     for a in river:
@@ -373,7 +406,7 @@ def side_desk(trackers=(), top=False):
     t = ('<div class="nd-box"><h2>Trackers</h2><ul>%s</ul></div>' % ''.join(
         '<li><a href="/newsdesk/%s/"><span>%s</span><small>%d dated changes</small></a></li>' % (s, esc(n), k) for s, n, k in trackers)) if trackers else ''
     about = ('<div class="nd-box"><h2>About this desk</h2><p>Every story is checked at the primary source and shows the date and time we published it. '
-             'Editor: <a href="/author/zeeshan-waheed/">Zeeshan Waheed</a>.</p><ul>%s</ul></div>'
+             'Editor: <a href="/author/zeeshan-waheed/">Zeeshan Waheed</a>. Tips and corrections: <a href="mailto:growth@imisofts.com">growth@imisofts.com</a>.</p><ul>%s</ul></div>'
              % ''.join('<li><a href="/newsdesk/%s/"><span>%s</span><small>%s</small></a></li>' % x for x in DESK_LINKS))
     return '<aside class="nd-desk%s" aria-label="About the newsdesk">' % (' nd-desk--top' if top else '') + t + about + '</aside>'
 
@@ -468,7 +501,8 @@ def main():
     trk = [(t['slug'], t['name'], len(tracks[t['slug']])) for t in live]
     body, shown = front(news, True, side_desk(trk, top=True))
     m = ('<main id="main" class="nd-page">\n<div class="container"><div class="nd-shell">'
-         '<header class="nd-mast"><h1 id="nd-title">Newsdesk</h1></header>' + beatnav(news, 'all') + body
+         '<header class="nd-mast"><h1 id="nd-title">imisofts Newsdesk</h1><p class="nd-dek">AI, security and tech news for people who run a business. '
+         'Checked at the primary source and stamped with the time we published.</p></header>' + beatnav(news, 'all') + body
          + '</div></div>\n' + REL_JS + '</main>\n')
     d = 'Tech, AI and security news for business owners from the imisofts Newsdesk: AI launches and prices, threats, the AI economy and outbound rule changes, with real publish times.'
     made.append(render('/newsdesk/', 'imisofts Newsdesk: Tech, AI and Security News for Business', d, m, ld_page('/newsdesk/', 'imisofts Newsdesk', d, [('Home', '/'), ('Newsdesk', None)], itemlist('/newsdesk/', shown))))
@@ -480,7 +514,7 @@ def main():
         m = ('<main id="main" class="nd-page">\n<div class="container"><div class="nd-shell">'
              + mast([('Home', '/'), ('Newsdesk', '/newsdesk/'), (b['name'], None)], b['name'], b['line'])
              + beatnav(news, b['slug']) + body + '</div></div>\n' + REL_JS + '</main>\n')
-        t = '%s News | imisofts Newsdesk' % b['name']
+        t = BEAT_TITLES.get(b['slug'], '%s News | imisofts Newsdesk' % b['name'])
         made.append(render(p, t, b['line'], m, ld_page(p, t, b['line'], [('Home', '/'), ('Newsdesk', '/newsdesk/'), (b['name'], None)], itemlist(p, shown))))
     # ---- text pages
     for slug, name, desc, body in TEXT_PAGES:

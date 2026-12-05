@@ -57,8 +57,8 @@ def rows(items):
 
 def newsletter_page():
     news = ND.load_news()
-    card = NL.card_html("page", "page", "Join imisofts AI, free",
-                        "Twice a week, five minutes. Your first email arrives the moment you join.")
+    card = NL.card_html("page", "page", "Get your first email in a minute",
+                        "Your welcome email arrives the moment you join. Then two short emails a week, free.")
     gets = rows((('The big story', 'What changed in AI or security this week, and what it means for a business like yours.'),
                  ('Security watch', 'One threat worth knowing about, and a fix you can make in five minutes.'),
                  ('Do this today', 'One AI workflow or tool you can set up today, not someday.')))
