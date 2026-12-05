@@ -100,14 +100,15 @@
 }
 
 /* Body */
-[data-article-design="v2"] .article-content p,
-[data-article-design="v2"] .article-content li {
+/* :not(.imi-nl-card *): the newsletter box keeps its own type sizes */
+[data-article-design="v2"] .article-content p:not(.imi-nl-card *),
+[data-article-design="v2"] .article-content li:not(.imi-nl-card *) {
   font-size: 18px;
   line-height: 1.7;
   color: var(--v2-text);
 }
 
-[data-article-design="v2"] .article-content p {
+[data-article-design="v2"] .article-content p:not(.imi-nl-card *) {
   margin: 0 0 1.15em;
 }
 
