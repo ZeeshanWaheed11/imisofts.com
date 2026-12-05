@@ -3,8 +3,16 @@
 
 Added 2026-12-05 (Sprint 1 of the imisofts AI plan, stories S3.1, S3.2, S3.6, S3.7).
 
-Scope (changed later on 2026-12-05): only the newsdesk, /newsletter/ and NEW articles built with
-the phone-first design. Existing pages are never touched (see allowed() below).
+Scope (5 Dec 2026, 21:50, Zeeshan: "If you think pilot article is good and didn't disturbed the
+current rankings then do it for all ... following the same sign up box position like forbes, rundown"):
+every blog article (/blog/<slug>/), the newsdesk and /newsletter/. Only the footer block, the CSS and
+the script are added; the article text, title, description, headings and schema are never touched.
+
+Placement, copied from The Rundown's story pages (checked 5 Dec 2026):
+  - phones and tablets (under 1200px): one card right after the article, then the footer box;
+  - desktop (1200px and up, where the blog sidebar shows): the card sits in the sticky right
+    sidebar, under the table of contents (plain HTML, so nothing moves on load), then the footer box.
+  No pop-up: Google treats pop-ups that cover the article on phones as intrusive.
 
 What it does, on every allowed .html file that has the site footer:
   1. Footer box. One marked block in the footer, placed just before the
@@ -16,9 +24,9 @@ What it does, on every allowed .html file that has the site footer:
        - drops bot signups (hidden honeypot field, or a submit within 1.5 s of load),
        - sends the GA4 event newsletter_signup with nl_spot (footer, article, page,
          newsdesk, home),
-       - adds the article box once, at the end of article.article-content, on
-         /blog/<slug>/ pages. Builders copy the footer from a live template page,
-         so the box survives every rebuild without touching the builders.
+       - on /blog/<slug>/ pages where the sidebar is hidden (phones, tablets, pages without a
+         sidebar) adds the article box once at the end of the article. Builders copy the footer
+         from a live template page, and the publish workflows run this file after every build.
      With JavaScript off the forms still post to Kit, which redirects to
      /newsletter/welcome/.
 
@@ -71,6 +79,12 @@ CSS = (CSS_OPEN +
     ".imi-nl-card{container-type:inline-size;margin:40px 0 8px;padding:26px;border:1px solid #e2e8f0;border-radius:12px;"
     "background:#fff;text-align:left;box-sizing:border-box;box-shadow:0 1px 2px rgba(15,23,42,.04)}"
     "@container (max-width:440px){.imi-nl-card .imi-nl-row{flex-direction:column}.imi-nl-card .imi-nl-btn{width:100%}}"
+    # sidebar variant (desktop): compact, sits under the table of contents like The Rundown's sidebar card
+    ".imi-nl-card.is-side{margin:0 0 24px;padding:20px;box-shadow:none;background:#fff}"
+    ".imi-nl-card.is-side .imi-nl-title{font-size:18px;line-height:1.3;margin:0 0 6px}"
+    ".imi-nl-card.is-side .imi-nl-sub{font-size:14px;line-height:1.5;margin:0 0 12px}"
+    ".imi-nl-card.is-side .imi-nl-row{flex-direction:column}.imi-nl-card.is-side .imi-nl-btn{width:100%;height:46px}"
+    ".imi-nl-card.is-side .imi-nl-input{height:46px}.imi-nl-card.is-side .imi-nl-note{font-size:12px}"
     # footer card (dark footer)
     ".imi-nl-foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px 48px;align-items:center;"
     "padding:32px;margin:0 0 48px;border:1px solid rgba(255,255,255,.12);border-radius:14px;background:rgba(255,255,255,.03)}"
@@ -90,8 +104,9 @@ POINTS = ('What changed in AI this week, and why it matters', 'One security thre
           'One move you can make today')
 
 
-def form_html(spot, ident):
-    """The signup form itself. Plain HTML, so it also works with JavaScript off (Kit then checks the address)."""
+def form_html(spot, ident, track=None):
+    """The signup form itself. Plain HTML, so it also works with JavaScript off (Kit then checks the address).
+    spot picks the Kit form; track (default: spot) is the nl_spot label sent to GA4."""
     return ('<form class="imi-nl" action="%s" method="post" data-spot="%s" novalidate>'
             '<label class="imi-nl-sr" for="imi-nl-email-%s">Email address</label>'
             '<div class="imi-nl-row">'
@@ -101,20 +116,58 @@ def form_html(spot, ident):
             '<button class="imi-nl-btn" type="submit">Subscribe free</button>'
             '</div>'
             '<p class="imi-nl-note" aria-live="polite">Free. No spam. Unsubscribe in one click.</p>'
-            '</form>') % (KIT % FORMS[spot], spot, ident, ident)
+            '</form>') % (KIT % FORMS[spot], track or spot, ident, ident)
 
 
-def card_html(spot, ident, title, sub, extra_class="", points=False):
+def card_html(spot, ident, title, sub, extra_class="", points=False, track=None):
     """A light signup card (article end, /newsletter page, newsdesk)."""
     pts = ('<ul class="imi-nl-points">%s</ul>' % ''.join('<li>%s</li>' % p for p in POINTS)) if points else ''
     return ('<div class="imi-nl-card%s" id="newsletter-%s">%s'
             '<p class="imi-nl-title">%s</p><p class="imi-nl-sub">%s</p>%s%s</div>'
-            ) % ((" " + extra_class) if extra_class else "", ident, KICKER, title, sub, pts, form_html(spot, ident))
+            ) % ((" " + extra_class) if extra_class else "", ident, KICKER, title, sub, pts, form_html(spot, ident, track))
 
 
 ARTICLE_CARD = card_html("article", "article", "Found this useful? Get the next one first.",
                          "Twice a week, the AI and security news that matters to your business, plus one move you can make today. "
                          "Five minutes to read.")
+
+# Desktop sidebar card (The Rundown's story-page layout). Plain HTML inside the blog sidebar, under
+# the table of contents, so it is in place from the first paint (no layout shift) and works without
+# JavaScript. The sidebar is hidden under 1200px, and there the script puts ARTICLE_CARD after the article.
+SIDE_START = "<!-- sidebar-newsletter:start -->"
+SIDE_END = "<!-- sidebar-newsletter:end -->"
+SIDE_CARD = (SIDE_START + card_html("article", "side", "Get the next one first.",
+             "Twice a week: the AI and security news that matters to your business. Five minutes to read.",
+             extra_class="is-side", track="sidebar") + SIDE_END)
+
+
+def add_side(html, report):
+    """Keep exactly one SIDE_CARD in the blog sidebar, right after its table of contents."""
+    a = html.find('<aside class="blog-sidebar"')
+    if a == -1:
+        return html
+    e = html.find("</aside>", a)
+    if e == -1:
+        return html
+    s = html.find(SIDE_START, a, e)
+    if s != -1:
+        x = html.find(SIDE_END, s) + len(SIDE_END)
+        if html[s:x] != SIDE_CARD:
+            html = html[:s] + SIDE_CARD + html[x:]
+            report["side"] = report.get("side", 0) + 1
+        return html
+    t = html.find('<nav class="toc"', a, e)
+    if t != -1:
+        at = html.find("</nav>", t, e)
+        if at == -1:
+            return html
+        at += len("</nav>")
+    else:
+        at = html.find(">", a) + 1
+    html = html[:at] + SIDE_CARD + html[at:]
+    report["side"] = report.get("side", 0) + 1
+    return html
+
 
 SCRIPT = ('<script id="imi-nl-js">(function(){'
     'if(window.__imiNL)return;window.__imiNL=1;var t0=Date.now();'
@@ -131,11 +184,18 @@ SCRIPT = ('<script id="imi-nl-js">(function(){'
     '.then(function(r){if(!r.ok)throw new Error(r.status);ok();track(f.getAttribute("data-spot")||"");})'
     '.catch(function(){b.disabled=false;b.textContent=o;n.textContent="That did not go through. Please try again in a moment.";n.className="imi-nl-note is-err";});'
     '});}'
-    'function init(){var a=document.querySelector("article.article-content");'
-    'if(a&&/^\\/blog\\/[^\\/]+\\/?$/.test(location.pathname)&&!document.getElementById("newsletter-article")){'
-    'var w=document.createElement("div");w.innerHTML=ART;a.appendChild(w.firstChild);}'
-    '[].forEach.call(document.querySelectorAll("form.imi-nl"),bind);}'
-    'if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();'
+    # Where the article card goes (The Rundown's layout). Desktop: the sidebar card is already in the
+    # page, so nothing is added. Phones and tablets (sidebar hidden): one card right after the article.
+    'var mq=window.matchMedia?window.matchMedia("(min-width:1200px)"):null;'
+    'function art(){return document.querySelector("article.article-content")||document.querySelector("article.blog-content")||document.querySelector("article.article-container");}'
+    'function place(){var sd=document.getElementById("newsletter-side"),s=document.querySelector("aside.blog-sidebar"),c=document.getElementById("newsletter-article");'
+    'if(sd&&s&&window.getComputedStyle(s).display!=="none"){if(c)c.style.display="none";return;}'
+    'if(!c){var a=art();if(!a||!/^\\/blog\\/[^\\/]+\\/?$/.test(location.pathname))return;'
+    'var w=document.createElement("div");w.innerHTML=ART;c=w.firstChild;a.appendChild(c);}'
+    'c.style.display="";[].forEach.call(c.querySelectorAll("form.imi-nl"),bind);}'
+    'function init(){place();[].forEach.call(document.querySelectorAll("form.imi-nl"),bind);}'
+    'init();if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);'
+    'if(mq){if(mq.addEventListener)mq.addEventListener("change",place);else if(mq.addListener)mq.addListener(place);}'
     '})();</script>')
 
 
@@ -196,36 +256,24 @@ def add_newsletter(html, report):
         if h != -1:
             html = html[:h] + CSS + "\n" + html[h:]
             report["css"] += 1
-    return html
+    return add_side(html, report)
 
 
-# 2026-12-05, Zeeshan's rule: existing pages are never changed (no re-crawl, no ranking risk).
-# The box goes only on the newsdesk, the newsletter pages, and articles built with the
-# phone-first design (marker V2_MARK, added by ops/article_v2.py to NEW articles only).
+# Pages that carry the box. 5 Dec 2026: started with the newsdesk, /newsletter/ and NEW articles,
+# then one existing article as a pilot, then (21:50, Zeeshan's go-ahead) every blog article.
 ALLOWED_DIRS = ("newsdesk", "newsletter")
 V2_MARK = 'data-article-design="v2"'
 
 
-# Existing articles Zeeshan has opened to the box (5 Dec 2026, 20:30: "add on one article and show
-# me the position of the box first ... If everything goes smooth then add on all"). One slug per line.
-OPTED_IN = os.path.join(ROOT, "ops", "newsletter_pages.txt")
-
-
-def opted_in():
-    try:
-        return {l.strip() for l in open(OPTED_IN, encoding="utf-8") if l.strip() and not l.startswith("#")}
-    except OSError:
-        return set()
-
-
-def allowed(path, html, _opt=[]):
+def allowed(path, html):
+    """Newsdesk, /newsletter/, every /blog/<slug>/ article page, and any page built with the
+    phone-first design. 5 Dec 2026: opened to every blog article after the one-article pilot
+    (a2p-10dlc-campaign-rejected) passed. The blog index and other pages stay as they are."""
     rel = os.path.relpath(path, ROOT).replace(os.sep, "/")
     if rel.split("/", 1)[0] in ALLOWED_DIRS:
         return True
-    if not _opt:
-        _opt.append(opted_in())
     parts = rel.split("/")
-    if len(parts) == 3 and parts[0] == "blog" and parts[2] == "index.html" and parts[1] in _opt[0]:
+    if len(parts) == 3 and parts[0] == "blog" and parts[2] == "index.html":
         return True
     return V2_MARK in html
 

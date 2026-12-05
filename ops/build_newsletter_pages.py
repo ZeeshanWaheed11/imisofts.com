@@ -114,6 +114,8 @@ def main():
     a = newsletter_page()
     b = welcome_page()
     added = sitemap()
+    for f in (a, b):   # put the footer signup box back (the shared template copy has none)
+        NL.inject_file(f)
     print('newsletter pages: %s, %s | sitemap entry added: %s' % (os.path.relpath(a, ROOT), os.path.relpath(b, ROOT), added))
 
 
