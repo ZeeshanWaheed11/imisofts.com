@@ -235,7 +235,7 @@ a.nd-row:hover strong{text-decoration:underline;text-underline-offset:3px}
 .nd-btn-secondary:hover{border-color:var(--ink)}
 .nd-fine{font-size:14px;color:var(--meta);margin:28px 0 0}
 @media (min-width:901px){.nd-sticky{position:sticky;top:96px}}
-@media (max-width:1100px){.rt-hero{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}.rt-hero-side{grid-column:1/-1;grid-row:auto;margin-top:28px}.rt-three{grid-column:1/-1}.rt-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}}
+@media (max-width:1100px){.rt-hero{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}.rt-hero-side{grid-column:1/-1;grid-row:auto;margin-top:28px;order:3}.rt-three{grid-column:1/-1;order:2}.rt-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}}
 @media (max-width:900px){.rt-river-wrap,.nd-grid{grid-template-columns:minmax(0,1fr)}.nd-grid{grid-template-areas:"sub" "list" "desk";grid-template-rows:auto}
 .nd-desk{margin-top:16px}
 .nd-track,.nd-track tbody,.nd-track tr,.nd-track td{display:block;width:auto}.nd-track thead{display:none}
@@ -246,9 +246,9 @@ a.nd-row:hover strong{text-decoration:underline;text-underline-offset:3px}
 .nd-beats{margin:0 -16px 20px;padding:0 16px;gap:0 22px;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
 .nd-beats a:last-child{margin-right:40px}
 .rt-hero{grid-template-columns:minmax(0,1fr)}.rt-hero .rt-img{grid-column:1;grid-row:1;margin:0 -16px 14px}
-.rt-hero-text h2{font-size:24px;line-height:1.25;margin-bottom:8px}.rt-hero-text p.rt-sum{font-size:15px;line-height:1.5}
+.rt-hero-text{order:1}.rt-hero-text h2{font-size:24px;line-height:1.25;margin-bottom:8px}.rt-hero-text p.rt-sum{font-size:15px;line-height:1.5}
 .rt-hero-side{margin:24px 0 4px}.nd-page .imi-nl-card{padding:20px 18px}.nd-page .imi-nl-card .imi-nl-title{font-size:20px}
-.rt-three{grid-template-columns:minmax(0,1fr);margin-top:12px}.rt-three li{padding:14px 0;border-top:1px solid var(--rule)}
+.rt-three{grid-template-columns:minmax(0,1fr);margin-top:12px;border-bottom:1px solid var(--rule)}.rt-three li{padding:14px 0;border-top:1px solid var(--rule)}
 .rt-band{display:none}.rt-cards{display:block}.rt-col{display:block}
 .rt-c{display:grid;grid-template-columns:minmax(0,1fr) 104px;column-gap:14px;align-items:start;padding:14px 0;border-top:1px solid var(--rule)}
 .rt-c .rt-img{grid-column:2;grid-row:1/3;margin:0}.rt-c h3{grid-column:1;grid-row:1}.rt-c .rt-time{grid-column:1;grid-row:2}
@@ -343,7 +343,7 @@ def story(a, chip=True):
 
 # ---- 2026-12-05 newsdesk design, after Zeeshan asked for the Reuters look: a plain section title, a beat bar,
 # a top story (headline, summary, time) beside its picture with the signup box in the right column, three
-# headlines under it, a row of four picture cards, then a river of stories with a summary and a thumbnail.
+# headlines under it (on phones and tablets the signup box comes after those three headlines), a row of four picture cards, then a river of stories with a summary and a thumbnail.
 # Grey text (#404040), hairline rules, square pictures. Brand orange only on the current beat and the button.
 def rtime(a):
     return '<time class="rt-time" datetime="%s"%s>%s</time>' % (a['stamp'] or a['date'], ' data-rel' if a['stamp'] else '', dayname(a['date']))
