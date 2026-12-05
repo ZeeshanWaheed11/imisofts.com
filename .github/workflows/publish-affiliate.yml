@@ -21,6 +21,9 @@ jobs:
         run: python3 -m pip install --quiet pillow
       - name: Build affiliate articles and indexes
         run: python3 ops/build_affiliate.py
+      - name: Phone-first design (v2) for new articles only
+        run: python3 ops/article_v2.py
+        continue-on-error: true
       - name: Regenerate llms.txt and llms-full.txt
         run: python3 ops/build_llms.py
         continue-on-error: true

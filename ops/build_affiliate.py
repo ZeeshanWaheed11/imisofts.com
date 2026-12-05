@@ -35,6 +35,7 @@ TEMPLATE = os.path.join(ROOT, 'blog', 'signal-based-outbound-news-june-2026', 'i
 CONTENT_DIR = os.path.join(ROOT, 'content', 'affiliate')
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import publish_time as PT   # 2026-11-14: real publish time for new articles (see ops/publish_time.py)
+import article_v2 as V2   # 2026-12-05: phone-first design for NEW articles only (see ops/article_v2.py)
 
 def _pubdate(m):
     """RSS pubDate: the real publish moment for new articles, the typed date and time for old ones."""
@@ -204,6 +205,7 @@ def main():
         if (not os.path.exists(out)) or (os.path.getmtime(f)>os.path.getmtime(out)):
             try:
                 _html=build_article(meta,tpl)
+                _html=V2.apply_if_new(meta['slug'],_html,meta)   # existing articles are never changed
             except Exception as _qe:
                 print('QA BLOCK %s: %s'%(meta.get('slug','?'), _qe)); continue
             os.makedirs(os.path.dirname(out),exist_ok=True)
