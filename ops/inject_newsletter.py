@@ -3,7 +3,10 @@
 
 Added 2026-12-05 (Sprint 1 of the imisofts AI plan, stories S3.1, S3.2, S3.6, S3.7).
 
-What it does, on every .html file that has the site footer:
+Scope (changed later on 2026-12-05): only the newsdesk, /newsletter/ and NEW articles built with
+the phone-first design. Existing pages are never touched (see allowed() below).
+
+What it does, on every allowed .html file that has the site footer:
   1. Footer box. One marked block in the footer, placed just before the
      "Partners and platforms" row (or before the footer brand block if a page has
      no partners row). Rewritten from FOOTER_BLOCK on every run.
@@ -196,6 +199,33 @@ def add_newsletter(html, report):
     return html
 
 
+# 2026-12-05, Zeeshan's rule: existing pages are never changed (no re-crawl, no ranking risk).
+# The box goes only on the newsdesk, the newsletter pages, and articles built with the
+# phone-first design (marker V2_MARK, added by ops/article_v2.py to NEW articles only).
+ALLOWED_DIRS = ("newsdesk", "newsletter")
+V2_MARK = 'data-article-design="v2"'
+
+
+def allowed(path, html):
+    rel = os.path.relpath(path, ROOT).replace(os.sep, "/")
+    if rel.split("/", 1)[0] in ALLOWED_DIRS:
+        return True
+    return V2_MARK in html
+
+
+def inject_file(path):
+    """Add the box to one page if it is allowed. Used by ops/article_v2.py. Returns True if changed."""
+    html = open(path, encoding="utf-8").read()
+    if 'class="footer"' not in html or not allowed(path, html):
+        return False
+    report = {"files": 0, "changed": 0, "footer": 0, "css": 0, "no_anchor": []}
+    new = add_newsletter(html, report)
+    if new != html:
+        open(path, "w", encoding="utf-8").write(new)
+        return True
+    return False
+
+
 def main():
     report = {"files": 0, "changed": 0, "footer": 0, "css": 0, "no_anchor": []}
     for dirpath, dirnames, filenames in os.walk(ROOT):
@@ -208,7 +238,7 @@ def main():
                 html = open(p, encoding="utf-8").read()
             except (OSError, UnicodeDecodeError):
                 continue
-            if 'class="footer"' not in html:
+            if 'class="footer"' not in html or not allowed(p, html):
                 continue
             report["files"] += 1
             new = add_newsletter(html, report)
