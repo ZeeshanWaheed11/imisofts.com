@@ -235,9 +235,10 @@
     display: none;
   }
 
+  /* !important: older page templates force every h1 to 32px with !important */
   [data-article-design="v2"] .article-header h1 {
-    font-size: 30px;
-    line-height: 1.18;
+    font-size: 30px !important;
+    line-height: 1.18 !important;
   }
 
   [data-article-design="v2"] .v2-dek {
@@ -347,6 +348,12 @@
      and the footer banner repeats the audit offer right above the audit form. */
   [data-article-design="v2"] .blog-sidebar,
   [data-article-design="v2"] .footer-cta-banner {
+    display: none;
+  }
+
+  /* The newsletter box right after the article is enough on a phone: hide the footer copy
+     whenever the article box is on the page */
+  [data-article-design="v2"]:has(.imi-nl-card) .imi-nl-foot {
     display: none;
   }
 }
