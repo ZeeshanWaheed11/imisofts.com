@@ -114,106 +114,127 @@ def when(a):
     return '<time datetime="%s">%s, %d:%s %s GMT+4</time>' % (a['stamp'], day, (hh % 12) or 12, mm, 'AM' if hh < 12 else 'PM')
 
 CSS = '''
-.nd-page{--brand:#F45407;--ink:#0F172A;--body:#334155;--meta:#64748B;--rule:#E2E8F0;--wash:#F8FAFC;--focus:#2563EB;color:var(--body);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-wrap:break-word;padding:116px 0 96px}
+.nd-page{--brand:#F45407;--ink:#404040;--body:#404040;--meta:#666666;--rule:#D0D0D0;--wash:#F5F5F5;--focus:#2563EB;color:var(--body);background:#fff;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-wrap:break-word;padding:112px 0 88px}
 .nd-page a{color:inherit;text-decoration:none}
-.nd-page :focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:4px}
-.nd-shell{max-width:1120px;margin:0 auto}
-.nd-crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:8px;font-size:14px;color:var(--meta);margin:0 0 18px;padding:0}
-.nd-crumbs li+li::before{content:"/";margin-right:8px;color:#CBD5E1}
-.nd-crumbs a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-.nd-crumbs [aria-current]{color:var(--ink);font-weight:500}
-.nd-mast{padding:0 0 26px}
-.nd-mast h1{font-size:40px!important;line-height:1.12!important;font-weight:700;letter-spacing:-.025em;color:var(--ink);margin:0;max-width:30ch}
-.nd-dek{font-size:18px;line-height:1.55;color:var(--body);max-width:64ch;margin:14px 0 0}
-.nd-byline{font-size:14px;color:var(--meta);margin:12px 0 0}
-.nd-page .nd-byline a,.nd-page .nd-links a,.nd-page .nd-box p a,.nd-prose a,.nd-fine a{color:var(--ink);font-weight:500;text-decoration:underline;text-decoration-color:#CBD5E1;text-underline-offset:3px}
-.nd-page .nd-byline a:hover,.nd-page .nd-links a:hover,.nd-page .nd-box p a:hover,.nd-prose a:hover,.nd-fine a:hover{text-decoration-color:var(--ink)}
-.nd-beats{display:flex;gap:0 28px;overflow-x:auto;scrollbar-width:none;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);margin:0 0 36px}
+.nd-page :focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.nd-shell{max-width:1240px;margin:0 auto}
+.nd-page h1,.nd-page h2,.nd-page h3{color:var(--ink);font-weight:600;letter-spacing:-.01em}
+.nd-crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--meta);margin:0 0 10px;padding:0}
+.nd-crumbs li+li::before{content:"/";margin-right:8px;color:#B0B0B0}
+.nd-crumbs a:hover{text-decoration:underline;text-underline-offset:3px}
+.nd-crumbs [aria-current]{color:var(--ink)}
+.nd-mast{padding:0 0 18px}
+.nd-mast h1{font-size:48px!important;line-height:1.12!important;font-weight:600;letter-spacing:-.02em;margin:0;max-width:24ch}
+.nd-dek{font-size:17px;line-height:1.55;color:var(--body);max-width:64ch;margin:12px 0 0}
+.nd-page .nd-links a,.nd-page .nd-box p a,.nd-prose a,.nd-fine a,.nd-how a{color:var(--ink);text-decoration:underline;text-decoration-color:#B0B0B0;text-underline-offset:3px}
+.nd-page .nd-links a:hover,.nd-page .nd-box p a:hover,.nd-prose a:hover,.nd-fine a:hover,.nd-how a:hover{text-decoration-color:var(--ink)}
+.nd-beats{display:flex;gap:0 26px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--rule);margin:0 0 28px}
 .nd-beats::-webkit-scrollbar{display:none}
-.nd-beats a{flex:none;padding:13px 0 11px;font-size:15px;font-weight:500;color:var(--meta);white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px}
-.nd-beats a:hover{color:var(--ink)}
-.nd-beats a[aria-current]{color:var(--ink);font-weight:600;border-bottom-color:var(--brand)}
-.nd-rule{border:0;border-top:2px solid var(--ink);margin:0 0 36px}
-.nd-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;grid-template-areas:"lead lead" "list sub" "list desk";grid-template-rows:auto auto 1fr;gap:0 64px}
-.nd-top{grid-area:lead;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px 44px;align-items:center;padding:0 0 40px;border-bottom:1px solid var(--rule)}
-.nd-top--text{grid-template-columns:minmax(0,1fr)}
-.nd-top .nd-img img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:6px;background:var(--wash)}
-.nd-meta{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--meta);margin:0 0 12px;font-variant-numeric:tabular-nums}
-.nd-meta .nd-beat{color:var(--ink);font-weight:600}
-.nd-meta a.nd-beat:hover{text-decoration:underline;text-underline-offset:3px}
-.nd-top h2{font-size:34px;line-height:1.16;font-weight:700;letter-spacing:-.022em;color:var(--ink);margin:0 0 14px}
-.nd-top h2 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
-.nd-sum{font-size:17px;line-height:1.6;color:var(--body);margin:0;max-width:60ch}
-.nd-feed{grid-area:list;min-width:0}
-.nd-feedhead{display:flex;align-items:baseline;justify-content:space-between;gap:4px 24px;flex-wrap:wrap;padding:32px 0 0}
-.nd-feedhead h2{font-size:22px;font-weight:700;letter-spacing:-.012em;color:var(--ink);margin:0;line-height:1.3}
-.nd-feedhead p{font-size:13.5px;color:var(--meta);margin:0}
-.nd-day h3{font-size:14px;font-weight:600;color:var(--ink);margin:26px 0 0;padding:0 0 9px;border-bottom:1px solid var(--ink);line-height:1.4}
-.nd-rows{list-style:none;margin:0;padding:0}
-.nd-rows li+li{border-top:1px solid var(--rule)}
-.nd-row{display:block;padding:15px 0}
-.nd-row strong{display:block;font-size:17px;line-height:1.4;font-weight:600;color:var(--ink)}
-a.nd-row:hover strong{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-.nd-m{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:4px;font-size:13.5px;line-height:1.5;color:var(--meta);font-variant-numeric:tabular-nums}
-.nd-m time{color:var(--ink);font-weight:500}
-.nd-x{display:block;margin-top:4px;font-size:15.5px;line-height:1.6;color:var(--body)}
-.nd-links{display:flex;flex-wrap:wrap;gap:8px 28px;margin:0;padding:20px 0 0;border-top:1px solid var(--rule);font-size:15px}
-.nd-sub{grid-area:sub;padding-top:32px;align-self:start}
-.nd-desk{grid-area:desk;align-self:start}
-.nd-page .imi-nl-card{margin:0;padding:24px;border:1px solid var(--rule);border-radius:10px;background:var(--wash)}
-.nd-page .imi-nl-card .imi-nl-title{font-size:19px;letter-spacing:-.01em}
-.nd-page .imi-nl-card .imi-nl-input{background:#fff}
-.nd-sub .imi-nl-row{flex-direction:column}
-.nd-sub .imi-nl-btn{width:100%}
-.nd-box{margin-top:36px}
-.nd-desk--top{padding-top:0}.nd-desk--top .nd-box:first-child{margin-top:0}
-.nd-box h2{font-size:15px;font-weight:700;color:var(--ink);margin:0;padding:0 0 10px;border-bottom:2px solid var(--ink);line-height:1.4}
+.nd-beats a{flex:none;padding:10px 0 9px;font-size:15px;color:var(--ink);white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-1px}
+.nd-beats a:hover{text-decoration:underline;text-underline-offset:3px}
+.nd-beats a[aria-current]{font-weight:600;border-bottom-color:var(--brand)}
+.nd-rule{border:0;border-top:1px solid var(--rule);margin:0 0 32px}
+.rt-time{display:block;font-size:12px;line-height:1.4;color:var(--meta);margin-top:6px;font-variant-numeric:tabular-nums}
+.rt-kick{font-size:12px;line-height:1.4;color:var(--meta);margin:0 0 6px}
+.rt-kick span+span::before{content:"\\00B7";margin:0 6px}
+.rt-img img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--wash)}
+.nd-page a:hover h2,.nd-page a:hover h3,.nd-page h2 a:hover,.nd-page h3 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.rt-hero{display:grid;grid-template-columns:296px minmax(0,1fr) 300px;gap:0 28px;align-items:start}
+.rt-hero-text h2{font-size:32px;line-height:1.25;margin:0 0 10px}
+.rt-hero-text p.rt-sum{font-size:14px;line-height:1.43;margin:0}
+.rt-hero .rt-img{grid-column:2}
+.rt-hero-side{grid-column:3;grid-row:1/3}
+.rt-three{grid-column:1/3;list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}
+.rt-three h3,.rt-col h3{font-size:18px;line-height:1.44;margin:0}
+.rt-band{border:0;border-top:1px solid var(--rule);margin:28px 0 20px}
+.rt-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px}
+.rt-col{display:flex;flex-direction:column;gap:20px}
+.rt-col .rt-img{margin-bottom:10px}
+.rt-river-wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0 56px;margin-top:40px;border-top:1px solid var(--rule);padding-top:8px}
+.rt-river{min-width:0}
+.rt-river h2.rt-sec{font-size:22px;line-height:1.3;margin:16px 0 4px}
+.rt-list{list-style:none;margin:0;padding:0}
+.rt-list li{border-bottom:1px solid var(--rule)}
+.rt-item{display:grid;grid-template-columns:minmax(0,1fr) 236px;gap:0 36px;padding:20px 0}
+.rt-item--text{grid-template-columns:minmax(0,1fr)}
+.rt-item h3{font-size:18px;line-height:1.44;margin:0 0 8px}
+.rt-item p.rt-sum{font-size:15px;line-height:1.6;margin:0;color:var(--body)}
+.nd-links{display:flex;flex-wrap:wrap;gap:8px 28px;margin:0;padding:20px 0 0;font-size:15px}
+.nd-desk{align-self:start}
+.nd-page .imi-nl-card{margin:0;padding:22px;border:1px solid var(--rule);border-radius:0;background:var(--wash)}
+.nd-page .imi-nl-card .imi-nl-title{font-size:19px;color:var(--ink)}
+.nd-page .imi-nl-card .imi-nl-sub{color:var(--body)}
+.nd-page .imi-nl-card .imi-nl-input{background:#fff;border-radius:4px}
+.nd-page .imi-nl-card .imi-nl-btn{border-radius:4px}
+.rt-hero-side .imi-nl-row,.nd-sub .imi-nl-row{flex-direction:column}
+.rt-hero-side .imi-nl-btn,.nd-sub .imi-nl-btn{width:100%}
+.nd-box{margin-top:28px}
+.nd-box h2{font-size:18px;margin:0;padding:0 0 10px;border-bottom:1px solid var(--rule);line-height:1.4}
 .nd-box ul{list-style:none;margin:0;padding:0}
 .nd-box li{border-bottom:1px solid var(--rule)}
 .nd-box li a{display:block;padding:12px 0}
 .nd-box li span{display:block;font-size:15px;font-weight:600;color:var(--ink);line-height:1.4}
-.nd-box li small{display:block;font-size:13.5px;color:var(--meta);margin-top:2px;line-height:1.5}
+.nd-box li small{display:block;font-size:13px;color:var(--meta);margin-top:2px;line-height:1.5}
 .nd-box li a:hover span{text-decoration:underline;text-underline-offset:3px}
-.nd-box p{font-size:14.5px;line-height:1.6;color:var(--body);margin:12px 0 0}
+.nd-box p{font-size:14px;line-height:1.6;color:var(--body);margin:12px 0 0}
+.nd-desk--top .nd-box:first-child{margin-top:0}
+.rt-river-wrap>.nd-desk{padding-top:18px}
+.nd-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"list sub" "list desk";grid-template-rows:auto 1fr;gap:0 56px}
+.nd-feed{grid-area:list;min-width:0}
+.nd-sub{grid-area:sub;align-self:start}
+.nd-grid>.nd-desk{grid-area:desk}
+.nd-feedhead{display:flex;align-items:baseline;justify-content:space-between;gap:4px 24px;flex-wrap:wrap;padding:28px 0 0}
+.nd-feedhead h2{font-size:22px;margin:0;line-height:1.3}
+.nd-feedhead p{font-size:13px;color:var(--meta);margin:0}
+.nd-rows{list-style:none;margin:8px 0 0;padding:0}
+.nd-rows li{border-bottom:1px solid var(--rule)}
+.nd-row{display:block;padding:16px 0}
+.nd-row strong{display:block;font-size:18px;line-height:1.44;font-weight:600;color:var(--ink)}
+a.nd-row:hover strong{text-decoration:underline;text-underline-offset:3px}
+.nd-m{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:4px;font-size:12px;line-height:1.5;color:var(--meta)}
+.nd-x{display:block;margin-top:4px;font-size:15px;line-height:1.6;color:var(--body)}
 .nd-prose{grid-area:list;max-width:68ch;padding:0 0 24px}
-.nd-prose h2{font-size:22px;font-weight:700;letter-spacing:-.012em;color:var(--ink);margin:36px 0 10px;line-height:1.3}
+.nd-prose h2{font-size:24px;margin:34px 0 10px;line-height:1.3}
 .nd-prose h2:first-child{margin-top:0}
-.nd-prose p,.nd-prose li{font-size:17px;line-height:1.75;color:var(--body)}
+.nd-prose p,.nd-prose li{font-size:17px;line-height:1.7;color:var(--body)}
 .nd-prose p{margin:0 0 16px}
 .nd-prose ul{margin:0 0 18px;padding-left:22px}
 .nd-prose li{margin-bottom:8px}
-.nd-note{margin-top:32px;padding:16px 18px;border-left:3px solid var(--ink);background:var(--wash);font-size:15px;color:var(--body)}
+.nd-note{margin-top:32px;padding:16px 18px;border-left:3px solid var(--brand);background:var(--wash);font-size:15px;color:var(--body)}
 .nd-trackmeta{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:14px;color:var(--meta);margin:0 0 14px}
 .nd-trackmeta b{color:var(--ink);font-weight:600}
-.nd-track{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px;border-top:2px solid var(--ink)}
-.nd-track th{text-align:left;font-size:13px;font-weight:600;color:var(--ink);padding:12px 14px 10px 0;border-bottom:1px solid var(--ink)}
+.nd-track{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px;border-top:1px solid var(--ink)}
+.nd-track th{text-align:left;font-size:13px;font-weight:600;color:var(--ink);padding:12px 14px 10px 0;border-bottom:1px solid var(--rule)}
 .nd-track td{padding:16px 14px 16px 0;vertical-align:top;border-bottom:1px solid var(--rule);color:var(--body);line-height:1.55}
 .nd-track th:nth-child(1){width:13%}.nd-track th:nth-child(2){width:18%}.nd-track th:nth-child(4){width:13%}.nd-track th:nth-child(5){width:21%}
 .nd-track time,.nd-track strong{display:block;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
 .nd-track td small{display:block;font-size:13px;color:var(--meta);margin-top:3px;line-height:1.45}
-.nd-track td a{display:block;color:var(--ink);text-decoration:underline;text-decoration-color:#CBD5E1;text-underline-offset:3px;font-size:14px;line-height:1.45}
+.nd-track td a{display:block;color:var(--ink);text-decoration:underline;text-decoration-color:#B0B0B0;text-underline-offset:3px;font-size:14px;line-height:1.45}
 .nd-track td a:hover{text-decoration-color:var(--ink)}
 .nd-track td a+a{margin-top:8px}
 .nd-how{margin-top:40px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px}
-.nd-how h3{font-size:15px;font-weight:700;color:var(--ink);margin:0 0 10px;padding:0 0 10px;border-bottom:2px solid var(--ink)}
+.nd-how h3{font-size:18px;margin:0 0 10px;padding:0 0 10px;border-bottom:1px solid var(--rule)}
 .nd-how p{font-size:15px;color:var(--body);margin:0 0 10px}
-.nd-how a{color:var(--ink);font-weight:500;text-decoration:underline;text-decoration-color:#CBD5E1;text-underline-offset:3px}
 .nd-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.nd-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;border-radius:8px;padding:12px 22px;font-size:15px;font-weight:600;line-height:1.2}
+.nd-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;border-radius:4px;padding:12px 22px;font-size:15px;font-weight:600;line-height:1.2}
 .nd-btn-primary{background:var(--brand);color:#fff!important}
 .nd-btn-primary:hover{background:#D94A05}
-.nd-btn-secondary{background:#fff;color:var(--ink)!important;border:1px solid #CBD5E1}
+.nd-btn-secondary{background:#fff;color:var(--ink)!important;border:1px solid var(--rule)}
 .nd-btn-secondary:hover{border-color:var(--ink)}
 .nd-fine{font-size:14px;color:var(--meta);margin:28px 0 0}
 @media (min-width:901px){.nd-sticky{position:sticky;top:96px}}
-@media (max-width:900px){.nd-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"lead" "sub" "list" "desk";grid-template-rows:auto}
-.nd-top{grid-template-columns:minmax(0,1fr);gap:20px;padding-bottom:32px}.nd-top .nd-img{order:-1}.nd-desk{padding-top:8px}
+@media (max-width:1100px){.rt-hero{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}.rt-hero-side{grid-column:1/-1;grid-row:auto;margin-top:28px}.rt-three{grid-column:1/-1}.rt-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}}
+@media (max-width:900px){.rt-river-wrap,.nd-grid{grid-template-columns:minmax(0,1fr)}.nd-grid{grid-template-areas:"sub" "list" "desk";grid-template-rows:auto}
+.nd-desk{margin-top:16px}
 .nd-track,.nd-track tbody,.nd-track tr,.nd-track td{display:block;width:auto}.nd-track thead{display:none}
 .nd-track tr{padding:16px 0;border-bottom:1px solid var(--rule)}.nd-track td{padding:0;border:0}.nd-track td+td{margin-top:12px}
 .nd-track td[data-th]::before{content:attr(data-th);display:block;font-size:12.5px;font-weight:600;color:var(--meta);margin-bottom:2px}
 .nd-track td.nd-empty{display:none}.nd-how{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:767px){.nd-page{padding:100px 0 64px}.nd-mast h1{font-size:30px!important}.nd-dek{font-size:16.5px}.nd-beats{gap:0 22px;margin-bottom:28px}
-.nd-top h2{font-size:25px}.nd-sum{font-size:16px}.nd-row strong{font-size:16.5px}.nd-page .imi-nl-card{padding:20px}.nd-prose p,.nd-prose li{font-size:16.5px}}
+@media (max-width:767px){.nd-page{padding:96px 0 64px}.nd-mast h1{font-size:34px!important}.nd-dek{font-size:16px}
+.rt-hero{grid-template-columns:minmax(0,1fr)}.rt-hero .rt-img{grid-column:1;grid-row:1;margin-bottom:14px}.rt-hero-text h2{font-size:26px}
+.rt-three{grid-template-columns:minmax(0,1fr);margin-top:20px}.rt-three li{padding:14px 0;border-top:1px solid var(--rule)}
+.rt-cards{grid-template-columns:minmax(0,1fr);gap:24px}.rt-col{gap:14px}.rt-three h3,.rt-col h3,.rt-item h3,.nd-row strong{font-size:17px}
+.rt-item{grid-template-columns:minmax(0,1fr) 112px;gap:0 16px}.rt-item p.rt-sum{display:none}.nd-prose p,.nd-prose li{font-size:16.5px}}
 '''
 
 def chrome():
@@ -268,8 +289,6 @@ def itemlist(path, arts):
     return {"@type": "ItemList", "@id": SITE + path + "#list", "numberOfItems": len(arts), "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": "%s/blog/%s/" % (SITE, a['slug']), "name": a['title']} for i, a in enumerate(arts)]}
 bname = {b['slug']: b['name'] for b in BEATS}
 
-# ---- 2026-12-05 newsdesk design: a left-aligned masthead, a beat bar, a lead story, then stories grouped
-# by day, each with its publish time and beat. Brand orange is kept to the current beat and the signup button.
 def clock(a):
     if not a['stamp']: return ''
     hh, mm = int(a['stamp'][11:13]), a['stamp'][14:16]
@@ -287,28 +306,64 @@ def beatnav(news, current=None):
     return ('<nav class="nd-beats" aria-label="Newsdesk sections">' +
             ''.join('<a href="%s"%s>%s</a>' % (u, ' aria-current="page"' if on else '', esc(n)) for u, n, on in items) + '</nav>')
 
-def top_story(a, beat=True):
-    img = a.get('image') or ''
-    img = img.replace(SITE, '') if img.startswith(SITE + '/assets/') else ''
-    tag = ('<a class="nd-beat" href="/newsdesk/%s/">%s</a>' % (a['beat'], esc(bname[a['beat']]))) if beat and a['beat'] else ''
-    pic = ('<a class="nd-img" href="/blog/%s/" tabindex="-1" aria-hidden="true"><img src="%s" alt="" width="1200" height="675" decoding="async"></a>' % (a['slug'], esc(img))) if img else ''
-    return ('<article class="nd-top%s"><div><p class="nd-meta">%s%s</p><h2><a href="/blog/%s/">%s</a></h2><p class="nd-sum">%s</p></div>%s</article>'
-            % ('' if pic else ' nd-top--text', when(a), tag, a['slug'], esc(a['title']), esc(a['desc']), pic))
-
 def story(a, chip=True):
     """One row: the headline, then its publish time (when stored) and beat."""
     meta = clock(a) + (('<span>%s</span>' % esc(bname[a['beat']])) if chip and a['beat'] else '')
     return '<li><a class="nd-row" href="/blog/%s/"><strong>%s</strong>%s</a></li>' % (a['slug'], esc(a['title']), ('<span class="nd-m">%s</span>' % meta) if meta else '')
 
-def by_day(arts, chip=True):
-    out, cur = [], None
-    for a in arts:
-        if a['date'] != cur:
-            if cur: out.append('</ol></section>')
-            cur = a['date']; out.append('<section class="nd-day"><h3><time datetime="%s">%s</time></h3><ol class="nd-rows">' % (cur, dayname(cur)))
-        out.append(story(a, chip))
-    if cur: out.append('</ol></section>')
-    return ''.join(out)
+# ---- 2026-12-05 newsdesk design, after Zeeshan asked for the Reuters look: a plain section title, a beat bar,
+# a top story (headline, summary, time) beside its picture with the signup box in the right column, three
+# headlines under it, a row of four picture cards, then a river of stories with a summary and a thumbnail.
+# Grey text (#404040), hairline rules, square pictures. Brand orange only on the current beat and the button.
+def rtime(a):
+    return '<time class="rt-time" datetime="%s"%s>%s</time>' % (a['stamp'] or a['date'], ' data-rel' if a['stamp'] else '', dayname(a['date']))
+
+def rimg(a, eager=False):
+    img = a.get('image') or ''
+    img = img.replace(SITE, '') if img.startswith(SITE + '/assets/') else ''
+    if not img: return ''
+    return ('<a class="rt-img" href="/blog/%s/" tabindex="-1" aria-hidden="true"><img src="%s" alt="" width="1200" height="675" %s decoding="async"></a>'
+            % (a['slug'], esc(img), 'fetchpriority="high"' if eager else 'loading="lazy"'))
+
+def rhead(a, tag='h3'):
+    return '<%s><a href="/blog/%s/">%s</a></%s>' % (tag, a['slug'], esc(a['title']), tag)
+
+REL_JS = ('<script>(function(){var n=Date.now();document.querySelectorAll(".nd-page time[data-rel]").forEach(function(t){'
+          'var d=Date.parse(t.getAttribute("datetime"));if(!d)return;var m=Math.round((n-d)/60000);if(m<0||m>=1440)return;'
+          'var h=Math.round(m/60);t.textContent=m<60?(m<2?"1 min ago":m+" mins ago"):(h<2?"1 hour ago":h+" hours ago");});})();</script>\n')
+
+def front(pool, beats=True, desk='', river_title='Latest news'):
+    """The Reuters-style front for /newsdesk/ and each beat page. Returns the html and the stories shown, in order."""
+    if not pool: return '', []
+    hero, rest = pool[0], pool[1:]
+    three, rest = rest[:3], rest[3:]
+    cards = [a for a in rest if a.get('image')][:4]
+    rest = [a for a in rest if a not in cards]
+    texts, rest = rest[:len(cards)], rest[len(cards):]
+    river = rest[:16]
+    pic = rimg(hero, True)
+    h = ['<section class="rt-hero" aria-label="Top story"><div class="rt-hero-text"%s>%s<p class="rt-sum">%s</p>%s</div>%s'
+         % ('' if pic else ' style="grid-column:1/3"', rhead(hero, 'h2'), esc(hero['desc']), rtime(hero), pic),
+         '<aside class="rt-hero-side" aria-label="Newsletter">' + nl_box() + '</aside>']
+    if three: h.append('<ul class="rt-three">' + ''.join('<li>' + rhead(a) + rtime(a) + '</li>' for a in three) + '</ul>')
+    h.append('</section>')
+    if cards:
+        h.append('<hr class="rt-band"><section class="rt-cards" aria-label="More top stories">')
+        for i, a in enumerate(cards):
+            t = texts[i] if i < len(texts) else None
+            h.append('<div class="rt-col"><div>' + rimg(a) + rhead(a) + rtime(a) + '</div>' + (('<div>' + rhead(t) + rtime(t) + '</div>') if t else '') + '</div>')
+        h.append('</section>')
+    items = []
+    for a in river:
+        th = rimg(a)
+        kick = (('<span>%s</span>' % esc(bname[a['beat']])) if beats and a['beat'] else '') + '<span>' + rtime(a).replace('class="rt-time" ', '') + '</span>'
+        items.append('<li><article class="rt-item%s"><div><p class="rt-kick">%s</p>%s<p class="rt-sum">%s</p></div>%s</article></li>'
+                     % ('' if th else ' rt-item--text', kick, rhead(a), esc(a['desc']), th))
+    h.append('<div class="rt-river-wrap"><section class="rt-river" aria-labelledby="nd-latest"><h2 class="rt-sec" id="nd-latest">%s</h2><ul class="rt-list">%s</ul>'
+             '<p class="nd-links"><a href="/blog">All articles in the blog</a><a href="/newsdesk/feed.xml">RSS feed</a></p></section>%s</div>'
+             % (esc(river_title), ''.join(items), desk))
+    shown = [hero] + three + [x for i, a in enumerate(cards) for x in ([a] + ([texts[i]] if i < len(texts) else []))] + river
+    return ''.join(h), shown
 
 DESK_LINKS = (('how-we-report', 'How we report', 'Where a story starts and how we check it.'),
               ('editorial-standards', 'Editorial standards', 'Sources, accuracy, opinion, and what we sell.'),
@@ -410,29 +465,23 @@ def main():
     tracks = {t['slug']: load_rows(t) for t in TRACKERS}
     live = [t for t in TRACKERS if tracks[t['slug']]]            # a tracker with no valid row is not built or linked
     # ---- /newsdesk
-    top, rest = news[0], news[1:13]
     trk = [(t['slug'], t['name'], len(tracks[t['slug']])) for t in live]
+    body, shown = front(news, True, side_desk(trk, top=True))
     m = ('<main id="main" class="nd-page">\n<div class="container"><div class="nd-shell">'
-         + mast([('Home', '/'), ('Newsdesk', None)], 'Tech, AI and security news for people who run a business',
-                'AI launches and prices, security threats, the AI economy and the rule changes that affect selling. Reported from the primary source, with the date and time we published.')
-         + beatnav(news, 'all') + '<div class="nd-grid">' + top_story(top)
-         + '<section class="nd-feed" id="latest" aria-labelledby="nd-latest"><div class="nd-feedhead"><h2 id="nd-latest">Latest</h2><p>Times are Dubai time, GMT+4</p></div>'
-         + by_day(rest) + '<p class="nd-links"><a href="/blog">All articles in the blog</a><a href="/newsdesk/feed.xml">RSS feed</a></p></section>'
-         + side_sub() + side_desk(trk) + '</div></div></div>\n</main>\n')
+         '<header class="nd-mast"><h1 id="nd-title">Newsdesk</h1></header>' + beatnav(news, 'all') + body
+         + '</div></div>\n' + REL_JS + '</main>\n')
     d = 'Tech, AI and security news for business owners from the imisofts Newsdesk: AI launches and prices, threats, the AI economy and outbound rule changes, with real publish times.'
-    made.append(render('/newsdesk/', 'imisofts Newsdesk: Tech, AI and Security News for Business', d, m, ld_page('/newsdesk/', 'imisofts Newsdesk', d, [('Home', '/'), ('Newsdesk', None)], itemlist('/newsdesk/', news[:13]))))
+    made.append(render('/newsdesk/', 'imisofts Newsdesk: Tech, AI and Security News for Business', d, m, ld_page('/newsdesk/', 'imisofts Newsdesk', d, [('Home', '/'), ('Newsdesk', None)], itemlist('/newsdesk/', shown))))
     # ---- beat pages
     for b in live_beats(news):
         arts = [a for a in news if a['beat'] == b['slug']]; p = '/newsdesk/' + b['slug'] + '/'
         trk = [(t['slug'], t['name'], len(tracks[t['slug']])) for t in live if t['beat'] == b['slug']]
+        body, shown = front(arts, False, side_desk(trk, top=True), 'Latest in %s' % b['name'])
         m = ('<main id="main" class="nd-page">\n<div class="container"><div class="nd-shell">'
              + mast([('Home', '/'), ('Newsdesk', '/newsdesk/'), (b['name'], None)], b['name'], b['line'])
-             + beatnav(news, b['slug']) + '<div class="nd-grid">' + (top_story(arts[0], False) if arts else '')
-             + '<section class="nd-feed" aria-labelledby="nd-latest"><div class="nd-feedhead"><h2 id="nd-latest">Latest in this beat</h2><p>%d stories in all. Times are Dubai time, GMT+4</p></div>' % len(arts)
-             + by_day(arts[1:40], False) + '<p class="nd-links"><a href="/blog">Older stories are in the blog</a><a href="/newsdesk/feed.xml">RSS feed</a></p></section>'
-             + side_sub() + side_desk(trk) + '</div></div></div>\n</main>\n')
+             + beatnav(news, b['slug']) + body + '</div></div>\n' + REL_JS + '</main>\n')
         t = '%s News | imisofts Newsdesk' % b['name']
-        made.append(render(p, t, b['line'], m, ld_page(p, t, b['line'], [('Home', '/'), ('Newsdesk', '/newsdesk/'), (b['name'], None)], itemlist(p, arts[:40]))))
+        made.append(render(p, t, b['line'], m, ld_page(p, t, b['line'], [('Home', '/'), ('Newsdesk', '/newsdesk/'), (b['name'], None)], itemlist(p, shown))))
     # ---- text pages
     for slug, name, desc, body in TEXT_PAGES:
         p = '/newsdesk/' + slug + '/'
