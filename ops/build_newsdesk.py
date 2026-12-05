@@ -49,6 +49,14 @@ _CHANNEL = r'\bcall|dial|voice|\bsms\b|\btext|email|outreach|outbound|messag|wha
 _RULE = r'\blaws?\b|legal|complian|gdpr|\bfcc\b|\bftc\b|regulat|ruling|lawsuit|settlement|penalt|\bfines?\b|\bban|\brules?\b|privacy|disclosure|registry|solicitation'
 _TOOLS = r'pricing|\bprices?\b|\bapi\b|releas|launch|update|model|\bgpt|claude|gemini|twilio|highlevel|workspace|microsoft|outlook|gmail|hubspot|apollo|instantly|zoominfo|\bclay\b|n8n|openai|anthropic|deprecat|shutdown|\blimits?\b|outage|copilot|chatgpt|search console|whatsapp|linkedin'
 
+def nl_box():
+    """imisofts AI signup card in the newsdesk hero (added 2026-12-05). Markup and CSS come from
+    ops/inject_newsletter.py, which also puts the shared script in the footer these pages copy."""
+    import inject_newsletter as NL
+    return NL.card_html("newsdesk", "newsdesk", "Get this desk in your inbox",
+                        "imisofts AI: the AI, security and growth stories that matter, plus one thing to do today. Twice a week, free.",
+                        "imi-nl-hero")
+
 def guess_beat(text):
     if re.search(_CORE, text) or (re.search(_CHANNEL, text) and re.search(_RULE, text)): return 'outbound-compliance'
     if re.search(_TOOLS, text): return 'outbound-tools'
@@ -338,7 +346,7 @@ def main():
     m = ('<main id="main" class="nd-page">\n<section class="nd-hero" aria-labelledby="nd-title"><div class="container">%s<p class="nd-eyebrow">imisofts Newsdesk</p>'
          '<h1 id="nd-title">Tech, AI and security news for <em>people who run a business</em></h1>'
          '<p class="nd-lead">AI launches and prices, security threats, the AI economy and the rule changes that affect selling. Reported from the primary source, with the date and time we published.</p>'
-         '<div class="nd-actions"><a class="nd-btn nd-btn-primary" href="#latest">Latest news <span aria-hidden="true">&darr;</span></a><a class="nd-btn nd-btn-secondary" href="/newsdesk/how-we-report/">How we report</a></div></div></section>\n'
+         '<div class="nd-actions"><a class="nd-btn nd-btn-primary" href="#latest">Latest news <span aria-hidden="true">&darr;</span></a><a class="nd-btn nd-btn-secondary" href="/newsdesk/how-we-report/">How we report</a></div>' + nl_box().replace('%', '%%') + '</div></section>\n'
          '<section class="nd-section" id="latest" aria-labelledby="nd-latest"><div class="container"><div class="nd-wrap"><div class="nd-head"><h2 id="nd-latest">Latest</h2><p>Times are Dubai time, GMT+4</p></div>'
          '<a class="nd-lede" href="/blog/%s/"><div class="nd-meta">%s%s</div><h3>%s</h3><p>%s</p></a>'
          '<ul class="nd-list">%s</ul><a class="nd-more" href="/blog">All articles <span aria-hidden="true">&rarr;</span></a> <a class="nd-more" href="/newsdesk/feed.xml" style="margin-left:22px">RSS feed</a></div></div></section>\n'
@@ -354,7 +362,7 @@ def main():
     # ---- beat pages
     for b in live_beats(news):
         arts = [a for a in news if a['beat'] == b['slug']]; p = '/newsdesk/' + b['slug'] + '/'
-        m = ('<main id="main" class="nd-page">\n<section class="nd-hero nd-hero--slim"><div class="container">%s<p class="nd-eyebrow">Newsdesk beat</p><h1>%s</h1><p class="nd-lead">%s</p></div></section>\n'
+        m = ('<main id="main" class="nd-page">\n<section class="nd-hero nd-hero--slim"><div class="container">%s<p class="nd-eyebrow">Newsdesk beat</p><h1>%s</h1><p class="nd-lead">%s</p>' + nl_box().replace('%', '%%') + '</div></section>\n'
              '<section class="nd-section"><div class="container"><div class="nd-wrap"><div class="nd-head"><h2>Latest in this beat</h2><p>%d stories in all. Times are Dubai time, GMT+4</p></div>%s<ul class="nd-list">%s</ul>'
              '<a class="nd-more" href="/blog">Older stories are in the blog <span aria-hidden="true">&rarr;</span></a></div></div></section>\n</main>\n'
              ) % (crumbs([('Home', '/'), ('Newsdesk', '/newsdesk/'), (b['name'], None)]), esc(b['name']), esc(b['line']), len(arts),
