@@ -114,10 +114,17 @@ async def run(pages):
                     await pg.wait_for_timeout(600)
                     await pg.screenshot(path=os.path.join(OUT, '%s_%s_first-screen.png' % (slug, name)))
                     res = await pg.evaluate(CHECK)
-                    await pg.evaluate('scrollTo(0,0)')
-                    await pg.screenshot(path=os.path.join(OUT, '%s_%s_full.png' % (slug, name)), full_page=True)
                 except Exception as ex:
                     res = {'hard': ['page did not load (%s)' % str(ex)[:120]], 'warn': []}
+                try:   # full page in parts: an image may not be taller than 32,767 pixels
+                    await pg.evaluate('scrollTo(0,0)')
+                    w, h, dpr = await pg.evaluate('[document.documentElement.clientWidth, document.documentElement.scrollHeight, devicePixelRatio]')
+                    step = int(30000 / dpr)
+                    for k, y in enumerate(range(0, h, step)):
+                        await pg.screenshot(path=os.path.join(OUT, '%s_%s_full-%d.png' % (slug, name, k + 1)), full_page=True,
+                                            clip={'x': 0, 'y': y, 'width': w, 'height': min(step, h - y)})
+                except Exception as ex:
+                    res['warn'].append('screenshot skipped (%s)' % str(ex)[:80])
                 results.append((path, name, res))
             await b.close()
     return results
