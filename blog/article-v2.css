@@ -1,0 +1,366 @@
+/* imisofts article design v2: phone-first reading. Added 2026-12-05.
+
+   Loaded ONLY by articles published after v2 went live (html[data-article-design="v2"],
+   set by ops/article_v2.py). Every older article never loads this file, so nothing changes
+   on pages that already rank.
+
+   Why each rule exists (design psychology, from Figma's UI principles, NN/g mobile reading
+   research and the reading screens of TradingView, MarketWatch, Perplexity and LinkedIn News
+   on Mobbin):
+   - First screen answers the question: headline, one-line summary, key points (hierarchy,
+     "most important content first").
+   - Body text 18px with 1.7 line height and darker ink: phone readers skim and get
+     interrupted, so comfort and contrast decide whether they keep going.
+   - Every tap target is at least 48px tall (Fitts's law, thumb reach).
+   - One next step at the end, not four sales boxes (Hick's law, peak-end rule).
+   - A thin progress bar shows how much is left (goal-gradient effect).
+   - Tables become one card per row on phones, so nobody scrolls sideways.
+   - Buttons never fall back to the phone's default blue text (the 5 Dec FAQ lesson). */
+
+:root[data-article-design="v2"] {
+  --v2-ink: #111827;
+  --v2-text: #1f2937;
+  --v2-meta: #4b5563;
+  --v2-rule: #e5e7eb;
+  --v2-wash: #f8fafc;
+  --v2-brand: #F45407;
+  --v2-link: #c2410c;
+  --v2-button: #D24704;
+}
+
+/* No control ever shows the browser's own styling. :where() keeps this at zero
+   specificity, so every designed button and field still wins. */
+:where([data-article-design="v2"]) :where(button, input, select, textarea) {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Reading progress */
+[data-article-design="v2"] .v2-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--v2-brand);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  z-index: 10001;
+  pointer-events: none;
+}
+
+/* Header */
+[data-article-design="v2"] .article-header h1 {
+  color: var(--v2-ink);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+[data-article-design="v2"] .v2-dek {
+  margin: 12px 0 16px;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--v2-meta);
+  text-wrap: pretty;
+}
+
+[data-article-design="v2"] .article-meta {
+  font-size: 14px;
+  color: var(--v2-meta);
+}
+
+/* Key points: the answer before the article */
+[data-article-design="v2"] .v2-keypoints {
+  margin: 20px 0 24px;
+  padding: 16px 18px 6px;
+  border-top: 3px solid var(--v2-ink);
+  background: var(--v2-wash);
+}
+
+[data-article-design="v2"] .v2-keypoints-title {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--v2-ink);
+}
+
+[data-article-design="v2"] .v2-keypoints ul {
+  margin: 0;
+  padding: 0 0 0 20px;
+}
+
+[data-article-design="v2"] .v2-keypoints li {
+  margin: 0 0 10px;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--v2-text);
+}
+
+/* Body */
+/* :not(.imi-nl-card *): the newsletter box keeps its own type sizes */
+[data-article-design="v2"] .article-content p:not(.imi-nl-card *),
+[data-article-design="v2"] .article-content li:not(.imi-nl-card *) {
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--v2-text);
+}
+
+[data-article-design="v2"] .article-content p:not(.imi-nl-card *) {
+  margin: 0 0 1.15em;
+}
+
+[data-article-design="v2"] .article-content h2 {
+  margin: 2em 0 0.6em;
+  font-size: 26px;
+  line-height: 1.25;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+  color: var(--v2-ink);
+  scroll-margin-top: 96px;
+}
+
+[data-article-design="v2"] .article-content h3 {
+  margin: 1.6em 0 0.5em;
+  font-size: 20px;
+  line-height: 1.35;
+  color: var(--v2-ink);
+  scroll-margin-top: 96px;
+}
+
+[data-article-design="v2"] .article-content a:not([class]) {
+  color: var(--v2-link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+[data-article-design="v2"] .article-content figure figcaption {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--v2-meta);
+}
+
+/* Contents */
+[data-article-design="v2"] .mobile-toc {
+  border: 0;
+  border-top: 1px solid var(--v2-rule);
+  border-bottom: 1px solid var(--v2-rule);
+  border-radius: 0;
+  background: none;
+}
+
+[data-article-design="v2"] .mobile-toc-toggle {
+  min-height: 52px;
+  padding: 0 2px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--v2-ink);
+  background: none;
+}
+
+[data-article-design="v2"] .mobile-toc .toc-list a {
+  display: block;
+  padding: 10px 0;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--v2-text);
+}
+
+/* Mid-article offer: one clear button */
+[data-article-design="v2"] .blog-cta-banner .cta-btn {
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  background: var(--v2-button);
+}
+
+/* FAQ: a clean list with dividers, big tap rows */
+[data-article-design="v2"] .faq-item {
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--v2-rule);
+  border-radius: 0;
+  background: none;
+}
+
+[data-article-design="v2"] .faq-item:last-child {
+  border-bottom: 1px solid var(--v2-rule);
+}
+
+[data-article-design="v2"] .faq-item:hover {
+  border-color: var(--v2-rule);
+}
+
+[data-article-design="v2"] .faq-question {
+  width: 100%;
+  min-height: 60px;
+  padding: 18px 0;
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.4;
+  text-align: left;
+  color: var(--v2-ink);
+  background: none;
+}
+
+[data-article-design="v2"] .faq-question h3 {
+  font-size: inherit;
+  font-weight: inherit;
+  color: inherit;
+  margin: 0;
+}
+
+[data-article-design="v2"] .faq-answer-inner {
+  padding: 0 0 20px;
+}
+
+[data-article-design="v2"] .faq-answer-inner p {
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+/* Phones */
+@media (max-width: 767px) {
+  [data-article-design="v2"] .breadcrumbs {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 13px;
+  }
+
+  [data-article-design="v2"] .breadcrumbs .current,
+  [data-article-design="v2"] .breadcrumbs span:has(+ .current) {
+    display: none;
+  }
+
+  /* !important: older page templates force every h1 to 32px with !important */
+  [data-article-design="v2"] .article-header h1 {
+    font-size: 30px !important;
+    line-height: 1.18 !important;
+  }
+
+  [data-article-design="v2"] .v2-dek {
+    font-size: 18px;
+  }
+
+  [data-article-design="v2"] .article-content h2 {
+    font-size: 23px;
+  }
+
+  [data-article-design="v2"] .article-content h3 {
+    font-size: 19px;
+  }
+
+  /* Pictures and charts use the full phone width */
+  [data-article-design="v2"] .article-content figure.post-hero,
+  [data-article-design="v2"] .article-content figure.post-chart {
+    margin-left: -16px;
+    margin-right: -16px;
+  }
+
+  [data-article-design="v2"] .article-content figure.post-hero img,
+  [data-article-design="v2"] .article-content figure.post-chart img {
+    width: 100%;
+    height: auto;
+    border-radius: 0;
+  }
+
+  [data-article-design="v2"] .article-content figure figcaption {
+    padding: 0 16px;
+  }
+
+  /* Tables: one card per row, no sideways scrolling */
+  [data-article-design="v2"] .table-wrapper:has(.v2-stack) {
+    overflow: visible;
+    border: 0;
+  }
+
+  [data-article-design="v2"] table.v2-stack,
+  [data-article-design="v2"] table.v2-stack tbody,
+  [data-article-design="v2"] table.v2-stack tr,
+  [data-article-design="v2"] table.v2-stack td {
+    display: block;
+    width: 100%;
+  }
+
+  [data-article-design="v2"] table.v2-stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  [data-article-design="v2"] table.v2-stack tr {
+    padding: 14px 0;
+    border-top: 1px solid var(--v2-rule);
+    background: none;
+  }
+
+  [data-article-design="v2"] table.v2-stack tr:last-child {
+    border-bottom: 1px solid var(--v2-rule);
+  }
+
+  [data-article-design="v2"] table.v2-stack td {
+    display: grid;
+    grid-template-columns: minmax(0, 42%) minmax(0, 1fr);
+    gap: 12px;
+    padding: 5px 0;
+    border: 0;
+    font-size: 16px !important;
+    line-height: 1.5;
+    color: var(--v2-text);
+    background: none;
+  }
+
+  [data-article-design="v2"] table.v2-stack td::before {
+    content: attr(data-label);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--v2-meta);
+  }
+
+  [data-article-design="v2"] table.v2-stack td:first-child {
+    display: block;
+    padding-bottom: 6px;
+    font-size: 17px !important;
+    font-weight: 700;
+    color: var(--v2-ink);
+  }
+
+  [data-article-design="v2"] table.v2-stack td:first-child::before {
+    content: none;
+  }
+
+  /* Mid-article offer button fills the thumb's reach */
+  [data-article-design="v2"] .blog-cta-banner .cta-btn {
+    display: flex;
+    width: 100%;
+  }
+
+  [data-article-design="v2"] .faq-question {
+    font-size: 17px;
+  }
+
+  /* One next step at the end. The sidebar repeats the contents list and two more offers,
+     and the footer banner repeats the audit offer right above the audit form. */
+  [data-article-design="v2"] .blog-sidebar,
+  [data-article-design="v2"] .footer-cta-banner {
+    display: none;
+  }
+
+  /* The newsletter box right after the article is enough on a phone: hide the footer copy
+     whenever the article box is on the page */
+  [data-article-design="v2"]:has(.imi-nl-card) .imi-nl-foot {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-article-design="v2"] .v2-progress {
+    display: none;
+  }
+}
