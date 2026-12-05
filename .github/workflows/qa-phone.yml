@@ -5,7 +5,7 @@ name: Phone quality check (iPhone and Android)
 on:
   push:
     branches-ignore: [main]
-    paths: ['blog/**', 'newsdesk/**', 'newsletter/**', 'ops/qa_phone.py', 'ops/article_v2.py']
+    paths: ['blog/**', 'newsdesk/**', 'newsletter/**', 'ops/qa_phone.py', 'ops/article_v2.py', '.github/workflows/qa-phone.yml']
   workflow_dispatch:
     inputs:
       pages:
@@ -32,14 +32,12 @@ jobs:
       - name: Check pages on iPhone and Android
         env:
           PAGES: ${{ github.event.inputs.pages }}
-          BEFORE: ${{ github.event.before }}
         run: |
           if [ -n "$PAGES" ]; then
             python3 ops/qa_phone.py $PAGES
           else
-            BASE="$BEFORE"
-            if [ -z "$BASE" ] || [[ "$BASE" =~ ^0+$ ]]; then BASE=$(git merge-base origin/main HEAD); fi
-            python3 ops/qa_phone.py --changed "$BASE"
+            # every page this branch changes compared with the live site
+            python3 ops/qa_phone.py --changed "$(git merge-base origin/main HEAD)"
           fi
       - name: Keep the screenshots
         if: always()
