@@ -21,6 +21,7 @@ Saves a first-screen and a full-page screenshot of every page for each phone.
 Usage:
   python3 ops/qa_phone.py blog/some-slug/index.html newsdesk/index.html ...
   python3 ops/qa_phone.py --changed BASE_SHA     # every page changed since BASE_SHA
+  python3 ops/qa_phone.py --worktree             # article pages built but not committed yet
 Screenshots go to qa-shots/, a summary to qa-shots/summary.md (and the GitHub step summary).
 """
 import asyncio, functools, http.server, json, os, subprocess, sys, threading
@@ -78,6 +79,14 @@ CHECK = r"""async () => {
 }""".replace('%IOS%', json.dumps(sorted(IOS_BLUE)))
 
 
+def worktree_pages():
+    """Article pages built in this run and not committed yet (used inside the publish workflows)."""
+    out = subprocess.run(['git', 'status', '--porcelain', '--untracked-files=all', '--', 'blog'], cwd=ROOT,
+                         capture_output=True, text=True).stdout
+    return sorted({l[3:].strip() for l in out.splitlines() if l[3:].strip().endswith('/index.html')
+                   and l[3:].strip().count('/') == 2})
+
+
 def changed_pages(base):
     out = subprocess.run(['git', 'diff', '--name-only', base, 'HEAD'], cwd=ROOT, capture_output=True, text=True).stdout
     return [p for p in out.split() if p.endswith('index.html') and os.path.exists(os.path.join(ROOT, p))
@@ -131,7 +140,9 @@ async def run(pages):
 
 
 def main(argv):
-    if argv[:1] == ['--changed']:
+    if argv[:1] == ['--worktree']:
+        pages = worktree_pages()
+    elif argv[:1] == ['--changed']:
         pages = changed_pages(argv[1]) if len(argv) > 1 else []
     else:
         pages = [a for a in argv if a.endswith('index.html')]
