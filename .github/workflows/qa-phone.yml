@@ -1,0 +1,50 @@
+name: Phone quality check (iPhone and Android)
+# Added 2026-12-05. Opens every changed article, newsdesk and newsletter page in the real
+# iPhone engine (WebKit) and Android Chrome, checks for phone faults and saves screenshots.
+# It only reads the site; it never changes a page.
+on:
+  push:
+    branches-ignore: [main]
+    paths: ['blog/**', 'newsdesk/**', 'newsletter/**', 'ops/qa_phone.py', 'ops/article_v2.py']
+  workflow_dispatch:
+    inputs:
+      pages:
+        description: 'Pages to check, separated by spaces, e.g. blog/some-slug/index.html'
+        required: false
+        default: ''
+permissions:
+  contents: read
+jobs:
+  phone:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install the iPhone and Android browser engines
+        run: |
+          python3 -m pip install --quiet playwright
+          python3 -m playwright install --with-deps webkit chromium
+      - name: Check pages on iPhone and Android
+        env:
+          PAGES: ${{ github.event.inputs.pages }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ -n "$PAGES" ]; then
+            python3 ops/qa_phone.py $PAGES
+          else
+            BASE="$BEFORE"
+            if [ -z "$BASE" ] || [[ "$BASE" =~ ^0+$ ]]; then BASE=$(git merge-base origin/main HEAD); fi
+            python3 ops/qa_phone.py --changed "$BASE"
+          fi
+      - name: Keep the screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-shots
+          path: qa-shots/
+          retention-days: 14

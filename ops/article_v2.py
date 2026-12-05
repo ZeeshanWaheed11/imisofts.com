@@ -103,7 +103,7 @@ def apply(s, meta=None):
             s = s.replace('</head>', CSS_LINK + '\n</head>', 1)
     # one-line summary under the headline
     if 'class="v2-dek"' not in s:
-        dek = _meta_description(s)
+        dek = re.split(r'(?<=[.!?])\s+(?=[A-Z])', _meta_description(s))[0]   # first sentence only
         a = s.find('<div class="article-header">')
         e = s.find('</h1>', a) if a != -1 else -1
         if dek and e != -1:
