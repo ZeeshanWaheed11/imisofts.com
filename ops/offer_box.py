@@ -82,6 +82,20 @@ OFFERS = {
     '/lead-generation-dubai': ('Selling to businesses in the UAE and the Gulf?',
         'Our Dubai team runs compliant cold email and appointment setting across the UAE and GCC and books qualified meetings for you.',
         'See UAE lead generation'),
+    # 2026-12-06: pages that sit just off page 1 of Google (Semrush US, 6 Dec: white-label SaaS #11, hire a GHL
+    # developer #19, AI intake for law firms #21, hire an n8n developer #28). New articles on these topics point at them.
+    '/gohighlevel-white-label-saas': ('Want to sell your own software on GoHighLevel?',
+        'imisofts sets up your white-label GoHighLevel SaaS end to end: your brand, your pricing, your Stripe account and billing that provisions clients on its own. Live in 2 to 4 weeks.',
+        'See white-label SaaS setup'),
+    '/hire-gohighlevel-developer': ('Need a GoHighLevel developer?',
+        'Hire a certified GoHighLevel developer from imisofts for automations, funnels, AI voice agents and CRM fixes. A developer is assigned within 48 hours.',
+        'Hire a GoHighLevel developer'),
+    '/hire-n8n-developer': ('Need an n8n developer?',
+        'Hire a dedicated n8n developer from imisofts for integrations, data pipelines and AI workflows. A developer is assigned within 48 hours.',
+        'Hire an n8n developer'),
+    '/ai-intake-law-firms': ('Missing case enquiries after hours?',
+        'imisofts builds AI intake for law firms that answers every enquiry, screens it against your criteria and books the consultation. It never gives legal advice.',
+        'See AI intake for law firms'),
     # 2026-11-27: the acquire desk (Zeeshan: "Schedule one more run that publishes an article to bring traffic on
     # this page"). Only a spec that asks for it with "offer_box": {"href": "/acquire"} gets this box; pick() never
     # chooses it, so no other article changes.
@@ -101,6 +115,11 @@ COUNTRY = [
 ]
 COUNTRY_TOPICS = re.compile(r'law|legal|gdpr|pecr|compliance|regulat|cold email|cold call|lead gen|b2b|outbound|prospect|telemarketing')
 RULES = [
+    # 2026-12-06: the near-page-1 pages first, so new articles on these topics link to them.
+    (re.compile(r'law firm|attorney|lawyer|legal intake|personal injury|case intake|client intake'), '/ai-intake-law-firms'),
+    (re.compile(r'(?=.*(?:gohighlevel|highlevel|\bghl\b)).*(?:white[- ]?label|saas mode|resell)'), '/gohighlevel-white-label-saas'),
+    (re.compile(r'(?=.*(?:gohighlevel|highlevel|\bghl\b)).*(?:developer|freelancer|hire|expert|consultant)'), '/hire-gohighlevel-developer'),
+    (re.compile(r'\bn8n\b'), '/hire-n8n-developer'),
     (re.compile(r'tcpa|robocall|10dlc|do[- ]not[- ]call|\bdnc\b|autodial'), '/tcpa-compliant-ai-calling'),
     (re.compile(r'voice agent|ai voice|voice ai|receptionist|ai call|cold call|calling|dialer|telemarketing|retell|vapi|bland ai'), '/ai-voice-agents'),
     (re.compile(r'gohighlevel|highlevel|\bghl\b'), '/gohighlevel-services'),
