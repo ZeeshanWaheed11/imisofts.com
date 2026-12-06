@@ -58,7 +58,7 @@ def rows(items):
 def newsletter_page():
     news = ND.load_news()
     card = NL.card_html("page", "page", "Get your first email in a minute",
-                        "Your welcome email arrives the moment you join. Then two short emails a week, free.")
+                        "Your welcome email arrives the moment you join, with our free AI Operator Starter Kit. Then two short emails a week, free.")
     gets = rows((('The big story', 'What changed in AI or security this week, and what it means for a business like yours.'),
                  ('Security watch', 'One threat worth knowing about, and a fix you can make in five minutes.'),
                  ('Do this today', 'One AI workflow or tool you can set up today, not someday.')))
@@ -90,8 +90,9 @@ def welcome_page():
     m = ('<main id="main" class="nd-page">\n<div class="container"><div class="nd-shell">'
          + '<header class="nd-mast"><h1 id="nl-title">You\'re in. Day one starts now.</h1>'
          '<p class="nd-dek">Your welcome email is on its way from growth@imisofts.com. If it is not in your inbox in a minute, check Promotions or Spam, and drag it to Primary so the next one finds you.</p>'
-         '<div class="nd-actions"><a class="nd-btn nd-btn-primary" href="/newsdesk/">Read today\'s AI news</a>'
-         '<a class="nd-btn nd-btn-secondary" href="/">Back to imisofts.com</a></div></header></div></div>\n</main>\n')
+         '<div class="nd-actions"><a class="nd-btn nd-btn-primary" href="/assets/guides/ai-operator-starter-kit.pdf">Download your free AI Operator Starter Kit (PDF)</a>'
+         '<a class="nd-btn nd-btn-secondary" href="/newsdesk/">Read today\'s AI news</a>'
+         '</div></header></div></div>\n</main>\n')
     title = 'You are in | imisofts AI'
     desc = 'Welcome to imisofts AI. Your first email is on its way.'
     ld = ND.ld_page('/newsletter/welcome/', 'Welcome to imisofts AI', desc, [('Home', '/'), ('Newsletter', '/newsletter/'), ('Welcome', None)])
@@ -116,6 +117,10 @@ def main():
     added = sitemap()
     for f in (a, b):   # put the footer signup box back (the shared template copy has none)
         NL.inject_file(f)
+    import build_newsletter_archive as NA   # keep the "Past editions" list once editions were sent
+    eds = NA.load_sent()
+    if eds:
+        NA.link_from_newsletter_page(eds)
     print('newsletter pages: %s, %s | sitemap entry added: %s' % (os.path.relpath(a, ROOT), os.path.relpath(b, ROOT), added))
 
 
