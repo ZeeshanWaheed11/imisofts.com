@@ -1,0 +1,44 @@
+name: Newsletter archive (web pages of sent editions)
+# Added 2026-12-06. When a sent edition is committed by hand to content/newsletter/sent/
+# (ops/newsletter_mark_sent.py), build its web page and the archive list. Only adds pages; the
+# one existing page it touches is /newsletter/ (a "Past editions" list). Sends nothing.
+on:
+  push:
+    branches: [main]
+    paths: ['content/newsletter/sent/*.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: newsletter-issue
+  cancel-in-progress: false
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Build the archive pages
+        env:
+          INDEXNOW_QUEUE: /tmp/indexnow_queue.json
+        run: python3 ops/build_newsletter_archive.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Commit the pages
+        run: |
+          git config user.name "imisofts-news-bot"
+          git config user.email "news-bot@users.noreply.github.com"
+          git add newsletter sitemap.xml
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+          else
+            git commit -m "newsletter: archive pages for sent editions"
+            git pull --rebase -q origin main && git push
+          fi
+      - name: Ping IndexNow once the pages are live
+        env:
+          INDEXNOW_QUEUE: /tmp/indexnow_queue.json
+        run: python3 ops/indexnow_after_deploy.py
+        continue-on-error: true
+        timeout-minutes: 20

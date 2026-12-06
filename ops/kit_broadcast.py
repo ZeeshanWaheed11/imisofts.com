@@ -15,8 +15,10 @@ Safety, on purpose:
 
 Run:  KIT_API_KEY=... python3 ops/kit_broadcast.py newsletter-issue
       python3 ops/kit_broadcast.py newsletter-issue --dry-run     (prints what it would send, no call)
+      KIT_API_KEY=... python3 ops/kit_broadcast.py --sent-check   (archive: copy built editions Kit reports
+                                                                    as completed into content/newsletter/sent/)
 """
-import argparse, json, os, sys, urllib.error, urllib.request
+import argparse, json, os, re, sys, urllib.error, urllib.request
 
 API = os.environ.get('KIT_API_BASE', 'https://api.kit.com/v4')
 
@@ -57,11 +59,55 @@ def find_existing(key, campaign):
     return None
 
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def sent_check(key):
+    """For each edition Kit reports as completed, copy content/newsletter/built/<date>.json to sent/.
+    Read only on Kit's side. Returns the dates newly marked sent."""
+    built = os.path.join(ROOT, 'content', 'newsletter', 'built')
+    sent = os.path.join(ROOT, 'content', 'newsletter', 'sent')
+    waiting = {f[:-5] for f in os.listdir(built) if f.endswith('.json')} if os.path.isdir(built) else set()
+    waiting -= {f[:-5] for f in os.listdir(sent) if f.endswith('.json')} if os.path.isdir(sent) else set()
+    if not waiting:
+        return []
+    marked, after, seen = [], None, 0
+    while seen < 300:
+        status, data = call('GET', '/broadcasts?per_page=100' + ('&after=%s' % after if after else ''), key)
+        if status != 200:
+            raise SystemExit('Kit list broadcasts failed: HTTP %s %s' % (status, data.get('errors')))
+        rows = data.get('broadcasts') or []
+        for b in rows:
+            m = re.fullmatch(r'issue-(\d{4}-\d{2}-\d{2})', (b.get('description') or '').strip())
+            if m and m.group(1) in waiting and b.get('status') == 'completed':
+                os.makedirs(sent, exist_ok=True)
+                i = json.load(open(os.path.join(built, m.group(1) + '.json'), encoding='utf-8'))
+                i['sent_at'] = b.get('send_at') or b.get('published_at')
+                json.dump(i, open(os.path.join(sent, m.group(1) + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+                marked.append(m.group(1)); waiting.discard(m.group(1))
+        seen += len(rows)
+        page = data.get('pagination') or {}
+        if not rows or not page.get('has_next_page') or not waiting:
+            break
+        after = page.get('end_cursor')
+    return marked
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument('issue_dir')
+    ap.add_argument('issue_dir', nargs='?')
     ap.add_argument('--dry-run', action='store_true')
+    ap.add_argument('--sent-check', action='store_true')
     a = ap.parse_args(argv)
+    if a.sent_check:
+        key = (os.environ.get('KIT_API_KEY') or '').strip()
+        if not key:
+            print('KIT_API_KEY is not set: sent editions are not checked'); return 0
+        marked = sent_check(key)
+        print('editions marked sent: %s' % (', '.join(marked) or 'none'))
+        return 0
+    if not a.issue_dir:
+        ap.error('issue_dir is required')
     issue = json.load(open(os.path.join(a.issue_dir, 'issue.json'), encoding='utf-8'))
     content = open(os.path.join(a.issue_dir, 'issue.html'), encoding='utf-8').read()
     if '{{ unsubscribe_url }}' not in content:

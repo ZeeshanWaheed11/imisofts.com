@@ -1,8 +1,11 @@
 name: Newsletter issue (draft only, never sends)
 # Added 2026-12-06. Builds the draft of the next imisofts AI issue from the stories the site published
 # since the last build, and saves it as a DRAFT in Kit when the KIT_API_KEY secret exists.
-# It reads the repo and writes nothing back to it. It cannot send an email: sending is done by a
-# person inside Kit. Issues go out Tuesday and Thursday, 7:00 a.m. US Eastern.
+# It cannot send an email: sending is done by a person inside Kit. Editions go out Tuesday and
+# Thursday, 7:00 a.m. US Eastern.
+# Since 2026-12-06 it writes back two things only: a copy of each built edition in
+# content/newsletter/built/ (not served on the site), and, once Kit reports an edition as sent,
+# that edition's public web page in the newsletter archive (ops/build_newsletter_archive.py).
 on:
   schedule:
     - cron: '7 7 * * 1,3'          # Monday and Wednesday, 12:07 Pakistan time, for the next day's issue
@@ -20,7 +23,7 @@ on:
         required: false
         default: ''
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: newsletter-issue
   cancel-in-progress: false
@@ -72,3 +75,33 @@ jobs:
         run: |
           set -o pipefail
           python3 ops/kit_broadcast.py newsletter-issue | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Keep a copy of the built edition (not served on the site)
+        if: steps.build.outputs.code == '0'
+        run: |
+          mkdir -p content/newsletter/built
+          cp newsletter-issue/issue.json "content/newsletter/built/${{ steps.build.outputs.send_date }}.json"
+      - name: Archive the editions Kit reports as sent (skipped until the KIT_API_KEY secret exists)
+        env:
+          KIT_API_KEY: ${{ secrets.KIT_API_KEY }}
+          INDEXNOW_QUEUE: /tmp/indexnow_queue.json
+        run: |
+          set -o pipefail
+          python3 ops/kit_broadcast.py --sent-check | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 ops/build_newsletter_archive.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Commit the edition copy and any archive pages
+        run: |
+          git config user.name "imisofts-news-bot"
+          git config user.email "news-bot@users.noreply.github.com"
+          git add content/newsletter/built content/newsletter/sent newsletter sitemap.xml 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+          else
+            git commit -m "newsletter: keep the built edition, archive sent editions"
+            git pull --rebase -q origin main && git push
+          fi
+      - name: Ping IndexNow for new archive pages once they are live
+        env:
+          INDEXNOW_QUEUE: /tmp/indexnow_queue.json
+        run: python3 ops/indexnow_after_deploy.py
+        continue-on-error: true
+        timeout-minutes: 20
