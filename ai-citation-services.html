@@ -305,7 +305,7 @@
       transform: translateY(0);
     }
 
-    /* Industries dropdown — narrow, centered on trigger */
+    /* Industries dropdown: narrow, centered on trigger */
     .nav-dropdown-menu--narrow {
       left: 50% !important;
       right: auto !important;
@@ -317,7 +317,7 @@
       transform: translateX(-50%) translateY(0) !important;
     }
 
-    /* ── Mega-menu tabbed layout (InvoZone style) ── */
+    /* -- Mega-menu tabbed layout (InvoZone style) -- */
     .mega-menu {
       display: flex;
       min-height: 380px;
@@ -789,590 +789,6 @@
     @keyframes float {
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(-10px); }
-    }
-
-    /* ============= HERO SECTION ============= */
-    .hero {
-      padding: 140px 0 80px;
-      background: white;
-      position: relative;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 60px;
-      align-items: center;
-    }
-
-    .hero-badge {
-      display: inline-block;
-      padding: 8px 20px;
-      background: rgba(244, 84, 7, 0.08);
-      color: #F45407;
-      border-radius: 50px;
-      font-size: 14px;
-      font-weight: 600;
-      margin-bottom: 24px;
-    }
-
-    .hero h1 {
-      font-size: 48px;
-      font-weight: 800;
-      line-height: 1.2;
-      color: #1a1a1a;
-      margin-bottom: 24px;
-    }
-
-    .hero-lead {
-      font-size: 18px;
-      color: #666;
-      line-height: 1.7;
-      margin-bottom: 32px;
-    }
-
-    .hero-ctas {
-      display: flex;
-      gap: 16px;
-      margin-bottom: 48px;
-    }
-
-    .btn-primary {
-      display: inline-block;
-      padding: 14px 28px;
-      background: linear-gradient(135deg, #F45407, #ff6b28);
-      color: white;
-      border-radius: 8px;
-      font-weight: 600;
-      text-decoration: none;
-      font-size: 16px;
-      transition: all 0.3s ease;
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 25px rgba(244, 84, 7, 0.3);
-    }
-
-    .btn-secondary {
-      display: inline-block;
-      padding: 14px 28px;
-      background: white;
-      color: #1a1a1a;
-      border: 1px solid #e5e5e5;
-      border-radius: 8px;
-      font-weight: 600;
-      text-decoration: none;
-      font-size: 16px;
-      transition: all 0.3s ease;
-    }
-
-    .btn-secondary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-      border-color: #F45407;
-      color: #F45407;
-    }
-
-    .hero-stats {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 24px;
-    }
-
-    .hero-stat {
-      text-align: center;
-    }
-
-    .hero-stat-value {
-      font-size: 24px;
-      font-weight: 800;
-      color: #F45407;
-      margin-bottom: 4px;
-    }
-
-    .hero-stat-label {
-      font-size: 13px;
-      color: #999;
-      font-weight: 500;
-    }
-
-    .hero-visual {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    /* ============= PROBLEM SECTION ============= */
-    .problem-section {
-      padding: 80px 0;
-      background: #fafafa;
-    }
-
-    .section-eyebrow {
-      display: inline-block;
-      padding: 8px 20px;
-      background: rgba(244, 84, 7, 0.08);
-      color: #F45407;
-      border-radius: 50px;
-      font-size: 13px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin-bottom: 16px;
-    }
-
-    .section-header {
-      text-align: center;
-      margin-bottom: 56px;
-    }
-
-    .section-header h2 {
-      font-size: 36px;
-      font-weight: 800;
-      color: #1a1a1a;
-      margin-bottom: 16px;
-    }
-
-    .section-header p {
-      font-size: 18px;
-      color: #666;
-      max-width: 640px;
-      margin: 0 auto;
-      line-height: 1.6;
-    }
-
-    .problem-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-
-    .problem-card {
-      background: white;
-      border: 1px solid #e5e5e5;
-      border-radius: 12px;
-      padding: 32px;
-      transition: all 0.3s ease;
-    }
-
-    .problem-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(0,0,0,0.06);
-    }
-
-    .problem-icon {
-      width: 48px;
-      height: 48px;
-      background: rgba(239, 68, 68, 0.1);
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 20px;
-    }
-
-    .problem-icon svg {
-      width: 24px;
-      height: 24px;
-      color: #ef4444;
-    }
-
-    .problem-card h3 {
-      font-size: 18px;
-      font-weight: 700;
-      color: #1a1a1a;
-      margin-bottom: 12px;
-    }
-
-    .problem-card p {
-      font-size: 15px;
-      color: #666;
-      line-height: 1.6;
-    }
-
-    /* ============= SOLUTION SECTION ============= */
-    .solution-section {
-      padding: 80px 0;
-      background: white;
-    }
-
-    .solution-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 24px;
-    }
-
-    .solution-card {
-      background: white;
-      border: 1px solid #e5e5e5;
-      border-radius: 12px;
-      padding: 32px;
-      transition: all 0.3s ease;
-    }
-
-    .solution-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(0,0,0,0.06);
-    }
-
-    .solution-icon {
-      width: 48px;
-      height: 48px;
-      background: linear-gradient(135deg, rgba(244, 84, 7, 0.1), rgba(244, 84, 7, 0.05));
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 20px;
-    }
-
-    .solution-icon svg {
-      width: 24px;
-      height: 24px;
-      color: #F45407;
-    }
-
-    .solution-card h3 {
-      font-size: 18px;
-      font-weight: 700;
-      color: #1a1a1a;
-      margin-bottom: 12px;
-    }
-
-    .solution-card p {
-      font-size: 15px;
-      color: #666;
-      line-height: 1.6;
-    }
-
-    .solution-card ul {
-      list-style: none;
-      margin-top: 16px;
-    }
-
-    .solution-card ul li {
-      font-size: 14px;
-      color: #666;
-      padding: 6px 0;
-      padding-left: 20px;
-      position: relative;
-    }
-
-    .solution-card ul li::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 13px;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #F45407;
-    }
-
-    /* ============= RESULTS SECTION ============= */
-    .results-section {
-      padding: 80px 0;
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-      color: white;
-    }
-
-    .results-section .section-header h2 {
-      color: white;
-    }
-
-    .results-section .section-header p {
-      color: rgba(255,255,255,0.7);
-    }
-
-    .results-section .section-eyebrow {
-      background: rgba(244, 84, 7, 0.2);
-    }
-
-    .results-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-
-    .result-card {
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 12px;
-      padding: 32px;
-      transition: all 0.3s ease;
-    }
-
-    .result-card:hover {
-      background: rgba(255,255,255,0.08);
-      transform: translateY(-2px);
-    }
-
-    .result-badge {
-      display: inline-block;
-      padding: 4px 12px;
-      background: rgba(244, 84, 7, 0.2);
-      color: #F45407;
-      border-radius: 50px;
-      font-size: 12px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin-bottom: 20px;
-    }
-
-    .result-card h3 {
-      font-size: 20px;
-      font-weight: 700;
-      color: white;
-      margin-bottom: 16px;
-    }
-
-    .result-stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin-bottom: 20px;
-    }
-
-    .result-stat-item {
-      text-align: center;
-      padding: 16px;
-      background: rgba(255,255,255,0.05);
-      border-radius: 8px;
-    }
-
-    .result-stat-number {
-      font-size: 28px;
-      font-weight: 800;
-      color: #F45407;
-      margin-bottom: 4px;
-    }
-
-    .result-stat-label {
-      font-size: 12px;
-      color: rgba(255,255,255,0.6);
-    }
-
-    .result-card p {
-      font-size: 15px;
-      color: rgba(255,255,255,0.7);
-      line-height: 1.6;
-    }
-
-    /* ============= HOW IT WORKS ============= */
-    .process-section {
-      padding: 80px 0;
-      background: white;
-    }
-
-    .process-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 24px;
-      position: relative;
-    }
-
-    .process-card {
-      text-align: center;
-      position: relative;
-      padding: 32px 24px;
-    }
-
-    .process-number {
-      width: 56px;
-      height: 56px;
-      background: linear-gradient(135deg, #F45407, #ff6b28);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 20px;
-      font-size: 22px;
-      font-weight: 800;
-      color: white;
-    }
-
-    .process-card h3 {
-      font-size: 18px;
-      font-weight: 700;
-      color: #1a1a1a;
-      margin-bottom: 12px;
-    }
-
-    .process-card p {
-      font-size: 15px;
-      color: #666;
-      line-height: 1.6;
-    }
-
-    .process-timeline {
-      font-size: 13px;
-      color: #F45407;
-      font-weight: 600;
-      margin-top: 16px;
-      display: inline-block;
-      padding: 4px 12px;
-      background: rgba(244, 84, 7, 0.08);
-      border-radius: 50px;
-    }
-
-    /* ============= FAQ SECTION ============= */
-    .faq-section {
-      padding: 80px 0;
-      background: #fafafa;
-    }
-
-    .faq-container {
-      max-width: 800px;
-      margin: 0 auto;
-    }
-
-    .faq-list {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .faq-item {
-      background: white;
-      border-radius: 12px;
-      padding: 24px;
-      border: 1px solid #e5e5e5;
-      cursor: pointer;
-    }
-
-    .faq-item summary {
-      font-weight: 600;
-      font-size: 17px;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-    }
-
-    .faq-item summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .faq-item summary span {
-      font-size: 20px;
-      color: #F45407;
-    }
-
-    .faq-item p {
-      margin-top: 16px;
-      color: #555;
-      line-height: 1.7;
-      font-size: 15px;
-    }
-
-    /* ============= FINAL CTA SECTION ============= */
-    .final-cta {
-      padding: 80px 0;
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-      color: white;
-    }
-
-    .cta-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 60px;
-      align-items: center;
-    }
-
-    .cta-content h2 {
-      font-size: 36px;
-      font-weight: 800;
-      color: white;
-      margin-bottom: 20px;
-      line-height: 1.2;
-    }
-
-    .cta-content > p {
-      font-size: 18px;
-      color: rgba(255,255,255,0.7);
-      line-height: 1.6;
-      margin-bottom: 32px;
-    }
-
-    .cta-benefits {
-      list-style: none;
-      margin-bottom: 32px;
-    }
-
-    .cta-benefits li {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 0;
-      font-size: 16px;
-      color: rgba(255,255,255,0.9);
-    }
-
-    .cta-benefits li svg {
-      width: 20px;
-      height: 20px;
-      color: #F45407;
-      flex-shrink: 0;
-    }
-
-    .cta-trust {
-      display: flex;
-      gap: 32px;
-      padding-top: 24px;
-      border-top: 1px solid rgba(255,255,255,0.1);
-    }
-
-    .cta-trust-item {
-      text-align: center;
-    }
-
-    .cta-trust-value {
-      font-size: 24px;
-      font-weight: 800;
-      color: #F45407;
-    }
-
-    .cta-trust-label {
-      font-size: 13px;
-      color: rgba(255,255,255,0.5);
-    }
-
-    .cta-action {
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 12px;
-      padding: 40px;
-      text-align: center;
-    }
-
-    .cta-action h3 {
-      font-size: 24px;
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
-
-    .cta-action p {
-      font-size: 15px;
-      color: rgba(255,255,255,0.7);
-      margin-bottom: 28px;
-      line-height: 1.6;
-    }
-
-    .cta-action .btn-primary {
-      display: block;
-      text-align: center;
-      font-size: 18px;
-      padding: 16px 32px;
-    }
-
-    .cta-action .cta-subtext {
-      font-size: 13px;
-      color: rgba(255,255,255,0.5);
-      margin-top: 16px;
-      margin-bottom: 0;
     }
 
     /* ============= FOOTER ============= */
@@ -1954,198 +1370,290 @@
 @media(max-width:900px){.dropdown-simple{grid-template-columns:1fr;min-width:0;padding:14px}}
 </style>
   <script src="/js/measure.js" defer></script>
-  <style id="p2-pricing">
-/* ===== imisofts pricing v2: homepage design language (scoped .p2) ===== */
-.p2{color:#1a1a1a}
-.p2 *{box-sizing:border-box}
-.p2 .wrap{max-width:1280px;margin:0 auto;padding:0 20px}
-.p2 .todo{color:#c9c9ce}
-.p2 .sec{padding:80px 0}
-.p2 .sec-w{background:#fff}
-.p2 .sec-g{background:#f9fafb}
-.p2 .head{text-align:center;margin-bottom:48px}
-.p2 .head h2{font-size:36px;font-weight:500;line-height:1.25;margin:0 0 16px;letter-spacing:-.01em}
-.p2 .head p{font-size:18px;color:#666;margin:0;line-height:1.6}
-.p2 .pill-g{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:8px 16px;background:#e8f9e9;border-radius:50px}
-.p2 .pill-g i{width:8px;height:8px;background:#10b981;border-radius:50%;animation:p2pulse 2s infinite}
-.p2 .pill-g span{color:#059669;font-size:14px;font-weight:500}
-@keyframes p2pulse{0%,100%{opacity:1}50%{opacity:.4}}
-/* buttons */
-.p2 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px 24px;border-radius:8px;font-weight:500;font-size:16px;text-decoration:none;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
-.p2 .btn-o{background:#F45407;color:#fff}
-.p2 .btn-o:hover{background:#e34a00;transform:translateY(-1px);box-shadow:0 6px 18px rgba(244,84,7,.28)}
-.p2 .btn-w{background:#fff;color:#333;border:1px solid #e5e5e5}
-.p2 .btn-w:hover{border-color:#d4d4d4;transform:translateY(-1px)}
-/* hero */
-.p2-hero{padding:120px 0 80px;background:linear-gradient(to bottom,#fff,#f9fafb)}
-.p2-hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
-.p2-badge{display:inline-flex;align-items:center;padding:6px 12px;background:#fff5f3;border-radius:50px;margin-bottom:24px}
-.p2-badge i{width:8px;height:8px;background:#F45407;border-radius:50%;margin-right:8px}
-.p2-badge span{color:#F45407;font-size:14px;font-weight:500}
-.p2-hero h1{font-size:48px;font-weight:600;line-height:1.2;margin:0 0 24px;letter-spacing:-.01em}
-.p2-hero h1 span{color:#F45407}
-.p2-hero .lead{font-size:18px;color:#666;line-height:1.6;margin:0 0 32px}
-.p2-hero .ctas{display:flex;gap:16px;margin-bottom:48px;flex-wrap:wrap}
-.p2-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
-.p2-stats b{display:block;font-size:24px;font-weight:500}
-.p2-stats span{font-size:14px;color:#999}
-.p2-snap{background:#fff;border-radius:16px;padding:24px;box-shadow:0 20px 40px rgba(0,0,0,.1);border:1px solid #f0f0f0}
-.p2-snap .lbl{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#999;margin-bottom:24px}
-.p2-snap .rows{display:flex;flex-direction:column;gap:20px}
-.p2-snap .row{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#666}
-.p2-snap .row b{font-weight:500;color:#1a1a1a}
-.p2-snap .ft{margin-top:24px;padding-top:24px;border-top:1px solid #f0f0f0;font-size:12px;color:#999}
-/* switcher */
-.p2-switch{display:flex;justify-content:center;margin:-16px 0 40px}
-.p2-tabs{position:relative;display:inline-flex;gap:2px;padding:4px;background:#eef0f3;border-radius:12px;max-width:100%;overflow-x:auto;scrollbar-width:none}
-.p2-tabs::-webkit-scrollbar{display:none}
-.p2-ind{position:absolute;top:4px;left:4px;height:calc(100% - 8px);background:#fff;border-radius:9px;box-shadow:0 1px 3px rgba(0,0,0,.08),0 4px 12px rgba(0,0,0,.06);transition:transform .35s cubic-bezier(.2,.8,.2,1),width .35s cubic-bezier(.2,.8,.2,1);z-index:0}
-.p2-tab{position:relative;z-index:1;border:0;background:transparent;cursor:pointer;padding:11px 22px;border-radius:9px;font:500 15px/1.2 Inter,system-ui,sans-serif;color:#666;white-space:nowrap;transition:color .2s}
-.p2-tab:hover{color:#1a1a1a}
-.p2-tab[aria-selected=true]{color:#1a1a1a}
-.p2-tab:focus-visible{outline:2px solid #F45407;outline-offset:2px}
-.js .p2-panel:not(.is-on){display:none}
-.p2-panel{animation:p2in .4s ease-out}
-@keyframes p2in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.p2-intro{text-align:center;margin:0 auto 40px;max-width:760px}
-.p2-intro h3{font-size:24px;font-weight:500;margin:0 0 8px}
-.p2-intro p{font-size:16px;color:#666;line-height:1.6;margin:0}
-.p2-intro a{color:#F45407;font-weight:500;text-decoration:none;white-space:nowrap}
-.p2-intro a:hover{text-decoration:underline}
-/* plan cards (homepage package cards) */
-.p2-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;align-items:stretch}
-.p2-card{position:relative;display:flex;flex-direction:column;background:#fff;padding:32px;border-radius:16px;border:1px solid #e5e5e5;transition:box-shadow .25s ease,transform .25s ease}
-.p2-card:hover{box-shadow:0 12px 32px rgba(0,0,0,.06);transform:translateY(-2px)}
-.p2-card.pop{border:2px solid #F45407}
-.p2-pop{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:#F45407;color:#fff;padding:4px 12px;border-radius:50px;font-size:12px;white-space:nowrap}
-.p2-card h3{font-size:24px;font-weight:500;margin:0;line-height:1.3}
-.p2-card .for{color:#666;font-size:14px;margin-top:8px}
-.p2-card .price{margin:16px 0}
-.p2-card .amt{font-size:32px;font-weight:500;letter-spacing:-.01em}
-.p2-card .unit{color:#999;font-size:14px;margin-left:4px}
-.p2-card .from{color:#999;font-size:14px;margin-right:4px}
-.p2-card .desc{font-size:14px;color:#666;margin:0 0 24px;line-height:1.55;min-height:44px}
-.p2-inc{background:#f9fafb;padding:16px;border-radius:8px;margin-bottom:24px}
-.p2-inc .t{display:block;font-size:14px;font-weight:500;margin-bottom:12px}
-.p2-inc ul{font-size:14px;color:#666;list-style:none;padding:0;margin:0}
-.p2-inc li{margin-bottom:10px;display:flex;align-items:flex-start}
-.p2-inc li:last-child{margin-bottom:0}
-.p2-inc li:before{content:"\2713";color:#10b981;font-weight:500;margin-right:8px}
-.p2-inc strong{font-weight:500;color:#1a1a1a}
-.p2-inc small{display:block;font-size:12px;color:#999;margin-top:2px}
-.p2-inc .one{color:#444;line-height:1.45}
-.p2-best{font-size:13px;color:#666;line-height:1.5;margin:0 0 20px}
-.p2-best b{font-weight:500;color:#1a1a1a}
-.p2-onb{display:inline-block;align-self:flex-start;font-size:12px;color:#F45407;background:#fff5f3;border-radius:50px;padding:4px 10px;margin:-8px 0 20px}
-.p2-grid + .p2-grid{margin-top:32px}
-.p2-grid.six{row-gap:40px}
-.p2-cta{display:block;margin-top:auto;text-align:center;padding:14px 20px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;min-height:48px;line-height:1.4;transition:transform .2s ease,box-shadow .2s ease,background .2s ease,color .2s ease}
-.p2-cta.pri{background:#F45407;color:#fff;box-shadow:0 4px 12px rgba(244,84,7,.25)}
-.p2-cta.pri:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(244,84,7,.32);background:#e34a00}
-.p2-cta.sec2{background:#f5f5f5;color:#1a1a1a;border:1px solid #e5e5e5}
-.p2-cta.sec2:hover{background:#F45407;color:#fff;border-color:#F45407}
-.p2-note{display:flex;justify-content:center;gap:10px;max-width:860px;margin:32px auto 0;font-size:14px;color:#999;line-height:1.6;text-align:center}
-.p2-note b{color:#666;font-weight:500}
-/* custom band (homepage enterprise block) */
-.p2-dark{margin-top:48px;background:#1a1a1a;border-radius:16px;padding:48px;text-align:center}
-.p2-dark h2{font-size:28px;font-weight:500;color:#fff;margin:0 0 16px}
-.p2-dark p{font-size:16px;color:#ccc;margin:0 auto 24px;max-width:600px;line-height:1.6}
-.p2-dark a{display:inline-block;padding:14px 32px;background:#fff;color:#1a1a1a;border-radius:8px;font-weight:500;text-decoration:none;transition:transform .2s ease}
-.p2-dark a:hover{transform:translateY(-1px)}
-/* includes (homepage service cards) */
-.p2-four{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
-.p2-box{background:#fff;padding:24px 20px;border-radius:12px;border:1px solid #e5e5e5}
-.p2-box .k{font-size:14px;color:#F45407;font-weight:500;margin-bottom:8px}
-.p2-box h3{font-size:18px;font-weight:500;margin:0 0 6px}
-.p2-box p{font-size:14px;color:#666;margin:0;line-height:1.5}
-/* timeline (homepage process) */
-.p2-tl{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
-.p2-tl:before{content:"";position:absolute;top:32px;left:10%;right:10%;height:2px;background:#ffd4c4;z-index:0}
-.p2-step{position:relative;z-index:1}
-.p2-num{width:64px;height:64px;background:#fff;border:2px solid #F45407;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:16px;box-shadow:0 0 0 4px #f9fafb;font-size:24px;font-weight:500;color:#F45407}
-.p2-step:first-child .p2-num{background:#F45407;color:#fff;box-shadow:0 0 0 4px #fff,0 0 0 5px #F45407}
-.p2-step h3{font-size:20px;font-weight:500;margin:0 0 8px}
-.p2-step .when{font-size:14px;color:#999;font-weight:500;margin:0 0 16px}
-.p2-step:first-child .when{color:#F45407}
-.p2-step ul{font-size:14px;color:#666;list-style:none;padding:0;margin:0}
-.p2-step li{margin-bottom:8px;display:flex;align-items:flex-start}
-.p2-step li:before{content:"\2022";color:#bbb;margin-right:8px}
-.p2-step:first-child li:before{color:#F45407}
-.p2-kpis{margin-top:48px;background:#fff;border:1px solid #e5e5e5;border-radius:16px;padding:32px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center}
-.p2-kpis b{display:block;font-size:32px;font-weight:500;color:#F45407}
-.p2-kpis span{font-size:14px;color:#666}
-/* faq */
-.p2-faq{max-width:820px;margin:0 auto;border-top:1px solid #e5e5e5}
-.p2-faq details{border-bottom:1px solid #e5e5e5}
-.p2-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 4px;font-size:18px;font-weight:500;color:#1a1a1a}
-.p2-faq summary::-webkit-details-marker{display:none}
-.p2-faq summary:after{content:"";flex:none;width:12px;height:12px;border-right:1.5px solid #999;border-bottom:1.5px solid #999;transform:rotate(45deg) translateY(-3px);transition:transform .25s ease}
-.p2-faq details[open] summary:after{transform:rotate(-135deg) translateY(-3px)}
-.p2-faq summary:hover{color:#F45407}
-.p2-faq details p{margin:0;padding:0 4px 24px;font-size:16px;line-height:1.7;color:#666;max-width:720px}
-/* final */
-.p2-final{text-align:center}
-.p2-final h2{font-size:36px;font-weight:500;margin:0 0 16px}
-.p2-final p{font-size:18px;color:#666;margin:0 auto 32px;max-width:620px;line-height:1.6}
-.p2-final .ctas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
-.p2-final small{display:block;margin-top:20px;font-size:14px;color:#999}
-/* responsive */
-@media (max-width:1024px){.p2-grid{gap:24px}.p2-card{padding:28px 24px}}
-@media (max-width:900px){.p2-hero-grid{grid-template-columns:1fr}.p2-grid{grid-template-columns:1fr;max-width:540px;margin:0 auto}.p2-four{grid-template-columns:repeat(2,1fr)}.p2-tl{grid-template-columns:repeat(2,1fr);row-gap:40px}.p2-tl:before{display:none}.p2-kpis{grid-template-columns:repeat(2,1fr)}.p2-card .desc{min-height:0}}
-@media (max-width:640px){.p2-hero .ctas .btn{flex:1 1 140px}.p2-hero{padding:100px 0 56px}.p2-hero h1{font-size:36px}.p2-stats{grid-template-columns:repeat(2,1fr)}.p2 .head h2,.p2-final h2{font-size:28px}.p2 .sec{padding:64px 0}.p2-switch{justify-content:flex-start}.p2-tab{padding:10px 16px;font-size:14px}.p2-four,.p2-tl{grid-template-columns:1fr}.p2-dark{padding:36px 24px}}
-@media (prefers-reduced-motion:reduce){.p2 *{animation:none!important;transition:none!important}}
-/* ===== service and product pages (8 Nov 2026), extends the pricing page styles ===== */
-.p2 .head{max-width:760px;margin-left:auto;margin-right:auto}
-.p2-three{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.p2-three .p2-box h3{font-size:19px}
-.p2-box .ic{width:40px;height:40px;border-radius:10px;background:#fff5f3;color:#F45407;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
-.p2-box .ic svg{width:20px;height:20px}
-.p2-proof{margin-top:40px;background:#1a1a1a;border-radius:16px;padding:32px 36px;color:#fff;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
-.p2-proof b{display:block;font-size:44px;font-weight:500;color:#F45407;line-height:1}
-.p2-proof small{display:block;font-size:13px;color:#aaa;margin-top:6px}
-.p2-proof p{margin:0;font-size:16px;line-height:1.6;color:#ddd}
-.p2-proof p span{color:#fff;font-weight:500}
-.p2-rel{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.p2-rel a{display:block;background:#fff;border:1px solid #e5e5e5;border-radius:12px;padding:20px;text-decoration:none;color:#1a1a1a;transition:border-color .2s,transform .2s}
-.p2-rel a:hover{border-color:#F45407;transform:translateY(-2px)}
-.p2-rel b{display:block;font-size:16px;font-weight:500;margin-bottom:6px}
-.p2-rel span{display:block;font-size:14px;color:#666;line-height:1.5}
-.p2-rel em{display:block;font-style:normal;color:#F45407;font-size:14px;font-weight:500;margin-top:10px}
-.p2-card .amt.q{font-size:28px}
-.p2-aside{max-width:860px;margin:28px auto 0;background:#fff5f3;border-radius:12px;padding:16px 20px;font-size:15px;color:#666;line-height:1.6;text-align:center}
-.p2-aside a{color:#F45407;font-weight:500;text-decoration:none}
-/* products */
-.pr-cat{margin-bottom:56px}
-.pr-cat:last-child{margin-bottom:0}
-.pr-cat > h2{font-size:28px;font-weight:500;margin:0 0 6px}
-.pr-cat > p{font-size:16px;color:#666;margin:0 0 24px}
-.pr-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
-.pr-card{background:#fff;border:1px solid #e5e5e5;border-radius:16px;padding:28px;display:flex;flex-direction:column;transition:box-shadow .25s,transform .25s}
-.pr-card:hover{box-shadow:0 12px 32px rgba(0,0,0,.06);transform:translateY(-2px)}
-.pr-top{display:flex;align-items:center;gap:14px;margin-bottom:14px}
-.pr-logo{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:600;color:#fff;flex:none}
-.pr-top h3{font-size:20px;font-weight:500;margin:0}
-.pr-pill{display:inline-block;margin-top:4px;font-size:12px;font-weight:500;color:#666;background:#f3f4f6;border-radius:50px;padding:3px 10px}
-.pr-pill.g{color:#059669;background:#e8f9e9}
-.pr-pill.o{color:#F45407;background:#fff5f3}
-.pr-card > p{font-size:15px;color:#666;line-height:1.6;margin:0 0 16px}
-.pr-card ul{list-style:none;margin:0 0 22px;padding:0}
-.pr-card li{font-size:14px;color:#444;margin-bottom:8px;display:flex;line-height:1.45}
-.pr-card li:before{content:"\2713";color:#10b981;margin-right:8px}
-.pr-act{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap}
-.pr-act a{display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;border-radius:8px;font-size:15px;font-weight:500;text-decoration:none}
-.pr-act .a1{background:#F45407;color:#fff}
-.pr-act .a1:hover{background:#e34a00}
-.pr-act .a2{background:#fff;color:#333;border:1px solid #e5e5e5}
-.pr-act .a2:hover{border-color:#d4d4d4}
-@media (max-width:1024px){.p2-rel{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:900px){.p2-three{grid-template-columns:1fr 1fr}.pr-grid{grid-template-columns:1fr}.p2-proof{grid-template-columns:1fr;gap:12px}}
-@media (max-width:640px){.p2-three,.p2-rel{grid-template-columns:1fr}.pr-card{padding:22px}.p2-proof{padding:26px 22px}.pr-cat > h2{font-size:24px}}
-  </style>
+  <style id="service-v1">
+.hx{--ink:#0F172A;--ink2:#1E293B;--text:#334155;--muted:#64748B;--line:#E2E8F0;--line2:#EEF0EB;--bg:#FCFCFA;--bg2:#F6F7F4;--brand:#F45407;--brand-d:#C2410C;--brand-soft:#FFF4EE;--brand-line:#FFD8C4;--r:16px;--sh:0 1px 2px rgba(15,23,42,.04),0 12px 32px -16px rgba(15,23,42,.12);--sh-lg:0 2px 6px rgba(15,23,42,.04),0 28px 56px -24px rgba(15,23,42,.22);color:var(--text);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.hx *{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+.hx-wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.hx-sec{padding:104px 0;border-top:1px solid var(--line2);background:#fff}
+.hx-sec--alt{background:var(--bg)}
+.hx-sec--tint{background:var(--bg2)}
+.hx-sec--band{padding:72px 0}
+:where(.hx) :is(h1,h2,h3){color:var(--ink);font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+:where(.hx) h2{font-size:clamp(28px,3.1vw,40px);line-height:1.15;margin:0 0 16px}
+:where(.hx) h3{font-size:19px;line-height:1.35;margin:0 0 8px;letter-spacing:-.012em}
+:where(.hx) p{margin:0}
+:where(.hx) a{color:inherit}
+.hx .hx-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--brand-d);margin-bottom:18px}
+.hx .hx-eyebrow::before{content:"";width:18px;height:2px;border-radius:2px;background:var(--brand)}
+.hx-head{max-width:780px;margin:0 0 56px}
+.hx-head--c{margin-left:auto;margin-right:auto;text-align:center}
+.hx-head--c .hx-eyebrow::after{content:"";width:18px;height:2px;border-radius:2px;background:var(--brand)}
+.hx-head>p{font-size:18px;line-height:1.6;color:var(--muted)}
+.hx-ico{width:44px;height:44px;flex:0 0 44px;border-radius:12px;background:var(--brand-soft);border:1px solid var(--brand-line);display:grid;place-items:center;color:var(--brand)}
+.hx-ico svg{width:22px;height:22px}
+.hx svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.hx-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:10px;font-size:15.5px;font-weight:600;line-height:1.2;text-decoration:none;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,background-color .15s ease,border-color .15s ease}
+.hx-btn svg{width:17px;height:17px}
+.hx-btn--primary{background:var(--brand);color:#fff;border:1px solid var(--brand);box-shadow:0 10px 22px -10px rgba(244,84,7,.6)}
+.hx-btn--primary:hover{background:#E04B05;transform:translateY(-1px);box-shadow:0 14px 26px -12px rgba(244,84,7,.65)}
+.hx-btn--ghost{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 1px 2px rgba(15,23,42,.05)}
+.hx-btn--ghost:hover{border-color:#CBD5E1;transform:translateY(-1px)}
+.hx-btn--dark{background:var(--ink);color:#fff;border:1px solid var(--ink)}
+.hx-btn--dark:hover{background:#1E293B;transform:translateY(-1px)}
+.hx-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;font-size:15px;color:var(--ink);text-decoration:none}
+.hx-link svg{width:16px;height:16px;transition:transform .15s ease}
+.hx-link:hover{color:var(--brand-d)}
+.hx-link:hover svg{transform:translateX(3px)}
+.hx a:focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:8px}
+.hx-hero{position:relative;padding:150px 0 84px;background:#fff;overflow:hidden}
+.hx-hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#EEF0EB 1px,transparent 1px),linear-gradient(90deg,#EEF0EB 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 60% 70% at 78% 38%,#000 20%,transparent 72%);mask-image:radial-gradient(ellipse 60% 70% at 78% 38%,#000 20%,transparent 72%);pointer-events:none}
+.hx-hero::after{content:"";position:absolute;width:720px;height:720px;right:-220px;top:-260px;background:radial-gradient(circle,rgba(244,84,7,.09),rgba(244,84,7,0) 62%);pointer-events:none}
+.hx-hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:64px;align-items:center}
+.hx-crumbs{display:flex;flex-wrap:wrap;align-items:center;list-style:none;margin:0 0 18px;padding:0;font-size:13.5px;color:var(--muted)}
+.hx-crumbs li{display:inline-flex;align-items:center}
+.hx-crumbs li+li::before{content:"";width:5px;height:5px;margin:0 12px;border-top:1.5px solid #CBD5E1;border-right:1.5px solid #CBD5E1;transform:rotate(45deg)}
+.hx-crumbs a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;text-decoration:none;color:var(--muted)}
+.hx-crumbs a:hover{color:var(--ink)}
+.hx-crumbs [aria-current]{color:var(--ink);font-weight:500}
+.hx-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 10px;background:var(--brand-soft);border:1px solid var(--brand-line);border-radius:999px;color:var(--brand-d);font-size:13.5px;font-weight:600;margin-bottom:22px}
+.hx-badge i{width:7px;height:7px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px rgba(244,84,7,.14)}
+.hx-hero h1{text-wrap:pretty;font-size:clamp(38px,4.2vw,54px);line-height:1.05;font-weight:700;letter-spacing:-.034em;margin:0 0 24px}
+.hx-hero h1 span{color:var(--brand)}
+.hx-lead{font-size:19px;line-height:1.62;color:var(--muted);max-width:590px;margin-bottom:34px}
+.hx-ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hx-assure{display:flex;flex-wrap:wrap;gap:8px 20px;list-style:none;margin:20px 0 0;padding:0;font-size:14px;color:var(--muted)}
+.hx-assure li{display:inline-flex;align-items:center;gap:8px}
+.hx-assure svg{width:16px;height:16px;color:#16A34A}
+.hx-stats{display:flex;margin:40px 0 0;padding:28px 0 0;border-top:1px solid var(--line);list-style:none}
+.hx-stats li{padding-right:32px;margin-right:32px;border-right:1px solid var(--line)}
+.hx-stats li:last-child{border:0;margin:0;padding:0}
+.hx-stats b{display:block;font-size:30px;line-height:1.1;font-weight:600;letter-spacing:-.025em;color:var(--ink)}
+.hx-stats span{display:block;margin-top:6px;font-size:14px;color:var(--muted)}
+.hx-ui-dots{display:flex;gap:6px}
+.hx-ui-dots i{width:10px;height:10px;border-radius:50%;background:#E2E8F0}
+.hx-pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:#ECFDF3;color:#067647;border:1px solid #ABEFC6;white-space:nowrap}
+.hx-pill i{width:6px;height:6px;border-radius:50%;background:#17B26A}
+.hx-logos{padding:34px 0;background:#fff;border-top:1px solid var(--line2)}
+.hx-logos-label{font-size:13.5px;line-height:1.45;color:var(--muted)}
+.hx-logos-label strong{display:block;color:var(--ink);font-weight:600}
+.hx-logos-head{display:flex;align-items:center;justify-content:space-between;gap:16px 32px;flex-wrap:wrap;margin-bottom:22px}
+.hx-marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.hx-mq-track{display:flex;width:max-content;animation:hx-scroll 70s linear infinite}
+.hx-marquee:hover .hx-mq-track{animation-play-state:paused}
+.hx-logo-row{display:flex;align-items:center;gap:56px;list-style:none;margin:0;padding:0 28px}
+.hx-logo-row li{flex:none;display:flex;align-items:center;height:44px}
+.hx-logo-row img{max-height:30px;max-width:150px;width:auto;height:auto;filter:grayscale(1) contrast(1.05);opacity:.6;mix-blend-mode:multiply;transition:opacity .2s ease,filter .2s ease}
+.hx-logo-row li:hover img{opacity:1;filter:none}
+.hx-logo-row li.sq img{max-height:46px}
+@keyframes hx-scroll{to{transform:translateX(-50%)}}
+@media (max-width:640px){.hx-logo-row{gap:36px;padding:0 18px}
+.hx-logo-row img{max-height:24px;max-width:120px}
+.hx-logo-row li.sq img{max-height:36px}
+.hx-mq-track{animation-duration:55s}}
+@media (prefers-reduced-motion:reduce){.hx-mq-track{animation:none}
+.hx-marquee{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
+.hx-logo-row[aria-hidden="true"]{display:none}}
+.hx-num{width:38px;height:38px;border-radius:11px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:600}
+.hx-checks{list-style:none;margin:0;padding:18px 0 0;border-top:1px solid var(--line);display:grid;gap:11px}
+.hx-checks li{position:relative;padding-left:30px;font-size:15px;line-height:1.5;color:var(--text)}
+.hx-checks li::before{content:"";position:absolute;left:0;top:1px;width:19px;height:19px;border-radius:50%;background:var(--brand-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C2410C' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/11px no-repeat;border:1px solid var(--brand-line)}
+.hx-band{display:flex;align-items:center;justify-content:space-between;gap:32px;padding:40px 48px;border-radius:24px;background:linear-gradient(120deg,#FFF3EC 0%,#FFFBF8 55%,#FFFFFF 100%);border:1px solid var(--brand-line)}
+.hx .hx-band-t{font-size:clamp(22px,2.2vw,28px);line-height:1.25;font-weight:600;color:var(--ink);letter-spacing:-.02em;margin-bottom:8px}
+.hx-band p{color:var(--muted);font-size:16px;max-width:620px}
+.hx-band .hx-ctas{flex:0 0 auto}
+.hx-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;list-style:none;margin:0;padding:0}
+.hx-plan{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px;box-shadow:var(--sh)}
+.hx-plan-tag{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.hx-plan h3{font-size:22px;margin:10px 0 18px}
+.hx-price{padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.hx-price small{display:block;font-size:13px;color:var(--muted);margin-bottom:2px}
+.hx-price b{display:inline-block;font-size:38px;line-height:44px;font-weight:600;letter-spacing:-.03em;color:var(--ink)}
+.hx-price b.q{font-size:30px}
+.hx-price span{font-size:15px;color:var(--muted);margin-left:4px}
+.hx-plan>p{font-size:15px;color:var(--muted);margin:18px 0 0}
+.hx-plan .hx-checks{border-top:0;padding-top:18px;margin-bottom:28px;flex:1;align-content:start}
+.hx-plan .hx-btn{width:100%}
+.hx-fine{margin-top:22px;font-size:14px;color:var(--muted);text-align:center}
+.hx-fine a,.hx-qs details a{display:inline-block;padding:12px 0;margin:-12px 0}
+.hx-fine a{font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-color:#CBD5E1;text-underline-offset:3px}
+.hx-founder{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:36px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:24px;padding:36px 40px;box-shadow:var(--sh)}
+.hx-founder img{width:120px;height:120px;border-radius:22px;object-fit:cover;background:var(--bg2)}
+.hx-founder h2{font-size:clamp(24px,2.3vw,30px);margin-bottom:10px}
+.hx-founder p{font-size:16px;color:var(--muted);max-width:640px}
+.hx-facts{display:flex;flex-wrap:wrap;gap:10px 22px;list-style:none;margin:16px 0 0;padding:0;font-size:14px;color:var(--text)}
+.hx-facts li{display:inline-flex;align-items:center;gap:8px}
+.hx-facts svg{width:16px;height:16px;color:var(--brand)}
+.hx-founder-cta{display:grid;gap:4px;justify-items:start}
+.hx-roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0}
+.hx-role{display:flex;flex-direction:column;height:100%;padding:24px;background:#fff;border:1px solid var(--line);border-radius:var(--r);text-decoration:none;transition:border-color .15s ease,box-shadow .15s ease,transform .15s ease}
+.hx-role:hover{border-color:var(--brand-line);box-shadow:var(--sh);transform:translateY(-2px)}
+.hx-role .hx-ico{margin-bottom:18px}
+.hx-role strong{display:block;color:var(--ink);font-size:16.5px;font-weight:600;letter-spacing:-.01em;margin-bottom:6px}
+.hx-role-d{font-size:14.5px;line-height:1.55;color:var(--muted);margin-bottom:14px}
+.hx-role em{margin-top:auto;font-style:normal;font-size:14px;font-weight:600;color:var(--brand-d)}
+.hx-faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:72px;align-items:start}
+.hx-faq .hx-head{position:sticky;top:112px;margin:0}
+.hx-faq .hx-head .hx-btn{margin-top:28px}
+.hx-qs{border-top:1px solid var(--line)}
+.hx-qs details{border-bottom:1px solid var(--line)}
+.hx-qs summary{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:44px;padding:22px 0;cursor:pointer;list-style:none}
+.hx-qs summary::-webkit-details-marker{display:none}
+.hx-qs summary h3{margin:0;font-size:17.5px;line-height:1.4}
+.hx-qs summary i{position:relative;flex:0 0 32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff;transition:transform .2s ease,background-color .2s ease}
+.hx-qs summary i::before,.hx-qs summary i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.6px;background:var(--ink);transform:translate(-50%,-50%)}
+.hx-qs summary i::after{transform:translate(-50%,-50%) rotate(90deg)}
+.hx-qs details[open] summary i{transform:rotate(45deg);background:var(--brand-soft);border-color:var(--brand-line)}
+.hx-qs details p{padding:0 56px 24px 0;font-size:16px;line-height:1.7;color:var(--muted)}
+.hx-qs details a{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:#CBD5E1;text-underline-offset:3px}
+.hx-final{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:56px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:28px;padding:56px;box-shadow:var(--sh-lg)}
+.hx-final h2{margin-bottom:14px}
+.hx-final-copy>p{font-size:17px;color:var(--muted);margin-bottom:24px}
+.hx-final .hx-checks{border-top:0;padding-top:0}
+@media (max-width:1100px){.hx-hero-grid{grid-template-columns:1fr;gap:48px}
+.hx-faq{grid-template-columns:1fr;gap:40px}
+.hx-faq .hx-head{position:static}
+.hx-plans{grid-template-columns:1fr;max-width:640px}
+.hx-roles{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hx-founder{grid-template-columns:auto minmax(0,1fr)}
+.hx-founder-cta{grid-column:1/-1}
+.hx-final{grid-template-columns:1fr;padding:40px}}
+@media (max-width:760px){.hx{font-size:16px}
+.hx-wrap{padding:0 20px}
+.hx-sec{padding:72px 0}
+.hx-head{margin-bottom:36px}
+.hx-head>p{font-size:16.5px}
+.hx-hero{padding:112px 0 56px}
+.hx-hero h1{font-size:clamp(32px,8.6vw,40px);letter-spacing:-.03em}
+.hx-lead{font-size:17px;margin-bottom:28px}
+.hx-ctas{flex-direction:column}
+.hx-ctas .hx-btn{width:100%}
+.hx-stats li{flex:1;padding-right:14px;margin-right:14px}
+.hx-stats b{font-size:23px}
+.hx-stats span{font-size:12.5px}
+.hx-roles{grid-template-columns:1fr}
+.hx-role{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:16px;align-items:start;padding:20px}
+.hx-role .hx-ico{grid-row:1/span 3;margin:0}
+.hx-role-d{margin-bottom:6px}
+.hx-plan{padding:26px 22px}
+.hx-band{flex-direction:column;align-items:stretch;padding:30px 22px}
+.hx-band .hx-ctas{width:100%}
+.hx-ui-dots{display:none}
+.hx-founder{grid-template-columns:1fr;padding:28px 22px;gap:20px}
+.hx-founder img{width:88px;height:88px;border-radius:18px}
+.hx-founder-cta .hx-btn{width:100%}
+.hx-founder-cta{justify-items:stretch}
+.hx-qs details p{padding-right:0}
+.hx-qs summary h3{font-size:16.5px}
+.hx-final{padding:28px 20px;border-radius:22px;gap:32px}}
+@media (max-width:380px){.hx-wrap{padding:0 16px}
+.hx-stats li{padding-right:10px;margin-right:10px}
+.hx-stats b{font-size:21px}}
+@media (prefers-reduced-motion:reduce){.hx *{transition:none!important}}
+html{scroll-padding-top:88px}
+.hx-hero--ind .hx-hero-grid{grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:56px}
+.hx-hero--ind h1{font-size:clamp(38px,3.9vw,52px)}
+.hx .hx-band-t{text-wrap:balance}
+.hx-pill--n{background:#fff;color:var(--ink2);border-color:var(--line)}
+.hx-pill--n i{background:var(--brand)}
+.hx-app-wrap{position:relative;margin:0}
+.hx-app-stage{position:relative}
+.hx-app-stage::before{content:"";position:absolute;inset:28px -18px -18px 28px;border-radius:26px;background:linear-gradient(140deg,#FFF1E8,#FFF9F5 60%,rgba(255,255,255,0));border:1px solid #FFE6D7;z-index:0}
+.hx-app{position:relative;z-index:1;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh-lg);overflow:hidden;font-size:14px;line-height:1.4}
+.hx-app-top{display:flex;align-items:center;gap:12px;padding:13px 18px;border-bottom:1px solid var(--line);background:var(--bg)}
+.hx-app-top b{min-width:0;font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hx-app-top .hx-pill{margin-left:auto}
+.hx-app-foot{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;margin:0;padding:13px 18px;border-top:1px solid var(--line);background:var(--bg);font-size:12.5px;color:var(--text)}
+.hx-app-foot li{display:inline-flex;align-items:center;gap:6px}
+.hx-app-foot svg{width:14px;height:14px;color:#16A34A}
+.hx-app-wrap figcaption{position:relative;z-index:1;margin-top:30px;font-size:12.5px;color:var(--muted);text-align:center}
+.hx-app strong{display:block;color:var(--ink);font-weight:600;font-size:13.5px;letter-spacing:-.005em}
+.hx-app small{display:block;color:var(--muted);font-size:12px}
+.hx-av{width:32px;height:32px;flex:0 0 32px;border-radius:10px;background:var(--bg2);border:1px solid var(--line);display:grid;place-items:center;color:var(--ink2)}
+.hx-av svg{width:16px;height:16px}
+.hx-st{flex:none;display:inline-flex;align-items:center;font-size:11.5px;font-weight:600;line-height:1;padding:5px 9px;border-radius:999px;background:var(--bg2);color:var(--ink2);border:1px solid var(--line);white-space:nowrap}
+.hx-st--go{background:#ECFDF3;color:#067647;border-color:#ABEFC6}
+.hx-st--q{background:#EFF8FF;color:#175CD3;border-color:#B2DDFF}
+.hx-st--w{background:#FFF6ED;color:#C4320A;border-color:#FDDCAB}
+.hx-store{padding:16px;display:grid;gap:14px;background:linear-gradient(180deg,#fff,#FCFCFA)}
+.hx-feed{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.hx-feed li{display:flex;align-items:center;gap:11px;padding:10px 12px;border-top:1px solid var(--line)}
+.hx-feed li:first-child{border-top:0}
+.hx-feed li>div{flex:1;min-width:0}
+.hx-feed small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hx-callout a{display:inline-block;padding:11px 0;margin:-11px 0;color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:#FDBA8C;text-underline-offset:4px}
+.hx-callout{position:relative;margin:30px 0;padding:26px 28px 26px 30px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh)}
+.hx-callout::before{content:"";position:absolute;left:0;top:22px;bottom:22px;width:3px;border-radius:0 3px 3px 0;background:var(--brand)}
+.hx-callout p{font-size:16px;line-height:1.72;color:var(--text)}
+.hx-callout strong{display:block;font-size:17px;color:var(--ink);font-weight:600;margin-bottom:6px}
+.hx-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;list-style:none;margin:0;padding:0}
+.hx-cap{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:30px 28px 26px;box-shadow:var(--sh);transition:border-color .15s ease,transform .15s ease,box-shadow .15s ease}
+.hx-cap:hover{border-color:var(--brand-line);transform:translateY(-2px);box-shadow:var(--sh-lg)}
+.hx-cap .hx-ico{margin-bottom:22px}
+.hx-cap>p{font-size:15.5px;line-height:1.65;color:var(--muted);margin-bottom:22px}
+.hx .hx-tagline{display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding-top:16px;border-top:1px solid var(--line);font-size:13.5px;font-weight:600;color:var(--brand-d)}
+.hx-tagline svg{width:16px;height:16px}
+.hx-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0}
+.hx-fs{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px 22px;box-shadow:var(--sh)}
+.hx-fs:not(:last-child)::after{content:"";position:absolute;z-index:1;top:43px;right:-17px;width:18px;border-top:1.5px dashed #CBD5E1}
+.hx-fs-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:20px;min-height:38px}
+.hx-fs h3{font-size:17px;line-height:1.35}
+.hx-fs p{font-size:14.5px;line-height:1.6;color:var(--muted)}
+.hx-plan{position:relative}
+.hx-plan--hot{border:1.5px solid var(--brand);box-shadow:0 2px 6px rgba(244,84,7,.06),0 30px 60px -28px rgba(244,84,7,.4)}
+.hx-plan-hot{position:absolute;top:-13px;right:28px;background:var(--brand);color:#fff;font-size:11px;font-weight:700;letter-spacing:.09em;line-height:1;padding:7px 12px;border-radius:999px;box-shadow:0 8px 18px -8px rgba(244,84,7,.7)}
+.hx-plan h3{font-size:24px}
+.hx-price b.q{font-size:34px}
+.hx-price--q span{display:block;margin:2px 0 0}
+.hx-fine+.hx-fine{margin-top:8px}
+@media (max-width:1100px){.hx-hero--ind .hx-hero-grid{grid-template-columns:minmax(0,1fr);gap:56px}
+.hx-hero--ind .hx-app-wrap{max-width:640px}
+.hx-grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hx-flow{grid-template-columns:1fr;gap:12px}
+.hx-fs{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:20px;align-items:start;padding:22px}
+.hx-fs-top{grid-row:1/span 2;flex-direction:column;align-items:flex-start;margin:0}
+.hx-fs h3{margin-bottom:4px}
+.hx-fs:not(:last-child)::after{top:auto;bottom:-13px;right:auto;left:40px;width:0;height:14px;border-top:0;border-left:1.5px dashed #CBD5E1}
+.hx-band{flex-direction:column;align-items:flex-start;gap:24px}}
+@media (max-width:760px){.hx-hero--ind h1{font-size:clamp(32px,8.6vw,40px)}
+.hx-app-stage::before{inset:18px -8px -10px 14px}
+.hx-app-top{padding:12px 14px}
+.hx-app-foot{padding:12px 14px}
+.hx-store{padding:12px}
+.hx-feed li:nth-child(n+4){display:none}
+.hx-callout{padding:22px 20px 22px 24px}
+.hx-grid3{grid-template-columns:1fr}
+.hx-cap{padding:24px 22px}
+.hx-fs{grid-template-columns:1fr;row-gap:0}
+.hx-fs-top{grid-row:auto;flex-direction:row;align-items:center;margin-bottom:14px}
+.hx-fs:not(:last-child)::after{left:38px}
+.hx-plan-hot{right:22px}}
+@media (max-width:380px){.hx-app-top .hx-pill{display:none}}
+@media (min-width:761px){.hx-hero--ind .hx-stats li{flex:0 0 auto}
+.hx-hero--ind .hx-stats li:last-child{flex:1 1 0;min-width:0}}
+@keyframes hx-nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+.hx-hero--svc h1{font-size:clamp(36px,3.4vw,48px)}
+@media (min-width:1101px){.hx-hero--svc .hx-hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}}
+.hx-crumbs a.hx-crumb{color:var(--muted)}
+.hx-flow--svc .hx-fs{padding:24px 22px 20px}
+.hx-flow--svc .hx-fs-top{margin-bottom:18px}
+.hx-fs-k{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.hx-flow--svc .hx-fs>p:not(.hx-out){margin-bottom:18px}
+.hx .hx-out{display:block;margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+.hx-out-k{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.hx-out svg{width:15px;height:15px;color:var(--brand)}
+.hx-out b{display:block;margin-top:5px;font-size:14px;font-weight:600;line-height:1.35;color:var(--ink)}
+.hx .hx-inc{font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:22px 0 0}
+.hx-plan .hx-inc+.hx-checks{border-top:0;padding-top:12px}
+.hx-plan .hx-btn{margin-top:auto}
+.hx-plan .hx-checks{margin-bottom:24px}
+@media (max-width:760px){.hx-hero--svc h1{font-size:clamp(31px,8.4vw,40px)}}
+.hx-grid3--4{grid-template-columns:repeat(4,minmax(0,1fr))}.hx-roles--4{grid-template-columns:repeat(4,minmax(0,1fr))}.hx-proof{margin-top:28px}.hx-proof p{font-size:15.5px;line-height:1.65}@media (max-width:1000px){.hx-grid3--4,.hx-roles--4{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:640px){.hx-grid3--4,.hx-roles--4{grid-template-columns:1fr}}
+</style>
   <script>document.documentElement.classList.add('js');</script>
   <style id="nav-fit-1108">.mobile-section-content.active{max-height:2400px}.mega-panel,.mega-sidebar{max-height:min(80vh,620px)}.nav-menu{gap:28px}.nav-menu>.nav-link,.nav-cta{white-space:nowrap}@media (max-width:1260px){.nav-menu{gap:20px}}@media (max-width:1199px){.nav-menu{gap:12px}}@media (max-width:1119px){.nav-menu>.nav-link[href="/acquire"]{display:none}}@media (max-width:1024px){.nav-menu{display:none}.mobile-menu-toggle{display:block}}</style>
 <style id="footer-partners-css">.footer-partners{display:grid;grid-template-columns:minmax(220px,280px) 1fr;gap:24px 48px;align-items:start;padding-bottom:48px;margin-bottom:48px;border-bottom:1px solid rgba(255,255,255,0.08)}.fp-title{display:block;font-size:12px;font-weight:600;color:rgba(255,255,255,0.95);text-transform:uppercase;letter-spacing:1.2px;position:relative;padding-bottom:14px;margin:0 0 16px}.fp-title::after{content:'';position:absolute;bottom:0;left:0;width:20px;height:2px;background:linear-gradient(90deg,#F45407,#ff6b28);border-radius:1px}.fp-note{margin:0;font-size:13px;line-height:1.65;color:#8a8a8a}.fp-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.fp-grid li{margin:0;padding:0;min-width:0}.fp-tile{display:flex;align-items:center;justify-content:center;height:72px;padding:0 16px;background:#f4f4f5;border:1px solid rgba(255,255,255,0.12);border-radius:12px;box-sizing:border-box;transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease}a.fp-tile:hover,a.fp-tile:focus-visible{transform:translateY(-2px);background:#fff;box-shadow:0 12px 28px rgba(0,0,0,0.45),0 0 0 1px rgba(244,84,7,0.6)}a.fp-tile:focus-visible{outline:2px solid #F45407;outline-offset:3px}.fp-tile img{display:block;max-width:100%;height:auto}@media (max-width:1024px){.footer-partners{grid-template-columns:1fr;gap:20px}}@media (max-width:768px){.fp-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fp-tile{height:60px;padding:0 12px}.fp-tile img{max-width:84%;transform:scale(.9)}}@media (prefers-reduced-motion:reduce){.fp-tile{transition:none}a.fp-tile:hover,a.fp-tile:focus-visible{transform:none}}</style>
 <style id="imi-cf-css">.imi-cf-form{background:#fff;border:1px solid #e5e7eb;border-radius:20px;padding:28px 28px 20px;box-shadow:0 18px 44px rgba(15,23,42,.08);min-width:0;text-align:left}.imi-cf-form h3{font-size:22px;line-height:1.25;font-weight:700;color:#0f172a;margin:0 0 6px;letter-spacing:-.01em}.imi-cf-form>p{font-size:15px;line-height:1.55;color:#64748b;margin:0 0 4px}.imi-cf-frame{overflow:hidden;border-radius:12px;min-height:420px}.imi-cf-frame iframe{display:block;width:100%;border:0;background:transparent;margin-top:-120px}.imi-cf-alt{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 22px;border-top:1px solid #eef0f3;padding-top:16px;margin-top:4px;font-size:14.5px}.imi-cf-alt span{color:#64748b}.imi-cf-alt a{display:inline-flex;align-items:center;gap:7px;font-weight:600;text-decoration:none;color:#0f172a}.imi-cf-alt a.imi-cf-wa{color:#128c4b}.imi-cf-alt a:hover{text-decoration:underline}.hx .hx-final:has(.imi-cf-form){align-items:start}.imi-cf-sec{padding:88px 0;background:linear-gradient(180deg,#fff7f2 0%,#fff 100%)}.imi-cf-wrap{max-width:1160px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:56px;align-items:start}.imi-cf-copy{padding-top:12px}.imi-cf-sec p.imi-cf-eyebrow{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#F45407!important;margin:0 0 14px}.imi-cf-copy h2{font-size:clamp(28px,3.4vw,40px);line-height:1.14;font-weight:800;letter-spacing:-.02em;color:#0f172a;margin:0 0 16px}.imi-cf-copy>p{font-size:17px;line-height:1.65;color:#475569;margin:0 0 24px}.imi-cf-copy ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}.imi-cf-copy li{position:relative;padding-left:30px;font-size:15.5px;line-height:1.5;color:#1e293b}.imi-cf-copy li::before{content:"";position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;background:#fff1e9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F45407' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat}@media (max-width:900px){.imi-cf-wrap{grid-template-columns:1fr;gap:32px}.imi-cf-sec{padding:64px 0}.imi-cf-copy{padding-top:0}}@media (max-width:520px){.imi-cf-form{padding:22px 16px 16px;border-radius:16px}.imi-cf-wrap{padding:0 16px}}</style>
+<style id="hx-fix-1207">@media (min-width:1001px){.hx .hx-flow:has(>li:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}.hx .hx-flow:has(>li:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}@media (min-width:761px){.hx .hx-plans--4{grid-template-columns:repeat(2,minmax(0,1fr));max-width:960px;margin-left:auto;margin-right:auto;gap:24px}.hx .hx-plans--4 .hx-plan{padding:36px}.hx .hx-plans--4 .hx-checks{grid-template-columns:1fr 1fr;column-gap:20px}}@media (min-width:861px){.hx .hx-plans--1{grid-template-columns:minmax(0,880px)}.hx .hx-plans--1 .hx-plan{padding:40px 44px}.hx .hx-plans--1 .hx-checks{grid-template-columns:1fr 1fr;column-gap:28px}.hx .hx-plans--1 .hx-btn{align-self:flex-start;min-width:280px}}.hx .hx-plan>p:empty{display:none}@media (min-width:861px){.hx .hx-models>ul:has(>li:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr));max-width:920px;margin-left:auto;margin-right:auto}}</style>
 </head>
 <body>
 
@@ -2595,103 +2103,21 @@
     </div>
   </nav>
   </header>
-
-  <main class="p2">
-
-  <section class="p2-hero">
-    <div class="wrap p2-hero-grid">
-      <div>
-        <div class="p2-badge"><i></i><span>Generative engine optimization (GEO)</span></div>
-        <h1>AI Citation Services: Get Cited by <span>ChatGPT, Perplexity and Google AI</span></h1>
-        <p class="lead">We find the sources AI assistants trust in your market, earn your place on them and track every citation, so your brand shows up when buyers ask AI who to choose.</p>
-        <div class="ctas">
-          <a class="btn btn-o" href="https://cal.com/zeeshanwaheed/30min" data-px-cal data-plan="ai-citation-services-hero">Get a Custom Quote &rarr;</a>
-          <a class="btn btn-w" href="#packages">See Packages</a>
-        </div>
-        <div class="p2-stats">
-          <div><b>100+</b><span>Active Clients</span></div>
-          <div><b>4.9/5</b><span>Client Rating</span></div>
-          <div><b>95%+</b><span>Client Retention</span></div>
-          <div><b>Monthly</b><span>No Lock-in</span></div>
-        </div>
-      </div>
-      <div class="p2-snap">
-        <div class="lbl">What we track and build</div>
-        <div class="rows"><div class="row"><span>AI visibility audit</span><b>ChatGPT, Perplexity, Copilot, Gemini</b></div><div class="row"><span>Prompt tracking</span><b>Your buyers&#x27; questions</b></div><div class="row"><span>Source mapping</span><b>Who AI cites today</b></div><div class="row"><span>Mention building</span><b>Earned placements</b></div><div class="row"><span>Citable content</span><b>Facts and direct answers</b></div><div class="row"><span>Reporting</span><b>Monthly</b></div></div>
-        <div class="ft">GEO &bull; LLM SEO &bull; AI citation tracking</div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec sec-w">
-    <div class="wrap">
-      <div class="head"><h2>Why AI assistants do not mention you yet</h2><p>AI answers are built from sources. If you are not in the sources, you are not in the answer.</p></div>
-      <div class="p2-three"><div class="p2-box"><div class="k">Sources</div><h3>AI repeats its sources</h3><p>Assistants cite the pages and sites they trust. If you are not on them, they recommend someone else.</p></div><div class="p2-box"><div class="k">Measurement</div><h3>No measurement</h3><p>Most brands have no idea how often AI names them, or which competitors it names instead.</p></div><div class="p2-box"><div class="k">Content</div><h3>Pages not built to be quoted</h3><p>Vague pages without facts, prices or direct answers rarely get cited.</p></div></div>
-    </div>
-  </section>
-
-  <section class="sec sec-g">
-    <div class="wrap">
-      <div class="head"><h2>Generative engine optimization, done properly</h2><p>Six workstreams that move how often AI assistants cite and recommend you.</p></div>
-      <div class="p2-three"><div class="p2-box"><div class="ic"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M11 4.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM15.8 15.8L21 21"></path></svg></div><h3>AI visibility audit</h3><p>We test the prompts your buyers use across ChatGPT, Perplexity, Microsoft Copilot, Gemini and Google AI Overviews.</p></div><div class="p2-box"><div class="ic"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"></path></svg></div><h3>Citation source mapping</h3><p>We list the exact pages and sites AI cites in your category, and where your competitors appear.</p></div><div class="p2-box"><div class="ic"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M8 10h8M8 14h5M21 12c0 4.4-4 8-9 8-1.5 0-3-.3-4.2-.9L3 20l1.3-3.9C3.5 14.9 3 13.5 3 12c0-4.4 4-8 9-8s9 3.6 9 8z"></path></svg></div><h3>Mention and citation building</h3><p>Earned placements on those sources: best-of lists, directories, reviews, expert commentary and digital PR.</p></div><div class="p2-box"><div class="ic"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"></path></svg></div><h3>Citable content</h3><p>Pages with original data, clear comparisons and direct answers that AI can quote.</p></div><div class="p2-box"><div class="ic"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M16 18l6-6-6-6M8 6l-6 6 6 6"></path></svg></div><h3>Entity and technical signals</h3><p>Schema, llms.txt, consistent brand facts and crawler access for AI bots.</p></div><div class="p2-box"><div class="ic"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M3 3v18h18M7 15l4-4 3 3 6-7"></path></svg></div><h3>Citation tracking and reports</h3><p>Monthly share-of-voice and citation reports, including Bing Webmaster Tools AI data.</p></div></div>
-      <div class="p2-proof"><div><b>14.9K</b><small>Copilot citations</small></div><p>Proof on our own site. <span>Microsoft Copilot cited 130 of our blog pages 14.9K times in the 3 months to 3 November 2026</span>, rising from 1,308 citations in September to 12,427 in October (Bing Webmaster Tools).</p></div>
-    </div>
-  </section>
-
-  <section class="sec sec-w" id="packages">
-    <div class="wrap">
-      <div class="head"><h2>AI citation packages</h2><p>Three monthly plans, sized by how many prompts and markets you want to win. Each one is quoted after a short call.</p></div>
-      <div class="p2-grid"><article class="p2-card"><h3>Citation Starter</h3><div class="for">For brands new to AI search</div><div class="price"><span class="amt q">Custom quote</span><span class="unit">billed monthly</span></div><p class="desc">Find out where you stand and start earning citations.</p><div class="p2-inc"><span class="t">What&#39;s included:</span><ul><li><div class="one">AI visibility audit across 4 assistants</div></li><li><div class="one">25 tracked buyer prompts</div></li><li><div class="one">Citation source map</div></li><li><div class="one">4 placements or citable pages a month</div></li><li><div class="one">Monthly citation report</div></li></ul></div><a class="p2-cta sec2" href="https://cal.com/zeeshanwaheed/30min" data-px-cal data-plan="ai-citation-services-citation-starter">Get a Custom Quote &rarr;</a></article><article class="p2-card pop"><div class="p2-pop">MOST POPULAR</div><h3>Citation Growth</h3><div class="for">For brands competing for AI recommendations</div><div class="price"><span class="amt q">Custom quote</span><span class="unit">billed monthly</span></div><p class="desc">Steady citation building against your competitors.</p><div class="p2-inc"><span class="t">What&#39;s included:</span><ul><li><div class="one">75 tracked buyer prompts</div></li><li><div class="one">Competitor share of voice</div></li><li><div class="one">8 placements or citable pages a month</div></li><li><div class="one">Digital PR and expert commentary</div></li><li><div class="one">Entity and schema fixes</div></li><li><div class="one">Monthly strategy call</div></li></ul></div><a class="p2-cta pri" href="https://cal.com/zeeshanwaheed/30min" data-px-cal data-plan="ai-citation-services-citation-growth">Get a Custom Quote &rarr;</a></article><article class="p2-card"><h3>Category Leader</h3><div class="for">For brands that want to own the AI answer</div><div class="price"><span class="amt q">Custom quote</span><span class="unit">billed monthly</span></div><p class="desc">A dedicated GEO team for several markets or brands.</p><div class="p2-inc"><span class="t">What&#39;s included:</span><ul><li><div class="one">Custom prompt set across markets</div></li><li><div class="one">Data studies and original research</div></li><li><div class="one">Dedicated GEO strategist</div></li><li><div class="one">Several brands or markets</div></li><li><div class="one">Weekly tracking</div></li><li><div class="one">Executive reporting</div></li></ul></div><a class="p2-cta sec2" href="https://cal.com/zeeshanwaheed/30min" data-px-cal data-plan="ai-citation-services-category-leader">Get a Custom Quote &rarr;</a></article></div>
-      <p class="p2-note"><span><b>Every plan is month to month.</b> Cancel with 30 days&#39; notice. Prices depend on volume and scope, so we send a written quote after a free 30-minute call.</span></p>
-      <p class="p2-aside">Need the on-site foundation first? Our <a href="/ai-search-optimization">AI Search Optimization (AEO)</a> service fixes your entity, schema and answer structure. AI citation work builds on it.</p>
-    </div>
-  </section>
-
-  <section class="sec sec-g">
-    <div class="wrap">
-      <div class="head"><h2>How it works</h2><p>A simple process, with the scope and price agreed in writing before anything starts.</p>
-        <div class="pill-g"><i></i><span>Month to month. Cancel with 30 days&#39; notice.</span></div></div>
-      <div class="p2-tl"><div class="p2-step"><div class="p2-num">1</div><h3>Audit</h3><p class="when">Week 1</p><ul><li>Prompt testing</li><li>Competitor check</li><li>Current citations</li></ul></div><div class="p2-step"><div class="p2-num">2</div><h3>Source map and plan</h3><p class="when">Week 2</p><ul><li>Sources AI trusts</li><li>Gaps to close</li><li>Content plan</li></ul></div><div class="p2-step"><div class="p2-num">3</div><h3>Build citations</h3><p class="when">Month 1 onwards</p><ul><li>Placements and PR</li><li>Citable pages</li><li>Technical fixes</li></ul></div><div class="p2-step"><div class="p2-num">4</div><h3>Track and expand</h3><p class="when">Monthly</p><ul><li>Citation reports</li><li>New prompts</li><li>Next sources</li></ul></div></div>
-    </div>
-  </section>
-
-  <section class="sec sec-w">
-    <div class="wrap">
-      <div class="head"><h2>Why brands choose imisofts</h2><p>An AI-first team that still puts people in charge of quality.</p></div>
-      <div class="p2-four"><div class="p2-box"><div class="k">Data</div><h3>Measured, not guessed</h3><p>You see exactly which prompts mention you and which sources AI uses.</p></div><div class="p2-box"><div class="k">Proof</div><h3>Proven on our own site</h3><p>We grew our own Copilot citations before selling the service.</p></div><div class="p2-box"><div class="k">Honest</div><h3>No fake guarantees</h3><p>Nobody controls what AI outputs. We improve the odds and show you the data.</p></div><div class="p2-box"><div class="k">Together</div><h3>SEO and GEO together</h3><p>Citation work and SEO reinforce each other, so we plan them as one.</p></div></div>
-    </div>
-  </section>
-
-  <section class="sec sec-g" id="faq">
-    <div class="wrap">
-      <div class="head"><h2>AI Citation Services questions, answered</h2><p>Straight answers to the questions we hear most.</p></div>
-      <div class="p2-faq"><details open><summary>What are AI citation services?</summary><p>AI citation services help your brand get mentioned and linked in the answers of AI assistants such as ChatGPT, Perplexity, Microsoft Copilot and Google&#x27;s AI. The work covers finding the sources those assistants trust, earning a place on them, publishing content they can quote and tracking every citation.</p></details><details><summary>What is generative engine optimization (GEO)?</summary><p>Generative engine optimization is the practice of improving how often generative AI search tools cite or recommend a brand. It combines content built to be quoted, mentions on trusted third-party sites and technical signals that help AI understand who you are.</p></details><details><summary>How is GEO different from SEO?</summary><p>SEO aims to rank pages in search results. GEO aims to be named inside AI-generated answers. They overlap, because many AI assistants search the web before answering, but GEO puts more weight on third-party mentions, quotable facts and brand consistency.</p></details><details><summary>How is this different from your AEO service?</summary><p>Our AI Search Optimization (AEO) service fixes your own site: entity, schema and answer structure. AI citation services build your presence on the other sites AI relies on, and track the results. Most brands start with AEO and add citation work on top.</p></details><details><summary>How do you track AI citations?</summary><p>We run your tracked buyer prompts in each assistant on a schedule and record when your brand is mentioned or linked, and which sources are cited. For Copilot we also use the AI performance data in Bing Webmaster Tools.</p></details><details><summary>How long until AI starts citing us?</summary><p>Assistants that search the web live, such as Perplexity and ChatGPT search, can pick up new sources within weeks. What models know from training changes more slowly. We report every month so you can see the trend.</p></details></div>
-    </div>
-  </section>
-
-  <section class="sec sec-w">
-    <div class="wrap">
-      <div class="head"><h2>Related services</h2><p>Services our clients often pair with AI Citation Services.</p></div>
-      <div class="p2-rel"><a href="/ai-search-optimization"><b>AI Search Optimization</b><span>Make your site citable by AI</span><em>Learn more &rarr;</em></a><a href="/seo-services"><b>SEO Services</b><span>Rankings that bring in leads</span><em>Learn more &rarr;</em></a><a href="/blog/how-to-get-chatgpt-to-recommend-your-business/"><b>Get ChatGPT to recommend you</b><span>Our free guide: four moves to make this week</span><em>Learn more &rarr;</em></a><a href="/digital-marketing"><b>Digital Marketing</b><span>Performance marketing that drives ROI</span><em>Learn more &rarr;</em></a></div>
-    </div>
-  </section>
-
-  <section class="sec sec-g">
-    <div class="wrap p2-final">
-      <h2>Want AI to recommend your brand?</h2>
-      <p>Book a free 30-minute call. We check what ChatGPT and Perplexity say about you today and send a plan and quote.</p>
-      <div class="ctas">
-        <a class="btn btn-o" href="https://cal.com/zeeshanwaheed/30min" data-px-cal data-plan="ai-citation-services-final">Book a Free Call &rarr;</a>
-        <a class="btn btn-w" href="#packages">See Packages</a>
-      </div>
-      <small>30 minutes. Custom recommendation. No strings attached.</small>
-    </div>
-  </section>
-
-  <section class="imi-cf-sec" id="contact"><div class="imi-cf-wrap"><div class="imi-cf-copy"><p class="imi-cf-eyebrow">Free AI visibility check</p><h2>See if ChatGPT and Perplexity mention your brand</h2><p>Send us your site and the questions your buyers ask. We check where AI assistants cite you today and reply with a plan and a quote.</p><ul><li>A check of your brand across the main AI assistants</li><li>The gaps that keep you out of AI answers</li><li>A clear quote before any work starts</li></ul></div><div class="imi-cf-form" id="contact-form"><h3>Get your free AI visibility check</h3><p>Takes about a minute. We reply within 24 hours.</p><div class="imi-cf-frame"><iframe class="clickup-embed" title="Contact form" src="https://forms.clickup.com/90182475304/p/f/2kzmpqh8-778/LRSQ2Q9CSVZE21JQM2/contact-us-form-all-pages" onwheel="" loading="lazy" width="100%" height="950" scrolling="no"></iframe></div><script async src="https://app-cdn.clickup.com/assets/js/forms-embed/v1.js"></script><div class="imi-cf-alt"><span>Prefer to talk?</span><a href="https://cal.com/zeeshanwaheed/30min" target="_blank" rel="noopener">Book a 30 minute call</a><a class="imi-cf-wa" href="https://wa.me/971524320369" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.48.7.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 012.89 6.99c0 5.45-4.44 9.88-9.89 9.88M20.46 3.49A11.82 11.82 0 0012.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 005.68 1.45c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.16-3.48-8.41z"/></svg>WhatsApp us</a></div></div></div></section>
+<main class="hx">
+<section class="hx-hero hx-hero--ind hx-hero--svc"><div class="hx-wrap hx-hero-grid"><div><nav aria-label="Breadcrumb"><ol class="hx-crumbs"><li><a class="hx-crumb" href="/">Home</a></li><li><a class="hx-crumb" href="/#services">Services</a></li><li><span aria-current="page">AI Citation Services</span></li></ol></nav><p class="hx-badge"><i></i>Generative engine optimization (GEO)</p><h1>AI Citation Services: Get Cited by <span>ChatGPT, Perplexity and Google AI</span></h1><p class="hx-lead">We find the sources AI assistants trust in your market, earn your place on them and track every citation, so your brand shows up when buyers ask AI who to choose.</p><div class="hx-ctas"><a class="hx-btn hx-btn--primary" href="https://cal.com/zeeshanwaheed/30min" data-cal-link="zeeshanwaheed/30min" data-cal-namespace="30min" data-cal-config='{"layout":"month_view"}' rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Book a 30-Minute Call</a><a class="hx-btn hx-btn--ghost" href="#packages">See packages<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div><ul class="hx-assure"><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.6-4.9"/></svg>ChatGPT, Perplexity, Gemini and Copilot</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.6-4.9"/></svg>Citations tracked every week</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.6-4.9"/></svg>Month to month, no lock-in</li></ul><ul class="hx-stats" aria-label="imisofts in numbers"><li><b>100+</b><span>Active Clients</span></li><li><b>4.9/5</b><span>Client Rating</span></li><li><b>95%+</b><span>Client Retention</span></li></ul></div><figure class="hx-app-wrap"><div class="hx-app-stage"><div class="hx-app" role="img" aria-label="Illustration: What we track and build. AI visibility audit, Prompt tracking, Source mapping, Mention building, Citable content, Reporting."><div class="hx-app-top"><span class="hx-ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><b>AI visibility tracker</b><span class="hx-pill hx-pill--n"><i></i>Checked weekly</span></div><div class="hx-store"><ul class="hx-feed"><li><span class="hx-av"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span><div><strong>AI visibility audit</strong><small>ChatGPT, Perplexity, Copilot, Gemini</small></div><span class="hx-st hx-st--go">Tracked</span></li><li><span class="hx-av"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg></span><div><strong>Prompt tracking</strong><small>Your buyers' questions</small></div><span class="hx-st hx-st--q">Mapped</span></li><li><span class="hx-av"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h4L19 9a2.8 2.8 0 00-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span><div><strong>Source mapping</strong><small>Who AI cites today</small></div><span class="hx-st hx-st--go">Published</span></li><li><span class="hx-av"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5l8.5 4.5-8.5 4.5L3.5 8z"/><path d="M3.5 12l8.5 4.5 8.5-4.5M3.5 16l8.5 4.5 8.5-4.5"/></svg></span><div><strong>Mention building</strong><small>Earned placements</small></div><span class="hx-st hx-st--w">Live</span></li><li><span class="hx-av"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1.2 1.2"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1.2-1.2"/></svg></span><div><strong>Citable content</strong><small>Facts and direct answers</small></div><span class="hx-st hx-st--go">Earned</span></li><li><span class="hx-av"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19.5h16"/><rect x="5.5" y="12" width="3" height="5.5" rx=".8"/><rect x="10.5" y="8" width="3" height="9.5" rx=".8"/><rect x="15.5" y="4.5" width="3" height="13" rx=".8"/></svg></span><div><strong>Reporting</strong><small>Monthly</small></div><span class="hx-st">Reported</span></li></ul></div><ul class="hx-app-foot"><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.6-4.9"/></svg>GEO</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.6-4.9"/></svg>LLM SEO</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.6-4.9"/></svg>AI citation tracking</li></ul></div></div><figcaption>Illustrative view of the work. Your plan is agreed with you in writing.</figcaption></figure></div></section>
+<section class="hx-logos" aria-label="Clients"><div class="hx-wrap"><div class="hx-logos-head"><p class="hx-logos-label"><strong>Trusted by founders and brands</strong>Real clients of imisofts, from our clients page</p><a class="hx-link" href="/clients">Meet all 40 clients<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div><div class="hx-marquee"><div class="hx-mq-track"><ul class="hx-logo-row"><li><img src="/assets/clients/advisorhunt.webp" alt="Advisor Hunt Global logo" width="245" height="44" loading="lazy" decoding="async"></li><li><img src="/assets/clients/alwaysconvert.webp" alt="AlwaysConvert logo" width="275" height="30" loading="lazy" decoding="async"></li><li class="sq"><img src="/assets/clients/argentinegolf.webp" alt="Argentine Golf Agency logo" width="93" height="84" loading="lazy" decoding="async"></li><li><img src="/assets/clients/band.webp" alt="Band.nl logo" width="192" height="57" loading="lazy" decoding="async"></li><li class="sq"><img src="/assets/clients/bullheaded.webp" alt="Bull Headed Security logo" width="132" height="84" loading="lazy" decoding="async"></li><li class="sq"><img src="/assets/clients/cleaningedge.webp" alt="Cleaning Edge logo" width="129" height="84" loading="lazy" decoding="async"></li><li><img src="/assets/clients/clinos.webp" alt="ClinOS logo" width="217" height="51" loading="lazy" decoding="async"></li><li class="sq"><img src="/assets/clients/clubgrub.webp" alt="ClubGrub logo" width="151" height="72" loading="lazy" decoding="async"></li><li><img src="/assets/clients/digifylocal.webp" alt="Digify Local logo" width="228" height="49" loading="lazy" decoding="async"></li><li><img src="/assets/clients/discovermybusiness.webp" alt="DiscoverMyBusiness logo" width="190" height="57" loading="lazy" decoding="async"></li><li class="sq"><img src="/assets/clients/emagro.webp" alt="Emagro Group logo" width="100" height="100" loading="lazy" decoding="async"></li><li class="sq"><img src="/assets/clients/justshania.webp" alt="Just Shania logo" width="105" height="84" loading="lazy" decoding="async"></li><li><img src="/assets/clients/leadingstars.webp" alt="Leading Stars logo" width="184" height="60" loading="lazy" decoding="async"></li><li><img src="/assets/clients/milsteel.webp" alt="Milsteel Doors logo" width="197" height="56" loading="lazy" decoding="async"></li><li><img src="/assets/clients/montblack.webp" alt="MontBlack logo" width="223" height="50" loading="lazy" decoding="async"></li><li><img src="/assets/clients/nealteam.webp" alt="The Neal &amp; Neal Team logo" width="207" height="54" loading="lazy" decoding="async"></li><li><img src="/assets/clients/patientwin.webp" alt="PatientWin logo" width="267" height="40" loading="lazy" decoding="async"></li><li><img src="/assets/clients/phoenix.webp" alt="Phoenix BioLabs logo" width="270" height="34" loading="lazy" decoding="async"></li><li class="sq"><img src="/assets/clients/plj.webp" alt="PLJ Services logo" width="114" height="84" loading="lazy" decoding="async"></li><li><img src="/assets/clients/pplied.webp" alt="PPLIED logo" width="171" height="65" loading="lazy" decoding="async"></li><li class="sq"><img src="/assets/clients/rainier.webp" alt="Rainier Cleaning Solutions logo" width="144" height="77" loading="lazy" decoding="async"></li><li><img src="/assets/clients/reeply.webp" alt="Reeply AI logo" width="241" height="45" loading="lazy" decoding="async"></li><li class="sq"><img src="/assets/clients/roivideo.webp" alt="ROI Video Productions logo" width="148" height="74" loading="lazy" decoding="async"></li><li class="sq"><img src="/assets/clients/seoconsentido.webp" alt="SEO con Sentido logo" width="136" height="81" loading="lazy" decoding="async"></li><li><img src="/assets/clients/silverlight.webp" alt="Silverlight Research logo" width="197" height="55" loading="lazy" decoding="async"></li><li><img src="/assets/clients/simpliifunded.webp" alt="SimpliiFunded logo" width="204" height="53" loading="lazy" decoding="async"></li><li><img src="/assets/clients/skyward.webp" alt="Skyward Xperia logo" width="156" height="70" loading="lazy" decoding="async"></li><li class="sq"><img src="/assets/clients/smartfunding.webp" alt="Smart Funding Solutions logo" width="140" height="79" loading="lazy" decoding="async"></li><li><img src="/assets/clients/smartstoragebox.webp" alt="SmartStorageBox logo" width="270" height="23" loading="lazy" decoding="async"></li><li class="sq"><img src="/assets/clients/socialalignment.webp" alt="Social Alignment logo" width="120" height="84" loading="lazy" decoding="async"></li><li><img src="/assets/clients/socialtrust.webp" alt="SocialTrust360 logo" width="245" height="45" loading="lazy" decoding="async"></li><li><img src="/assets/clients/soleapp.webp" alt="Sole logo" width="168" height="65" loading="lazy" decoding="async"></li><li><img src="/assets/clients/sourcesystems.webp" alt="Source Systems logo" width="266" height="32" loading="lazy" decoding="async"></li><li class="sq"><img src="/assets/clients/uranus24.webp" alt="Uranus24 logo" width="71" height="84" loading="lazy" decoding="async"></li><li class="sq"><img src="/assets/clients/vortex.webp" alt="Vortex Capital logo" width="156" height="71" loading="lazy" decoding="async"></li><li><img src="/assets/clients/woodblock.webp" alt="Woodblock logo" width="270" height="20" loading="lazy" decoding="async"></li><li><img src="/assets/clients/xtreme.webp" alt="Xtreme eDeals logo" width="189" height="59" loading="lazy" decoding="async"></li></ul><ul class="hx-logo-row" aria-hidden="true"><li><img src="/assets/clients/advisorhunt.webp" alt="" width="245" height="44" loading="lazy" decoding="async"></li><li><img src="/assets/clients/alwaysconvert.webp" alt="" width="275" height="30" loading="lazy" decoding="async"></li><li class="sq"><img src="/assets/clients/argentinegolf.webp" alt="" width="93" height="84" loading="lazy" decoding="async"></li><li><img src="/assets/clients/band.webp" alt="" width="192" height="57" loading="lazy" decoding="async"></li><li class="sq"><img src="/assets/clients/bullheaded.webp" alt="" width="132" height="84" loading="lazy" decoding="async"></li><li class="sq"><img src="/assets/clients/cleaningedge.webp" alt="" width="129" height="84" loading="lazy" decoding="async"></li><li><img src="/assets/clients/clinos.webp" alt="" width="217" height="51" loading="lazy" decoding="async"></li><li class="sq"><img src="/assets/clients/clubgrub.webp" alt="" width="151" height="72" loading="lazy" decoding="async"></li><li><img src="/assets/clients/digifylocal.webp" alt="" width="228" height="49" loading="lazy" decoding="async"></li><li><img src="/assets/clients/discovermybusiness.webp" alt="" width="190" height="57" loading="lazy" decoding="async"></li><li class="sq"><img src="/assets/clients/emagro.webp" alt="" width="100" height="100" loading="lazy" decoding="async"></li><li class="sq"><img src="/assets/clients/justshania.webp" alt="" width="105" height="84" loading="lazy" decoding="async"></li><li><img src="/assets/clients/leadingstars.webp" alt="" width="184" height="60" loading="lazy" decoding="async"></li><li><img src="/assets/clients/milsteel.webp" alt="" width="197" height="56" loading="lazy" decoding="async"></li><li><img src="/assets/clients/montblack.webp" alt="" width="223" height="50" loading="lazy" decoding="async"></li><li><img src="/assets/clients/nealteam.webp" alt="" width="207" height="54" loading="lazy" decoding="async"></li><li><img src="/assets/clients/patientwin.webp" alt="" width="267" height="40" loading="lazy" decoding="async"></li><li><img src="/assets/clients/phoenix.webp" alt="" width="270" height="34" loading="lazy" decoding="async"></li><li class="sq"><img src="/assets/clients/plj.webp" alt="" width="114" height="84" loading="lazy" decoding="async"></li><li><img src="/assets/clients/pplied.webp" alt="" width="171" height="65" loading="lazy" decoding="async"></li><li class="sq"><img src="/assets/clients/rainier.webp" alt="" width="144" height="77" loading="lazy" decoding="async"></li><li><img src="/assets/clients/reeply.webp" alt="" width="241" height="45" loading="lazy" decoding="async"></li><li class="sq"><img src="/assets/clients/roivideo.webp" alt="" width="148" height="74" loading="lazy" decoding="async"></li><li class="sq"><img src="/assets/clients/seoconsentido.webp" alt="" width="136" height="81" loading="lazy" decoding="async"></li><li><img src="/assets/clients/silverlight.webp" alt="" width="197" height="55" loading="lazy" decoding="async"></li><li><img src="/assets/clients/simpliifunded.webp" alt="" width="204" height="53" loading="lazy" decoding="async"></li><li><img src="/assets/clients/skyward.webp" alt="" width="156" height="70" loading="lazy" decoding="async"></li><li class="sq"><img src="/assets/clients/smartfunding.webp" alt="" width="140" height="79" loading="lazy" decoding="async"></li><li><img src="/assets/clients/smartstoragebox.webp" alt="" width="270" height="23" loading="lazy" decoding="async"></li><li class="sq"><img src="/assets/clients/socialalignment.webp" alt="" width="120" height="84" loading="lazy" decoding="async"></li><li><img src="/assets/clients/socialtrust.webp" alt="" width="245" height="45" loading="lazy" decoding="async"></li><li><img src="/assets/clients/soleapp.webp" alt="" width="168" height="65" loading="lazy" decoding="async"></li><li><img src="/assets/clients/sourcesystems.webp" alt="" width="266" height="32" loading="lazy" decoding="async"></li><li class="sq"><img src="/assets/clients/uranus24.webp" alt="" width="71" height="84" loading="lazy" decoding="async"></li><li class="sq"><img src="/assets/clients/vortex.webp" alt="" width="156" height="71" loading="lazy" decoding="async"></li><li><img src="/assets/clients/woodblock.webp" alt="" width="270" height="20" loading="lazy" decoding="async"></li><li><img src="/assets/clients/xtreme.webp" alt="" width="189" height="59" loading="lazy" decoding="async"></li></ul></div></div></div></section>
+<section class="hx-sec hx-sec--alt" id="problem"><div class="hx-wrap"><div class="hx-head hx-head--c"><p class="hx-eyebrow">The problem</p><h2>Why AI assistants do not mention you yet</h2><p>AI answers are built from sources. If you are not in the sources, you are not in the answer.</p></div><ul class="hx-grid3"><li class="hx-cap"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg></span><h3>AI repeats its sources</h3><p>Assistants cite the pages and sites they trust. If you are not on them, they recommend someone else.</p><p class="hx-tagline"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/></svg>Sources</p></li><li class="hx-cap"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 6.5a4 4 0 00-5.3 5.3L4 17v3h3l5.2-5.2a4 4 0 005.3-5.3l-2.5 2.5-2.5-.5-.5-2.5z"/></svg></span><h3>No measurement</h3><p>Most brands have no idea how often AI names them, or which competitors it names instead.</p><p class="hx-tagline"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/></svg>Measurement</p></li><li class="hx-cap"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5l1.9 4.9 4.9 1.9-4.9 1.9-1.9 4.9-1.9-4.9-4.9-1.9 4.9-1.9z"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg></span><h3>Pages not built to be quoted</h3><p>Vague pages without facts, prices or direct answers rarely get cited.</p><p class="hx-tagline"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/></svg>Content</p></li></ul></div></section>
+<section class="hx-sec" id="what-we-deliver"><div class="hx-wrap"><div class="hx-head hx-head--c"><p class="hx-eyebrow">What we deliver</p><h2>Generative engine optimization, done properly</h2><p>Six workstreams that move how often AI assistants cite and recommend you.</p></div><ul class="hx-grid3"><li class="hx-cap"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span><h3>AI visibility audit</h3><p>We test the prompts your buyers use across ChatGPT, Perplexity, Microsoft Copilot, Gemini and Google AI Overviews.</p></li><li class="hx-cap"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg></span><h3>Citation source mapping</h3><p>We list the exact pages and sites AI cites in your category, and where your competitors appear.</p></li><li class="hx-cap"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h4L19 9a2.8 2.8 0 00-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span><h3>Mention and citation building</h3><p>Earned placements on those sources: best-of lists, directories, reviews, expert commentary and digital PR.</p></li><li class="hx-cap"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5l8.5 4.5-8.5 4.5L3.5 8z"/><path d="M3.5 12l8.5 4.5 8.5-4.5M3.5 16l8.5 4.5 8.5-4.5"/></svg></span><h3>Citable content</h3><p>Pages with original data, clear comparisons and direct answers that AI can quote.</p></li><li class="hx-cap"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1.2 1.2"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1.2-1.2"/></svg></span><h3>Entity and technical signals</h3><p>Schema, llms.txt, consistent brand facts and crawler access for AI bots.</p></li><li class="hx-cap"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19.5h16"/><rect x="5.5" y="12" width="3" height="5.5" rx=".8"/><rect x="10.5" y="8" width="3" height="9.5" rx=".8"/><rect x="15.5" y="4.5" width="3" height="13" rx=".8"/></svg></span><h3>Citation tracking and reports</h3><p>Monthly share-of-voice and citation reports, including Bing Webmaster Tools AI data.</p></li></ul><div class="hx-callout hx-proof"><p><strong>14.9K Copilot citations.</strong> Proof on our own site. Microsoft Copilot cited 130 of our blog pages 14.9K times in the 3 months to 3 November 2026 , rising from 1,308 citations in September to 12,427 in October (Bing Webmaster Tools).</p></div></div></section>
+<section class="hx-sec hx-sec--tint" id="how-it-works"><div class="hx-wrap"><div class="hx-head"><p class="hx-eyebrow">How it works</p><h2>How it works</h2><p>A simple process, with the scope and price agreed in writing before anything starts.</p></div><ol class="hx-flow hx-flow--svc"><li class="hx-fs"><div class="hx-fs-top"><span class="hx-num">1</span><span class="hx-fs-k">Step 1</span></div><h3>Audit</h3><p>Prompt testing, competitor check, current citations.</p><p class="hx-out"><span class="hx-out-k"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>When</span><b>Week 1</b></p></li><li class="hx-fs"><div class="hx-fs-top"><span class="hx-num">2</span><span class="hx-fs-k">Step 2</span></div><h3>Source map and plan</h3><p>Sources AI trusts, gaps to close, content plan.</p><p class="hx-out"><span class="hx-out-k"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>When</span><b>Week 2</b></p></li><li class="hx-fs"><div class="hx-fs-top"><span class="hx-num">3</span><span class="hx-fs-k">Step 3</span></div><h3>Build citations</h3><p>Placements and PR, citable pages, technical fixes.</p><p class="hx-out"><span class="hx-out-k"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>When</span><b>Month 1 onwards</b></p></li><li class="hx-fs"><div class="hx-fs-top"><span class="hx-num">4</span><span class="hx-fs-k">Step 4</span></div><h3>Track and expand</h3><p>Citation reports, new prompts, next sources.</p><p class="hx-out"><span class="hx-out-k"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>When</span><b>Monthly</b></p></li></ol></div></section>
+<section class="hx-sec hx-sec--alt" id="packages"><div class="hx-wrap"><div class="hx-head hx-head--c"><p class="hx-eyebrow">Packages</p><h2>AI citation packages</h2><p>Three monthly plans, sized by how many prompts and markets you want to win. Each one is quoted after a short call.</p></div><ul class="hx-plans"><li class="hx-plan"><span class="hx-plan-tag">For brands new to AI search</span><h3>Citation Starter</h3><div class="hx-price hx-price--q"><small>Pricing</small><b class="q">Custom quote</b><span>billed monthly</span></div><p>Find out where you stand and start earning citations.</p><p class="hx-inc">What is included</p><ul class="hx-checks"><li>AI visibility audit across 4 assistants</li><li>25 tracked buyer prompts</li><li>Citation source map</li><li>4 placements or citable pages a month</li><li>Monthly citation report</li></ul><a class="hx-btn hx-btn--ghost" href="https://cal.com/zeeshanwaheed/30min" data-cal-link="zeeshanwaheed/30min" data-cal-namespace="30min" data-cal-config='{"layout":"month_view"}' rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Get a Custom Quote</a></li><li class="hx-plan hx-plan--hot"><span class="hx-plan-hot">Most popular</span><span class="hx-plan-tag">For brands competing for AI recommendations</span><h3>Citation Growth</h3><div class="hx-price hx-price--q"><small>Pricing</small><b class="q">Custom quote</b><span>billed monthly</span></div><p>Steady citation building against your competitors.</p><p class="hx-inc">What is included</p><ul class="hx-checks"><li>75 tracked buyer prompts</li><li>Competitor share of voice</li><li>8 placements or citable pages a month</li><li>Digital PR and expert commentary</li><li>Entity and schema fixes</li><li>Monthly strategy call</li></ul><a class="hx-btn hx-btn--primary" href="https://cal.com/zeeshanwaheed/30min" data-cal-link="zeeshanwaheed/30min" data-cal-namespace="30min" data-cal-config='{"layout":"month_view"}' rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Get a Custom Quote</a></li><li class="hx-plan"><span class="hx-plan-tag">For brands that want to own the AI answer</span><h3>Category Leader</h3><div class="hx-price hx-price--q"><small>Pricing</small><b class="q">Custom quote</b><span>billed monthly</span></div><p>A dedicated GEO team for several markets or brands.</p><p class="hx-inc">What is included</p><ul class="hx-checks"><li>Custom prompt set across markets</li><li>Data studies and original research</li><li>Dedicated GEO strategist</li><li>Several brands or markets</li><li>Weekly tracking</li><li>Executive reporting</li></ul><a class="hx-btn hx-btn--ghost" href="https://cal.com/zeeshanwaheed/30min" data-cal-link="zeeshanwaheed/30min" data-cal-namespace="30min" data-cal-config='{"layout":"month_view"}' rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Get a Custom Quote</a></li></ul><p class="hx-fine">Every plan is month to month. Cancel with 30 days' notice. Prices depend on volume and scope, so we send a written quote after a free 30-minute call.</p></div></section>
+<section class="hx-sec hx-sec--band"><div class="hx-wrap"><div class="hx-band"><div><p class="hx-band-t">Do AI assistants mention your brand today?</p><p>Book a 30-minute call and we will check it with you, live.</p></div><div class="hx-ctas"><a class="hx-btn hx-btn--primary" href="https://cal.com/zeeshanwaheed/30min" data-cal-link="zeeshanwaheed/30min" data-cal-namespace="30min" data-cal-config='{"layout":"month_view"}' rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Book a 30-Minute Call</a><a class="hx-btn hx-btn--ghost" href="#contact-form">Send us a message<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div></section>
+<section class="hx-sec" id="why-imisofts"><div class="hx-wrap"><div class="hx-head hx-head--c"><p class="hx-eyebrow">Why imisofts</p><h2>Why brands choose imisofts</h2><p>An AI-first team that still puts people in charge of quality.</p></div><ul class="hx-grid3 hx-grid3--4"><li class="hx-cap"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19.5h16"/><rect x="5.5" y="12" width="3" height="5.5" rx=".8"/><rect x="10.5" y="8" width="3" height="9.5" rx=".8"/><rect x="15.5" y="4.5" width="3" height="13" rx=".8"/></svg></span><h3>Measured, not guessed</h3><p>You see exactly which prompts mention you and which sources AI uses.</p></li><li class="hx-cap"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span><h3>Proven on our own site</h3><p>We grew our own Copilot citations before selling the service.</p></li><li class="hx-cap"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.4-7.5 9.5-4.3-1.1-7.5-4.9-7.5-9.5V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>No fake guarantees</h3><p>Nobody controls what AI outputs. We improve the odds and show you the data.</p></li><li class="hx-cap"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5l1.9 4.9 4.9 1.9-4.9 1.9-1.9 4.9-1.9-4.9-4.9-1.9 4.9-1.9z"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg></span><h3>SEO and GEO together</h3><p>Citation work and SEO reinforce each other, so we plan them as one.</p></li></ul></div></section>
+<section class="hx-sec"><div class="hx-wrap"><div class="hx-founder"><img src="https://cdn.shopify.com/s/files/1/0780/0376/5469/files/zeeshan-waheed.jpg?v=1757588956" alt="Zeeshan Waheed, founder and CEO of imisofts" width="120" height="120" loading="lazy" decoding="async"><div><p class="hx-eyebrow">Who you work with</p><h2>Led by Zeeshan Waheed, founder of imisofts</h2><p>Zeeshan is the Founder and CEO of imisofts. He builds email infrastructure, cold email systems, AI automation and B2B outbound engines, and his team ships solutions in 30 to 90 days.</p><ul class="hx-facts"><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0115 0"/></svg>Founder and CEO, imisofts</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.8l2.5 5.2 5.7.8-4.1 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4.1-4 5.7-.8z"/></svg>Fiverr Level 2 Seller, 550+ five-star reviews</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="9" r="5.5"/><path d="M8.7 13.4L7.5 21l4.5-2.5 4.5 2.5-1.2-7.6"/></svg>Top Rated on Upwork, 100% Job Success Score</li></ul></div><div class="hx-founder-cta"><a class="hx-btn hx-btn--dark" href="https://cal.com/zeeshanwaheed/30min" data-cal-link="zeeshanwaheed/30min" data-cal-namespace="30min" data-cal-config='{"layout":"month_view"}' rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Book on Zeeshan's calendar</a><a class="hx-link" href="/author/zeeshan-waheed/">Read Zeeshan's profile<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="hx-link" href="https://www.linkedin.com/in/izeeshanwaheed/" rel="noopener" target="_blank">LinkedIn<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div></section>
+<section class="hx-sec hx-sec--alt" id="related"><div class="hx-wrap"><div class="hx-head"><p class="hx-eyebrow">Related services</p><h2>Related services</h2><p>Services our clients often pair with AI Citation Services.</p></div><ul class="hx-roles hx-roles--4"><li><a class="hx-role" href="/ai-search-optimization"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5l1.9 4.9 4.9 1.9-4.9 1.9-1.9 4.9-1.9-4.9-4.9-1.9 4.9-1.9z"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg></span><strong>AI Search Optimization</strong><span class="hx-role-d">Make your site citable by AI</span><em>View service</em></a></li><li><a class="hx-role" href="/seo-services"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span><strong>SEO Services</strong><span class="hx-role-d">Rankings that bring in leads</span><em>View service</em></a></li><li><a class="hx-role" href="/blog/how-to-get-chatgpt-to-recommend-your-business/"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 17l5.5-5.5 4 4 7.5-7.5M15 8h5.5v5.5"/></svg></span><strong>Get ChatGPT to recommend you</strong><span class="hx-role-d">Our free guide: four moves to make this week</span><em>View service</em></a></li><li><a class="hx-role" href="/digital-marketing"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 8L4.5 12l4 4M15.5 8l4 4-4 4M13.5 5l-3 14"/></svg></span><strong>Digital Marketing</strong><span class="hx-role-d">Performance marketing that drives ROI</span><em>View service</em></a></li></ul></div></section>
+<section class="hx-sec" id="faq"><div class="hx-wrap hx-faq"><div class="hx-head"><p class="hx-eyebrow">FAQ</p><h2>AI Citation Services questions, answered</h2><p>Straight answers to the questions we hear most.</p><a class="hx-btn hx-btn--ghost" href="https://cal.com/zeeshanwaheed/30min" data-cal-link="zeeshanwaheed/30min" data-cal-namespace="30min" data-cal-config='{"layout":"month_view"}' rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Ask us on a call</a></div><div class="hx-qs"><details open><summary><h3>What are AI citation services?</h3><i aria-hidden="true"></i></summary><p>AI citation services help your brand get mentioned and linked in the answers of AI assistants such as ChatGPT, Perplexity, Microsoft Copilot and Google&#x27;s AI. The work covers finding the sources those assistants trust, earning a place on them, publishing content they can quote and tracking every citation.</p></details><details><summary><h3>What is generative engine optimization (GEO)?</h3><i aria-hidden="true"></i></summary><p>Generative engine optimization is the practice of improving how often generative AI search tools cite or recommend a brand. It combines content built to be quoted, mentions on trusted third-party sites and technical signals that help AI understand who you are.</p></details><details><summary><h3>How is GEO different from SEO?</h3><i aria-hidden="true"></i></summary><p>SEO aims to rank pages in search results. GEO aims to be named inside AI-generated answers. They overlap, because many AI assistants search the web before answering, but GEO puts more weight on third-party mentions, quotable facts and brand consistency.</p></details><details><summary><h3>How is this different from your AEO service?</h3><i aria-hidden="true"></i></summary><p>Our AI Search Optimization (AEO) service fixes your own site: entity, schema and answer structure. AI citation services build your presence on the other sites AI relies on, and track the results. Most brands start with AEO and add citation work on top.</p></details><details><summary><h3>How do you track AI citations?</h3><i aria-hidden="true"></i></summary><p>We run your tracked buyer prompts in each assistant on a schedule and record when your brand is mentioned or linked, and which sources are cited. For Copilot we also use the AI performance data in Bing Webmaster Tools.</p></details><details><summary><h3>How long until AI starts citing us?</h3><i aria-hidden="true"></i></summary><p>Assistants that search the web live, such as Perplexity and ChatGPT search, can pick up new sources within weeks. What models know from training changes more slowly. We report every month so you can see the trend.</p></details></div></div></section>
+<section class="hx-sec hx-sec--tint" id="get-started"><div class="hx-wrap"><div class="hx-final"><div class="hx-final-copy"><p class="hx-eyebrow">Get started</p><h2>Want AI to recommend your brand?</h2><p>Send us your site and the questions your buyers ask. We check where AI assistants cite you today and reply with a plan and a quote.</p><ul class="hx-checks"><li>A check of your brand across the main AI assistants</li><li>The gaps that keep you out of AI answers</li><li>A clear quote before any work starts</li></ul></div><div class="imi-cf-form" id="contact-form"><h3>Get your free AI visibility check</h3><p>Takes about a minute. We reply within 24 hours.</p><div class="imi-cf-frame"><iframe class="clickup-embed" title="Contact form" src="https://forms.clickup.com/90182475304/p/f/2kzmpqh8-778/LRSQ2Q9CSVZE21JQM2/contact-us-form-all-pages" onwheel="" loading="lazy" width="100%" height="950" scrolling="no"></iframe></div><script async src="https://app-cdn.clickup.com/assets/js/forms-embed/v1.js"></script><div class="imi-cf-alt"><span>Prefer to talk?</span><a href="https://cal.com/zeeshanwaheed/30min" target="_blank" rel="noopener">Book a 30 minute call</a><a class="imi-cf-wa" href="https://wa.me/971524320369" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.48.7.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 012.89 6.99c0 5.45-4.44 9.88-9.89 9.88M20.46 3.49A11.82 11.82 0 0012.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 005.68 1.45c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.16-3.48-8.41z"/></svg>WhatsApp us</a></div></div></div></div></section>
 </main>
-
-    <footer class="footer" role="contentinfo" aria-label="Site footer">
+<footer class="footer" role="contentinfo" aria-label="Site footer">
     <!-- CTA Banner -->
     <div class="footer-cta-banner">
       <div class="container">
