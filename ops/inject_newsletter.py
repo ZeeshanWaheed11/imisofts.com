@@ -181,7 +181,14 @@ SCRIPT = ('<script id="imi-nl-js">(function(){'
     'var v=(m.value||"").trim();if(!v||!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(v)){n.textContent=v?"That email address looks incomplete. Please check it.":"Enter your email address to subscribe.";n.className="imi-nl-note is-err";m.setAttribute("aria-invalid","true");m.focus();return;}'
     'var o=b.textContent;b.disabled=true;b.textContent="Subscribing...";var d=new FormData();d.append("email_address",v);'
     'fetch(f.action,{method:"POST",body:d,headers:{Accept:"application/json"}})'
-    '.then(function(r){if(!r.ok)throw new Error(r.status);ok();track(f.getAttribute("data-spot")||"");})'
+    # 2026-12-06: Kit answers 200 with {"status":"quarantined","url":...} when its bot check wants a
+    # human check first (seen in testing after several signups from one browser). Before, the page said
+    # "You're in" and nothing arrived. Now the visitor goes to Kit's own one-step security check, which
+    # subscribes them and then redirects to /newsletter/welcome/.
+    '.then(function(r){if(!r.ok)throw new Error(r.status);return r.json().catch(function(){return {};});})'
+    '.then(function(j){if(j&&j.status==="quarantined"&&typeof j.url==="string"&&j.url.indexOf("https://app.kit.com/")===0){'
+    'n.textContent="One more step: a quick security check, then you are subscribed.";n.className="imi-nl-note is-ok";window.location.assign(j.url);return;}'
+    'ok();track(f.getAttribute("data-spot")||"");})'
     '.catch(function(){b.disabled=false;b.textContent=o;n.textContent="That did not go through. Please try again in a moment.";n.className="imi-nl-note is-err";});'
     '});}'
     # Where the article card goes (The Rundown's layout). Desktop: the sidebar card is already in the
