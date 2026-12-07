@@ -32,7 +32,7 @@ esc = lambda s: html.escape(str(s), quote=True)
 MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()
 
 CSS = '''<style id="hv-css">
-.hv-page{--ink:#0F172A;--text:#404040;--mute:#666666;--rule:#D0D0D0;--soft:#E5E7EB;--tint:#F5F5F5;--brand:#F45407;--btn:#D24704;--btn-h:#B53C03;color:var(--text);font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif}
+.hv-page{--ink:#0F172A;--text:#404040;--mute:#666666;--rule:#D0D0D0;--soft:#E5E7EB;--tint:#F9FAFB;--warm:#FFF5F0;--brand:#F45407;--btn:#D24704;--btn-h:#B53C03;color:var(--text);font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif}
 .hv-page *,.hv-page *::before,.hv-page *::after{box-sizing:border-box}
 .hv-wrap{max-width:1280px;margin:0 auto;padding:0 20px}
 :where(.hv-page) a{color:inherit;text-decoration:none}
@@ -44,7 +44,7 @@ CSS = '''<style id="hv-css">
 .hv-hero{background:#fff;padding:132px 0 56px}
 .hv-hero-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;align-items:start}
 .hv-kicker{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;color:var(--text);margin-bottom:22px}
-.hv-mark{flex:none;width:22px;height:14px;display:block}
+.hv-mark{flex:none;width:26px;height:16px;display:block}
 .hv-h1{font-size:clamp(2.25rem,3.4vw + .9rem,3.75rem)!important;line-height:1.06!important;letter-spacing:-.032em;font-weight:700;color:var(--ink);text-wrap:balance}
 .hv-dek{font-size:1.125rem;line-height:1.6;color:var(--text);max-width:60ch;margin-top:24px}
 .hv-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
@@ -109,7 +109,7 @@ CSS = '''<style id="hv-css">
 .hv-desk-more{display:flex;flex-wrap:wrap;gap:0 18px;padding:6px 0 0;font-size:.9063rem;font-weight:500;color:var(--ink)}
 .hv-desk-more a{display:inline-block;padding:9px 0;text-decoration:underline;text-decoration-color:var(--rule);text-decoration-thickness:1.5px;text-underline-offset:4px}
 .hv-desk-news{margin-top:auto;padding-top:18px}
-.hv-desk-news a{display:block;background:var(--tint);padding:13px 14px 14px}
+.hv-desk-news a{display:block;background:var(--warm);padding:13px 14px 14px}
 .hv-desk-news span{display:block;font-size:.75rem;color:var(--mute);margin-bottom:5px}
 .hv-desk-news b{display:block;font-size:.9063rem;line-height:1.38;font-weight:500;color:var(--ink)}
 .hv-desk-news a:hover b{text-decoration:underline;text-underline-offset:3px}
@@ -210,8 +210,9 @@ CSS = '''<style id="hv-css">
 @media (prefers-reduced-motion:reduce){.hv-btn{transition:none}}
 </style>'''
 
-MARK = ('<svg class="hv-mark" viewBox="64 80 136 112" aria-hidden="true" focusable="false">'
-        '<path d="M84,84 L136,84 L118,188 L66,188 Z" fill="#F45407"/><path d="M146,84 L198,84 L180,188 L128,188 Z" fill="#F45407"/></svg>')
+# the logo mark exactly as the header draws it: the dot, then the two slanted bars
+MARK = ('<svg class="hv-mark" viewBox="30 84 168 104" aria-hidden="true" focusable="false"><g fill="#F45407">'
+        '<circle cx="48" cy="170" r="18"/><path d="M84,84 L136,84 L118,188 L66,188 Z"/><path d="M146,84 L198,84 L180,188 L128,188 Z"/></g></svg>')
 
 # services grouped the way the menu groups them; the first link of each group is its lead
 DESKS = [
