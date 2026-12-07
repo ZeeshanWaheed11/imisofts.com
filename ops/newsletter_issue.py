@@ -18,7 +18,12 @@ What it does
      body as a page you can open in a browser), issue.txt (plain text) and slate.md (the scored slate,
      for the vault note "Newsletter Slate").
 
-Send days: Tuesday and Thursday, 7:00 a.m. US Eastern (owner decision of 5 Dec 2026).
+Send days: Tuesday and Thursday, 7:00 a.m. US Eastern (owner decision of 5 Dec 2026). Editions go out
+automatically (owner decision of 7 Dec 2026).
+Tone (owner, 7 Dec 2026): words a 5th grader understands; the subject and the first lines raise a real
+question the reader wants answered, so they open and read on. Curiosity is fine, bait is not: the email
+must answer what the subject asks, with no fake urgency. The build warns when the opening or preview
+reads above grade 6.
 Rules it keeps: only our own published stories with their primary sources, the house slot is labelled,
 no paid placement, no em dashes, every link carries utm_source=newsletter.
 
@@ -181,6 +186,22 @@ def house_slot(big, send_date, campaign):
     return {'kind': 'Service', 'head': head, 'blurb': blurb, 'label': label, 'url': url(href, campaign, 'house')}
 
 
+def grade(text):
+    """Flesch-Kincaid grade level, rough. Used only to warn; the editor decides."""
+    words = re.findall(r"[A-Za-z']+", text or '')
+    if not words:
+        return 0.0
+    sentences = max(1, len(re.findall(r'[.!?]+', text)))
+    def syl(w):
+        w = w.lower().strip("'")
+        n = len(re.findall(r'[aeiouy]+', w))
+        if w.endswith('e') and not w.endswith(('le', 'ee')) and n > 1:
+            n -= 1
+        return max(1, n)
+    sy = sum(syl(w) for w in words)
+    return round(0.39 * len(words) / sentences + 11.8 * sy / len(words) - 15.59, 1)
+
+
 def build(send_date, now, window_h, overrides):
     campaign = 'issue-%s' % send_date.isoformat()
     start = now - datetime.timedelta(hours=window_h)
@@ -209,12 +230,15 @@ def build(send_date, now, window_h, overrides):
     bigc = story_card(big['spec'], campaign, 'big-story')
     edition = 'Thursday' if send_date.weekday() == 3 else 'Tuesday' if send_date.weekday() == 1 else send_date.strftime('%A')
     title = big['spec']['title']
-    subject = overrides.get('subject') or (title if len(title) <= 60 else re.sub(r':.*$', '', title).strip()[:60])
+    q = (big['spec'].get('question') or '').strip()
+    subject = overrides.get('subject') or (q if 15 <= len(q) <= 60 else title if len(title) <= 60 else re.sub(r':.*$', '', title).strip()[:60])
+    sec_q = (sec['spec'].get('question') or '').strip() if sec else ''
     issue = {
         'send_date': send_date.isoformat(), 'edition': edition, 'campaign': campaign,
         'subject': subject,
-        'preview': overrides.get('preview') or (bigc['points'][1] if len(bigc['points']) > 1 else bigc['summary'])[:140],
-        'opening': overrides.get('opening') or ('Good morning. %s Below: what it means, one security story to watch and one move you can make today.' % bigc['summary']),
+        'preview': overrides.get('preview') or (('Also inside: ' + sec_q) if sec_q and len(sec_q) <= 97 else (bigc['points'][1] if len(bigc['points']) > 1 else bigc['summary']))[:140],
+        'opening': overrides.get('opening') or (('Good morning. %s The answer is the first story below. After it: one security story to watch and one thing you can do today.' % q)
+                                                 if q else ('Good morning. %s Below: what it means, one security story to watch and one move you can make today.' % bigc['summary'])),
         'big_story': bigc,
         'security_watch': story_card(sec['spec'], campaign, 'security-watch') if sec else None,
         'one_move': {'text': move, 'url': url('/blog/%s/' % move_src['spec']['slug'], campaign, 'one-move')} if move else None,
@@ -389,6 +413,10 @@ def main(argv=None):
     for name, data in (('issue.json', json.dumps(issue, ensure_ascii=False, indent=1)), ('issue.html', htm),
                        ('preview.html', render_preview(issue)), ('issue.txt', txt)):
         open(os.path.join(a.out, name), 'w', encoding='utf-8').write(data)
+    for part in ('subject', 'preview', 'opening'):
+        g = grade(issue[part])
+        if g > 6:
+            print('reading level: the %s reads at grade %.1f (aim for 6 or lower): %s' % (part, g, issue[part]))
     print('issue %s (%s): subject "%s" | big story %s | security %s | %d quick hits | %d candidates in %d hours'
           % (issue['send_date'], issue['edition'], issue['subject'], issue['big_story']['slug'],
              issue['security_watch']['slug'] if issue.get('security_watch') else 'none', len(issue['quick_hits']), len(rows), window_h))

@@ -1,8 +1,8 @@
-name: Newsletter issue (draft only, never sends)
-# Added 2026-12-06. Builds the draft of the next imisofts AI issue from the stories the site published
-# since the last build, and saves it as a DRAFT in Kit when the KIT_API_KEY secret exists.
-# It cannot send an email: sending is done by a person inside Kit. Editions go out Tuesday and
-# Thursday, 7:00 a.m. US Eastern.
+name: Newsletter edition (builds it and schedules it in Kit)
+# Added 2026-12-06. Builds the next imisofts AI edition from the stories the site published since the
+# last build. Since 2026-12-07 (owner decision: editions go out automatically) it SCHEDULES the edition
+# in Kit for 7:00 a.m. US Eastern on its send date (Tuesday and Thursday) when the KIT_API_KEY secret
+# exists. Kill switch: set the repository variable NEWSLETTER_MODE to "draft" and Kit only gets drafts.
 # Since 2026-12-06 it writes back two things only: a copy of each built edition in
 # content/newsletter/built/ (not served on the site), and, once Kit reports an edition as sent,
 # that edition's public web page in the newsletter archive (ops/build_newsletter_archive.py).
@@ -68,13 +68,15 @@ jobs:
           name: newsletter-issue-${{ steps.build.outputs.send_date }}
           path: newsletter-issue/
           retention-days: 30
-      - name: Save it in Kit as a draft (skipped until the KIT_API_KEY secret exists)
+      - name: Schedule it in Kit for 7 a.m. US Eastern (skipped until the KIT_API_KEY secret exists)
         if: steps.build.outputs.code == '0'
         env:
           KIT_API_KEY: ${{ secrets.KIT_API_KEY }}
+          MODE: ${{ vars.NEWSLETTER_MODE }}
         run: |
           set -o pipefail
-          python3 ops/kit_broadcast.py newsletter-issue | tee -a "$GITHUB_STEP_SUMMARY"
+          FLAG=""; if [ "$MODE" = "draft" ]; then FLAG="--draft-only"; fi
+          python3 ops/kit_broadcast.py newsletter-issue $FLAG | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Keep a copy of the built edition (not served on the site)
         if: steps.build.outputs.code == '0'
         run: |
