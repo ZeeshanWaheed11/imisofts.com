@@ -547,6 +547,10 @@ def home_latest(news):
     p = os.path.join(ROOT, 'index.html')
     try: s = open(p, encoding='utf-8').read()
     except OSError: return
+    if '<!-- home-v2:start -->' in s:
+        # the redesigned homepage (ops/home_v2.py): wire, desk stories and picture cards are rebuilt from the news list
+        import home_v2
+        home_v2.rebuild(news); return
     a = s.find('aria-label="Latest insights"'); b = s.find('</section>', a)
     if a < 0 or b < 0: print('home latest: block not found, homepage left alone'); return
     blk = s[a:b]; n = len(_HOME_CARD.findall(blk))
