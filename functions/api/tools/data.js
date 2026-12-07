@@ -1,14 +1,20 @@
 // imisofts free SEO data tools: keyword research, SERP, rankings, backlinks, traffic, AI visibility, plagiarism.
 // One POST endpoint for 14 tools. Live data from DataForSEO; the API login and password are Cloudflare secrets.
-// Guard rails: origin check, strict input limits, a daily budget per visitor and per data center,
+// Guard rails: origin check, strict input limits, 3 free checks a day per visitor, 50 a day per Pro key
+// (Whop license key, checked on the server with the WHOP_API_KEY secret), a budget per data center,
 // and answers cached per data center so a repeat search costs nothing.
 // Self-contained on purpose: Pages Functions turn every file under functions/ into a route.
 
 const API = 'https://api.dataforseo.com/v3/';
 const ORIGINS = [/^https:\/\/imisofts\.com$/, /^https:\/\/www\.imisofts\.com$/, /^https:\/\/[a-z0-9-]+\.imisofts-com\.pages\.dev$/];
 const DAY = 86400;
-const VISITOR_UNITS = 40;   // per visitor (IP) per UTC day; cached answers are free
+const FREE_CHECKS = 3;      // per visitor (IP) per UTC day; cached answers are free (Zeeshan, 7 Dec 2026)
+const PRO_CHECKS = 50;      // per Pro key per UTC day ($19 a month on Whop)
 const COLO_UNITS = 800;     // per Cloudflare data center per UTC day; the DataForSEO daily cap sits behind this
+const WHOP_API = 'https://api.whop.com/api/v1/memberships/';
+const PRO_PRODUCT = 'prod_7YfAIzSBD29l6'; // Whop product "SEO Tools Pro" (not a secret)
+const PRO_OK = new Set(['active', 'trialing', 'completed', 'past_due']);
+const PRO_URL = '/seo-tools-pro';
 const CACHE_NAME = 'imisofts-data-tools';
 const KEY_BASE = 'https://imisofts.com/__data-tools/';
 const V = 'v3';             // bump to drop every cached answer
@@ -724,6 +730,38 @@ export const TOOLS = {
   },
 };
 
+// ---------- Pro keys (Whop license keys) ----------
+export function proKey(raw) {
+  const s = str(raw).trim();
+  if (!s) return '';
+  if (!/^[A-Za-z0-9-]{8,80}$/.test(s)) throw new UserError('That Pro key does not look right. Copy it again from your Whop orders.');
+  return s;
+}
+
+async function checkPro(env, key, cache) {
+  if (!env || !env.WHOP_API_KEY) return { ok: false, reason: 'setup' };
+  const req = new Request(KEY_BASE + 'p/' + (await sha256hex('pro|' + key)));
+  if (cache) { try { const hit = await cache.match(req); if (hit) return await hit.json(); } catch (e) { /* miss */ } }
+  let out;
+  try {
+    const r = await fetch(WHOP_API + encodeURIComponent(key), {
+      headers: { authorization: 'Bearer ' + env.WHOP_API_KEY, accept: 'application/json' },
+      signal: AbortSignal.timeout(10000),
+    });
+    if (r.status === 404 || r.status === 400) out = { ok: false, reason: 'invalid' };
+    else if (!r.ok) return { ok: false, reason: 'error' };
+    else {
+      const m = await r.json();
+      const prod = str((m && (m.product_id || (m.product && m.product.id))) || '');
+      if (prod !== PRO_PRODUCT) out = { ok: false, reason: 'invalid' };
+      else if (!PRO_OK.has(str(m && m.status))) out = { ok: false, reason: 'inactive' };
+      else out = { ok: true };
+    }
+  } catch (e) { return { ok: false, reason: 'error' }; }
+  if (cache) { try { await cache.put(req, new Response(JSON.stringify(out), { headers: { 'content-type': 'application/json', 'cache-control': 'max-age=' + (out.ok ? 1800 : 300) } })); } catch (e) { /* ignore */ } }
+  return out;
+}
+
 // ---------- budget counters (Cache API, per data center) ----------
 async function readCount(cache, req) {
   try { const r = await cache.match(req); return r ? (parseInt(await r.text(), 10) || 0) : 0; } catch (e) { return 0; }
@@ -753,6 +791,10 @@ export async function onRequest(context) {
   try { n = def.validate((body && typeof body.input === 'object' && body.input) || {}); }
   catch (e) { return json({ ok: false, error: e instanceof UserError ? e.message : 'Please check what you entered.' }, 400); }
 
+  let pro = '';
+  try { pro = proKey(body && body.pro); }
+  catch (e) { return json({ ok: false, error: e.message, code: 'pro_invalid', pro_url: PRO_URL }, 400); }
+
   if (!env || !env.DATAFORSEO_LOGIN || !env.DATAFORSEO_PASSWORD) {
     return json({ ok: false, error: 'This tool is being switched on. Please try again a little later.', code: 'setup' }, 503);
   }
@@ -761,7 +803,7 @@ export async function onRequest(context) {
   try { cache = await caches.open(CACHE_NAME); } catch (e) { cache = null; }
   const hash = await sha256hex(V + '|' + name + '|' + JSON.stringify(def.key ? def.key(n) : n));
   const cacheReq = new Request(KEY_BASE + 'r/' + name + '/' + hash);
-  const respond = (data, cached, left, extra) => json({ ok: true, tool: name, cached, left, data: def.post ? def.post(data, n) : data }, 200, extra);
+  const respond = (data, cached, left, extra, plan) => json({ ok: true, tool: name, cached, left, plan: plan || null, data: def.post ? def.post(data, n) : data }, 200, extra);
 
   if (cache) {
     try {
@@ -772,14 +814,27 @@ export async function onRequest(context) {
 
   const units = def.unitsFor ? def.unitsFor(n) : def.units;
   const day = new Date().toISOString().slice(0, 10);
-  const ip = request.headers.get('cf-connecting-ip') || request.headers.get('x-real-ip') || 'unknown';
-  const visitorReq = new Request(KEY_BASE + 'v/' + (await sha256hex(day + '|' + ip)));
+  let limit = FREE_CHECKS, plan = 'free', userReq;
+  if (pro) {
+    const chk = await checkPro(env, pro, cache);
+    if (!chk.ok) {
+      if (chk.reason === 'setup') return json({ ok: false, error: 'Pro keys are being switched on. Please try again a little later.', code: 'pro_setup' }, 503);
+      if (chk.reason === 'error') return json({ ok: false, error: 'We could not check your Pro key right now. Please try again in a minute.', code: 'pro_error' }, 502);
+      return json({ ok: false, error: chk.reason === 'inactive' ? 'Your Pro subscription is not active. Renew it in your Whop orders, or remove the key to use the free checks.' : 'That Pro key was not found. Copy it again from your Whop orders.', code: 'pro_invalid', pro_url: PRO_URL }, 403);
+    }
+    limit = PRO_CHECKS; plan = 'pro';
+    userReq = new Request(KEY_BASE + 'k/' + (await sha256hex(day + '|' + pro)));
+  } else {
+    const ip = request.headers.get('cf-connecting-ip') || request.headers.get('x-real-ip') || 'unknown';
+    userReq = new Request(KEY_BASE + 'v/' + (await sha256hex(day + '|' + ip)));
+  }
   const coloReq = new Request(KEY_BASE + 'c/' + day);
-  let usedVisitor = 0, usedColo = 0;
+  let usedUser = 0, usedColo = 0;
   if (cache) {
-    [usedVisitor, usedColo] = await Promise.all([readCount(cache, visitorReq), readCount(cache, coloReq)]);
-    if (usedVisitor + units > VISITOR_UNITS) {
-      return json({ ok: false, error: "You've used today's free data checks. They reset at 00:00 UTC. Results you already ran stay free to open again.", code: 'visitor_limit' }, 429);
+    [usedUser, usedColo] = await Promise.all([readCount(cache, userReq), readCount(cache, coloReq)]);
+    if (usedUser + 1 > limit) {
+      if (plan === 'pro') return json({ ok: false, error: "You've used today's " + PRO_CHECKS + ' Pro checks. They reset at 00:00 UTC. Results you already ran stay free to open again.', code: 'pro_limit', plan }, 429);
+      return json({ ok: false, error: "You've used your " + FREE_CHECKS + ' free checks for today. They reset at 00:00 UTC. Results you already ran stay free to open again.', code: 'visitor_limit', plan, pro_url: PRO_URL }, 429);
     }
     if (usedColo + units > COLO_UNITS) {
       return json({ ok: false, error: 'Our free data checks are very busy today. Please try again tomorrow.', code: 'busy' }, 429);
@@ -788,7 +843,7 @@ export async function onRequest(context) {
 
   let cost = 0;
   const call = async (path, task, ms) => { const r = await dfs(env, path, task, ms); cost += r.cost; return r.result; };
-  const count = () => { if (cache) later(Promise.all([writeCount(cache, visitorReq, usedVisitor + units), writeCount(cache, coloReq, usedColo + units)])); };
+  const count = () => { if (cache) later(Promise.all([writeCount(cache, userReq, usedUser + 1), writeCount(cache, coloReq, usedColo + units)])); };
 
   let data;
   try {
@@ -802,5 +857,5 @@ export async function onRequest(context) {
 
   if (cache) later(cache.put(cacheReq, new Response(JSON.stringify(data), { headers: { 'content-type': 'application/json', 'cache-control': 'max-age=' + def.ttl } })));
   count();
-  return respond(data, false, Math.max(0, VISITOR_UNITS - usedVisitor - units), { 'x-data-cost': cost.toFixed(4) });
+  return respond(data, false, Math.max(0, limit - usedUser - 1), { 'x-data-cost': cost.toFixed(4) }, plan);
 }
