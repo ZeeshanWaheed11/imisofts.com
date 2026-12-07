@@ -73,6 +73,16 @@ CSS = '''<style id="hv-css">
 .hv-wire-foot a{display:inline-block;padding:11px 0;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
 .hv-wire-foot a:hover{color:var(--btn)}
 
+/* clients: a ruled wall of logos under the hero */
+.hv-trust{border-top:1px solid var(--soft);background:#fff;padding:36px 0 24px}
+.hv-trust-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 24px;padding-bottom:16px}
+.hv-trust-top h2{font-size:1.125rem!important;line-height:1.2;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+.hv-trust-top a{display:inline-block;padding:6px 0;font-size:.9375rem;font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.hv-trust-top a:hover{color:var(--btn)}
+.hv-logos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:3px solid var(--ink);border-left:1px solid var(--soft)}
+.hv-logos li{display:flex;align-items:center;justify-content:center;height:96px;padding:0 20px;border-right:1px solid var(--soft);border-bottom:1px solid var(--soft)}
+.hv-logos img{display:block;max-width:100%;height:auto;filter:grayscale(1);opacity:.82}
+
 /* platforms */
 .hv-plat{border-top:1px solid var(--soft);border-bottom:1px solid var(--soft);background:#fff;padding:26px 0}
 .hv-plat-in{display:flex;align-items:center;gap:40px}
@@ -155,6 +165,7 @@ CSS = '''<style id="hv-css">
   .hv-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hv-work li{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 28px}
   .hv-work dl{grid-column:1 / -1}
+  .hv-logos{grid-template-columns:repeat(4,minmax(0,1fr))}
   .hv-plat-in{flex-direction:column;align-items:flex-start;gap:16px}
   .hv-plat h2{max-width:none}
   .hv-plat ul{justify-content:flex-start;width:100%}
@@ -176,6 +187,10 @@ CSS = '''<style id="hv-css">
   .hv-desks,.hv-steps{grid-template-columns:1fr;gap:36px}
   .hv-work li{grid-template-columns:1fr;gap:10px;padding:20px 0}
   .hv-note span{flex-wrap:wrap;gap:8px 24px}
+  .hv-trust{padding:28px 0 8px}
+  .hv-logos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hv-logos li{height:76px;padding:0 16px}
+  .hv-logos li:nth-child(n+9){display:none}
   .hv-plat img{max-height:24px;max-width:88px}
   .hv-plat ul{gap:16px 26px}
   .hv-cards{grid-template-columns:1fr;gap:0}
@@ -272,6 +287,32 @@ def short(a):
     return '<time datetime="%s"%s>%s %d</time>' % (a['stamp'] or a['date'], ' data-rel' if a['stamp'] else '', MON[int(m) - 1], int(d))
 
 
+# Client logos for the homepage, in display order. Every one is already public on /clients.
+# The clients behind the five anonymised projects in the "Real results" section are left out
+# on purpose, so a logo on this page never names a project the page says is anonymous.
+CLIENT_LOGOS = ['clinos', 'reeply', 'patientwin', 'silverlight', 'soleapp', 'montblack',
+                'digifylocal', 'pplied', 'sourcesystems', 'advisorhunt', 'socialtrust', 'clubgrub']
+# Optical nudges, so a logo with small lettering reads at the same weight as a bold one.
+LOGO_SCALE = {'silverlight': 1.5, 'digifylocal': 1.2, 'advisorhunt': 1.15, 'montblack': 1.1, 'clubgrub': .9, 'soleapp': .9}
+
+
+def clients():
+    """(file, name, width, height) for each homepage logo, read from the Clients page, plus its client count."""
+    try:
+        t = open(os.path.join(ROOT, 'clients.html'), encoding='utf-8').read()
+    except OSError:
+        return [], 0
+    size = {}   # the first size a logo carries on that page is its small, optically matched one
+    for n, w, h in re.findall(r'/assets/clients/([a-z0-9]+)\.webp" alt="[^"]*" width="(\d+)" height="(\d+)"', t):
+        k = 1.1 * LOGO_SCALE.get(n, 1)
+        size.setdefault(n, (round(int(w) * k), round(int(h) * k)))
+    name = {n: html.unescape(nm) for nm, n in re.findall(r'"name": "([^"]+)", "url": "[^"]*", "description": "[^"]*", "logo": "https://imisofts\.com/assets/clients/([a-z0-9]+)\.webp"', re.sub(r'\s+', ' ', t))}
+    out = [(n, name[n]) + size[n] for n in CLIENT_LOGOS
+           if n in size and n in name and os.path.exists(os.path.join(ROOT, 'assets', 'clients', n + '.webp'))]
+    m = re.search(r'"numberOfItems": (\d+)', t)
+    return out, int(m.group(1)) if m else 0
+
+
 def platforms(old):
     """The platform logos of the old page, in the order they appear there (each once)."""
     a = old.find('Powered by industry-leading platforms'); b = old.find('</section>', a)
@@ -325,18 +366,20 @@ def build(old, news):
   </section>
 ''' % (MARK, '\n'.join('          <li><a href="/blog/%s/">%s<strong>%s</strong></a></li>' % (a['slug'], meta(a), esc(a['title'])) for a in wire)))
 
-    # ---- platforms
-    plats = platforms(old) or PLATFORMS
-    h.append('''
-  <section class="hv-plat" aria-labelledby="hv-plat-t">
-    <div class="hv-wrap hv-plat-in">
-      <h2 id="hv-plat-t">Powered by industry-leading platforms</h2>
-      <ul>
+    # ---- clients
+    logos, total = clients()
+    if len(logos) >= 8:
+        h.append('''
+  <section class="hv-trust" aria-labelledby="hv-trust-t">
+    <div class="hv-wrap">
+      <div class="hv-trust-top"><h2 id="hv-trust-t">Trusted by founders and brands</h2><a href="/clients">%s</a></div>
+      <ul class="hv-logos">
 %s
       </ul>
     </div>
   </section>
-''' % '\n'.join('        <li><img src="%s" alt="%s" loading="lazy" width="112" height="30"></li>' % (esc(src), esc(alt)) for alt, src in plats))
+''' % ('Meet all %d clients' % total if total else 'Meet our clients',
+       '\n'.join('        <li><img src="/assets/clients/%s.webp" alt="%s" width="%s" height="%s" loading="lazy" decoding="async"></li>' % (n, esc(nm), w, hh) for n, nm, w, hh in logos)))
 
     # ---- services
     desks = []
@@ -366,6 +409,19 @@ def build(old, news):
     </div>
   </section>
 ''' % '\n'.join(desks))
+
+    # ---- platforms
+    plats = platforms(old) or PLATFORMS
+    h.append('''
+  <section class="hv-plat" aria-labelledby="hv-plat-t">
+    <div class="hv-wrap hv-plat-in">
+      <h2 id="hv-plat-t">Powered by industry-leading platforms</h2>
+      <ul>
+%s
+      </ul>
+    </div>
+  </section>
+''' % '\n'.join('        <li><img src="%s" alt="%s" loading="lazy" width="112" height="30"></li>' % (esc(src), esc(alt)) for alt, src in plats))
 
     # ---- client work
     h.append('''

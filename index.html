@@ -1869,6 +1869,16 @@
 .hv-wire-foot a{display:inline-block;padding:11px 0;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
 .hv-wire-foot a:hover{color:var(--btn)}
 
+/* clients: a ruled wall of logos under the hero */
+.hv-trust{border-top:1px solid var(--soft);background:#fff;padding:36px 0 24px}
+.hv-trust-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 24px;padding-bottom:16px}
+.hv-trust-top h2{font-size:1.125rem!important;line-height:1.2;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+.hv-trust-top a{display:inline-block;padding:6px 0;font-size:.9375rem;font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.hv-trust-top a:hover{color:var(--btn)}
+.hv-logos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:3px solid var(--ink);border-left:1px solid var(--soft)}
+.hv-logos li{display:flex;align-items:center;justify-content:center;height:96px;padding:0 20px;border-right:1px solid var(--soft);border-bottom:1px solid var(--soft)}
+.hv-logos img{display:block;max-width:100%;height:auto;filter:grayscale(1);opacity:.82}
+
 /* platforms */
 .hv-plat{border-top:1px solid var(--soft);border-bottom:1px solid var(--soft);background:#fff;padding:26px 0}
 .hv-plat-in{display:flex;align-items:center;gap:40px}
@@ -1951,6 +1961,7 @@
   .hv-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hv-work li{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 28px}
   .hv-work dl{grid-column:1 / -1}
+  .hv-logos{grid-template-columns:repeat(4,minmax(0,1fr))}
   .hv-plat-in{flex-direction:column;align-items:flex-start;gap:16px}
   .hv-plat h2{max-width:none}
   .hv-plat ul{justify-content:flex-start;width:100%}
@@ -1972,6 +1983,10 @@
   .hv-desks,.hv-steps{grid-template-columns:1fr;gap:36px}
   .hv-work li{grid-template-columns:1fr;gap:10px;padding:20px 0}
   .hv-note span{flex-wrap:wrap;gap:8px 24px}
+  .hv-trust{padding:28px 0 8px}
+  .hv-logos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hv-logos li{height:76px;padding:0 16px}
+  .hv-logos li:nth-child(n+9){display:none}
   .hv-plat img{max-height:24px;max-width:88px}
   .hv-plat ul{gap:16px 26px}
   .hv-cards{grid-template-columns:1fr;gap:0}
@@ -2472,17 +2487,22 @@
     </div>
   </section>
 
-  <section class="hv-plat" aria-labelledby="hv-plat-t">
-    <div class="hv-wrap hv-plat-in">
-      <h2 id="hv-plat-t">Powered by industry-leading platforms</h2>
-      <ul>
-        <li><img src="https://cdn.shopify.com/s/files/1/0780/0376/5469/files/instantly_logo.png?v=1757758097" alt="Instantly" loading="lazy" width="112" height="30"></li>
-        <li><img src="https://cdn.shopify.com/s/files/1/0780/0376/5469/files/Lovable_logo.svg?v=1757778638" alt="Lovable" loading="lazy" width="112" height="30"></li>
-        <li><img src="https://cdn.shopify.com/s/files/1/0780/0376/5469/files/Replit_logo.svg?v=1757778639" alt="Replit" loading="lazy" width="112" height="30"></li>
-        <li><img src="https://cdn.shopify.com/s/files/1/0780/0376/5469/files/N8n-logo-new_svg.png?v=1757778639" alt="n8n" loading="lazy" width="112" height="30"></li>
-        <li><img src="https://cdn.shopify.com/s/files/1/0780/0376/5469/files/Claude_AI_logo_svg.png?v=1757778639" alt="Claude AI" loading="lazy" width="112" height="30"></li>
-        <li><img src="https://cdn.shopify.com/s/files/1/0780/0376/5469/files/supasebase_logo.png?v=1757778639" alt="Supabase" loading="lazy" width="112" height="30"></li>
-        <li><img src="https://cdn.shopify.com/s/files/1/0780/0376/5469/files/GoHighLevel.png?v=1757761084" alt="GoHighLevel" loading="lazy" width="112" height="30"></li>
+  <section class="hv-trust" aria-labelledby="hv-trust-t">
+    <div class="hv-wrap">
+      <div class="hv-trust-top"><h2 id="hv-trust-t">Trusted by founders and brands</h2><a href="/clients">Meet all 40 clients</a></div>
+      <ul class="hv-logos">
+        <li><img src="/assets/clients/clinos.webp" alt="ClinOS" width="131" height="31" loading="lazy" decoding="async"></li>
+        <li><img src="/assets/clients/reeply.webp" alt="Reeply AI" width="147" height="28" loading="lazy" decoding="async"></li>
+        <li><img src="/assets/clients/patientwin.webp" alt="PatientWin" width="162" height="24" loading="lazy" decoding="async"></li>
+        <li><img src="/assets/clients/silverlight.webp" alt="Silverlight Research" width="178" height="50" loading="lazy" decoding="async"></li>
+        <li><img src="/assets/clients/soleapp.webp" alt="Sole" width="92" height="36" loading="lazy" decoding="async"></li>
+        <li><img src="/assets/clients/montblack.webp" alt="MontBlack" width="151" height="34" loading="lazy" decoding="async"></li>
+        <li><img src="/assets/clients/digifylocal.webp" alt="Digify Local" width="166" height="36" loading="lazy" decoding="async"></li>
+        <li><img src="/assets/clients/pplied.webp" alt="PPLIED" width="105" height="40" loading="lazy" decoding="async"></li>
+        <li><img src="/assets/clients/sourcesystems.webp" alt="Source Systems" width="201" height="24" loading="lazy" decoding="async"></li>
+        <li><img src="/assets/clients/advisorhunt.webp" alt="Advisor Hunt Global" width="170" height="30" loading="lazy" decoding="async"></li>
+        <li><img src="/assets/clients/socialtrust.webp" alt="SocialTrust360" width="150" height="28" loading="lazy" decoding="async"></li>
+        <li><img src="/assets/clients/clubgrub.webp" alt="ClubGrub" width="83" height="40" loading="lazy" decoding="async"></li>
       </ul>
     </div>
   </section>
@@ -2536,6 +2556,21 @@
           <p class="hv-desk-news"><a href="/blog/openai-revenue-miss/"><span>From the Newsdesk, AI and money</span><b>OpenAI Revenue: $50B Run Rate, 20% Under Target, WSJ Says</b></a></p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="hv-plat" aria-labelledby="hv-plat-t">
+    <div class="hv-wrap hv-plat-in">
+      <h2 id="hv-plat-t">Powered by industry-leading platforms</h2>
+      <ul>
+        <li><img src="https://cdn.shopify.com/s/files/1/0780/0376/5469/files/instantly_logo.png?v=1757758097" alt="Instantly" loading="lazy" width="112" height="30"></li>
+        <li><img src="https://cdn.shopify.com/s/files/1/0780/0376/5469/files/Lovable_logo.svg?v=1757778638" alt="Lovable" loading="lazy" width="112" height="30"></li>
+        <li><img src="https://cdn.shopify.com/s/files/1/0780/0376/5469/files/Replit_logo.svg?v=1757778639" alt="Replit" loading="lazy" width="112" height="30"></li>
+        <li><img src="https://cdn.shopify.com/s/files/1/0780/0376/5469/files/N8n-logo-new_svg.png?v=1757778639" alt="n8n" loading="lazy" width="112" height="30"></li>
+        <li><img src="https://cdn.shopify.com/s/files/1/0780/0376/5469/files/Claude_AI_logo_svg.png?v=1757778639" alt="Claude AI" loading="lazy" width="112" height="30"></li>
+        <li><img src="https://cdn.shopify.com/s/files/1/0780/0376/5469/files/supasebase_logo.png?v=1757778639" alt="Supabase" loading="lazy" width="112" height="30"></li>
+        <li><img src="https://cdn.shopify.com/s/files/1/0780/0376/5469/files/GoHighLevel.png?v=1757761084" alt="GoHighLevel" loading="lazy" width="112" height="30"></li>
+      </ul>
     </div>
   </section>
 
