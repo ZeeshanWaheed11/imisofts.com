@@ -22,7 +22,10 @@ Send days: Tuesday and Thursday, 7:00 a.m. US Eastern (owner decision of 5 Dec 2
 automatically (owner decision of 7 Dec 2026).
 Tone (owner, 7 Dec 2026): words a 5th grader understands; the subject and the first lines raise a real
 question the reader wants answered, so they open and read on. Curiosity is fine, bait is not: the email
-must answer what the subject asks, with no fake urgency. The build warns when the opening or preview
+must answer what the subject asks, with no fake urgency. Owner, 7 Dec 2026: the emails must not look
+salesy. So the subject reads like news a friend tells you, never like an offer: no price hook unless the
+story is about a price, no commands ("do this today") in the subject or preview, plain links instead of
+buttons, and the house slot is one quiet labelled line. The build warns when the opening or preview
 reads above grade 6.
 Rules it keeps: only our own published stories with their primary sources, the house slot is labelled,
 no paid placement, no em dashes, every link carries utm_source=newsletter.
@@ -290,8 +293,8 @@ def render_body(i, unsubscribe=UNSUB):
     parts.append(block(
         '<p style="%s">The big story%s</p>'
         '<p style="margin:0 0 12px;font-size:24px;line-height:1.25;font-weight:700;letter-spacing:-.01em;%s"><a href="%s" style="color:#0F172A;text-decoration:none;">%s</a></p>'
-        '%s<p style="margin:0 0 14px;"><a href="%s" style="%s">Read the full story</a></p>'
-        % (LABEL, e(': ' + big['beat']) if big['beat'] else '', T, e(big['url']), e(big['title']), bullets(big['points']), e(big['url']), BTN)))
+        '%s<p style="margin:0 0 14px;font-size:15px;%s"><a href="%s" style="%s">Read the full story</a></p>'
+        % (LABEL, e(': ' + big['beat']) if big['beat'] else '', T, e(big['url']), e(big['title']), bullets(big['points']), T, e(big['url']), LINK)))
     if sec:
         parts += [RULE, block(
             '<p style="%s">Security watch</p>'
@@ -313,13 +316,11 @@ def render_body(i, unsubscribe=UNSUB):
         parts += [RULE, block('<p style="%s">Quick hits</p>%s' % (LABEL, rows))]
     if i.get('house'):
         h = i['house']
+        # Owner, 7 Dec 2026: the emails must not look salesy. The house slot is one quiet, labelled line.
         parts += [RULE, block(
-            '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="border:1px solid #E2E8F0;border-radius:10px;"><tr><td style="padding:18px 18px 6px;">'
-            '<p style="margin:0 0 8px;font-size:13px;line-height:1.3;font-weight:700;color:#64748B;%s">From imisofts</p>'
-            '<p style="margin:0 0 8px;font-size:17px;line-height:1.4;font-weight:700;color:#0F172A;%s">%s</p>'
-            '<p style="margin:0 0 12px;font-size:15px;line-height:1.55;color:#334155;%s">%s</p>'
-            '<p style="margin:0 0 12px;font-size:15px;%s"><a href="%s" style="%s">%s</a></p></td></tr></table>'
-            % (T, T, e(h['head']), T, e(h['blurb']), T, e(h['url']), LINK, e(h['label'])), '24px 24px 20px')]
+            '<p style="margin:0 0 14px;font-size:14px;line-height:1.55;color:#64748B;%s"><strong style="color:#475569;">From imisofts:</strong> %s '
+            '<a href="%s" style="color:#475569;text-decoration:underline;">%s</a></p>'
+            % (T, e(h['blurb']), e(h['url']), e(h['label'])), '18px 24px 4px')]
     parts += [RULE, block('<p style="%s">%s</p>' % (P, e(i['reply_question'])), '22px 24px 0'),
               block('<p style="%s">%s<br>Zeeshan</p>'
                     '<p style="%s">P.S. Know someone who runs a business and worries about AI or security? Forward this to them. They can subscribe at <a href="%s" style="%s">imisofts.com/newsletter</a>.</p>'
@@ -356,7 +357,7 @@ def render_text(i):
         for c in i['quick_hits']: L.extend(['- %s: %s' % (c['title'], c['summary']), '  ' + c['url']])
         L.append('')
     if i.get('house'):
-        h = i['house']; L.extend(['FROM IMISOFTS', h['head'], h['blurb'], h['url'], ''])
+        h = i['house']; L.extend(['From imisofts: ' + h['blurb'], h['url'], ''])
     L.extend([i['reply_question'], '', i['sign_off'], 'Zeeshan'])
     return '\n'.join(L)
 
