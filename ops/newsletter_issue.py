@@ -283,7 +283,7 @@ def render_body(i, unsubscribe=UNSUB):
     d = datetime.date.fromisoformat(i['send_date'])
     big, sec, parts = i['big_story'], i.get('security_watch'), []
     parts.append(
-        '<tr><td style="padding:22px 24px 16px;border-top:4px solid #F45407;border-radius:12px 12px 0 0;">'
+        '<tr><td style="padding:22px 24px 16px;border-top:4px solid #F45407;">'
         '<table role="presentation" cellpadding="0" cellspacing="0"><tr>'
         '<td style="padding:0 10px 0 0;vertical-align:middle;"><img src="%s/apple-touch-icon.png" width="32" height="32" alt="" style="display:block;border:0;"></td>'
         '<td style="vertical-align:middle;"><p style="margin:0;font-size:19px;line-height:1.2;font-weight:700;letter-spacing:-.01em;color:#0F172A;%s">imisofts AI</p>'
@@ -331,16 +331,18 @@ def render_body(i, unsubscribe=UNSUB):
     if unsubscribe:
         foot = ('<tr><td style="padding:14px 24px 4px;"><p style="margin:0;font-size:12px;line-height:1.5;color:#64748B;text-align:center;%s">'
                 'You get imisofts AI because you signed up at imisofts.com. <a href="%s" style="color:#64748B;text-decoration:underline;">Unsubscribe</a></p></td></tr>' % (T, unsubscribe))
-    return ('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="background:#F6F7F4;"><tr><td align="center" style="padding:16px 8px 24px;">'
-            '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:12px;">%s</table>'
-            '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="max-width:600px;">%s</table></td></tr></table>' % (''.join(parts), foot))
+    # Full width on phones (owner feedback 8 Dec: the grey frame and rounded card made it look compact).
+    # White all the way to the edges; on wide screens the column stops at 640px and stays centred.
+    return ('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="background:#ffffff;"><tr><td align="center" style="padding:0;">'
+            '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="max-width:640px;background:#ffffff;">%s</table>'
+            '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="max-width:640px;">%s</table></td></tr></table>' % (''.join(parts), foot))
 
 
 def render_preview(i):
     """The same body wrapped as a page, for reading in a browser. Not what Kit receives."""
     return ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-            '<meta name="robots" content="noindex"><title>%s</title></head><body style="margin:0;background:#F6F7F4;">'
-            '<div style="max-width:600px;margin:0 auto;padding:14px 12px 0;font:13px/1.5 -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#64748B;">'
+            '<meta name="robots" content="noindex"><title>%s</title></head><body style="margin:0;background:#ffffff;">'
+            '<div style="max-width:640px;margin:0 auto;padding:14px 24px 0;font:13px/1.5 -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#64748B;">'
             '<b style="color:#0F172A;">Subject:</b> %s<br><b style="color:#0F172A;">Preview:</b> %s</div>%s</body></html>'
             % (e(i['subject']), e(i['subject']), e(i['preview']), render_body(i, unsubscribe='#')))
 
