@@ -1,0 +1,205 @@
+{
+  "slug": "exchange-zero-day-patch",
+  "title": "Exchange Zero-Day CVE-2026-145693: No Patch Yet, Mitigate Now",
+  "desc": "Microsoft has no permanent patch for Exchange zero-day CVE-2026-145693 as of December 9, 2026. Who is at risk, the fix to apply now and its side effects.",
+  "date": "2026-12-09",
+  "keywords": "exchange zero day, exchange zero day patch, microsoft exchange zero day, CVE-2026-145693, exchange server vulnerability 2026, microsoft exchange server spoofing vulnerability, exchange owa vulnerability, exchange zero day 2026",
+  "category": "Guides",
+  "affiliate_url": "",
+  "beat": "security",
+  "question": "Is there a patch for the Exchange zero-day CVE-2026-145693?",
+  "qtype": "change",
+  "cta": "Get a security risk assessment",
+  "offer_box": {
+    "href": "/cybersecurity-services"
+  },
+  "key_points": [
+    "No. As of December 9, 2026 Microsoft has no permanent patch for CVE-2026-145693, and its December 8 updates do not fix it.",
+    "An attacker can send a crafted email that runs script when opened in Outlook on the web, then read or send mail as that user.",
+    "Exchange Server SE is affected and exploited. Exchange Online is not affected, and Exchange 2016 and 2019 are out of support.",
+    "For now the only protection is Microsoft's emergency mitigation, pushed automatically only to SE servers on the June 2026 build or later."
+  ],
+  "image": {
+    "style": "v2",
+    "cluster": "Security news",
+    "alt": "Exchange zero-day CVE-2026-145693 at a glance: rated 9.3 critical, exploited, no permanent patch yet, Exchange Online not affected, mitigation required",
+    "explain": {
+      "layout": "rules",
+      "palette": "ember",
+      "kicker": "Disclosed December 6, 2026",
+      "headline": "The Exchange zero-day at a glance",
+      "subject_icon": "shield",
+      "subject": "Exchange Server",
+      "items": [
+        {
+          "mark": "warn",
+          "label": "Exploited, rated 9.3",
+          "note": "Critical, per Microsoft"
+        },
+        {
+          "mark": "warn",
+          "label": "No permanent patch",
+          "note": "Not in the December 8 updates"
+        },
+        {
+          "mark": "yes",
+          "label": "Exchange Online not affected",
+          "note": "Exchange Server SE is"
+        },
+        {
+          "mark": "warn",
+          "label": "Mitigation required",
+          "note": "EM Service or the manual tool"
+        }
+      ],
+      "footnote": "Sources: Microsoft Security Update Guide and Exchange team blog, December 6 to 8, 2026."
+    },
+    "cover": {
+      "headline": "Exchange zero-day",
+      "number": "No patch yet",
+      "kicker": "CVE-2026-145693"
+    },
+    "figures": [
+      {
+        "under": "who-is-affected",
+        "alt": "Timeline of CVE-2026-145693: Microsoft discloses the flaw December 6, the automatic mitigation and CISA listing follow December 7, the December 8 updates do not fix it, and CISA's federal due date is December 10",
+        "explain": {
+          "layout": "timeline",
+          "palette": "tide",
+          "kicker": "December 6 to 10",
+          "headline": "From disclosure to deadline",
+          "items": [
+            {
+              "icon": "warning",
+              "date": "Dec 6",
+              "label": "Microsoft discloses the flaw"
+            },
+            {
+              "icon": "shield",
+              "date": "Dec 7",
+              "label": "Mitigation out, CISA lists it"
+            },
+            {
+              "icon": "document",
+              "date": "Dec 8",
+              "label": "Updates ship, no fix for it",
+              "hot": true
+            },
+            {
+              "icon": "lock",
+              "date": "Dec 10",
+              "label": "CISA due date for agencies"
+            }
+          ],
+          "footnote": "Sources: Microsoft Exchange team blog; CISA Known Exploited Vulnerabilities catalog."
+        }
+      },
+      {
+        "under": "what-this-means-for-your-business",
+        "alt": "Four checks for a business running Exchange Server SE: find your build, run the Health Checker, warn staff about OWA, and watch outgoing mail",
+        "explain": {
+          "layout": "cards",
+          "palette": "sage",
+          "numbered": true,
+          "kicker": "For Exchange SE owners",
+          "headline": "Four checks to run today",
+          "items": [
+            {
+              "icon": "document",
+              "label": "Find your build",
+              "note": "Older than June 2026 needs action",
+              "hot": true
+            },
+            {
+              "icon": "shield",
+              "label": "Run Health Checker",
+              "note": "Report checks EM Service"
+            },
+            {
+              "icon": "globe",
+              "label": "Warn staff about OWA",
+              "note": "Calendar print breaks, no IE mode"
+            },
+            {
+              "icon": "envelope",
+              "label": "Watch outgoing mail",
+              "note": "New rules, forwarding, odd sent items"
+            }
+          ],
+          "footnote": "Checks 1 and 2 follow Microsoft's guidance. Checks 3 and 4 are our suggestions."
+        }
+      }
+    ]
+  },
+  "key_numbers": {
+    "title": "Key numbers",
+    "rows": [
+      {
+        "label": "Severity score",
+        "value": "9.3",
+        "note": "CVSS 3.1, critical, per Microsoft"
+      },
+      {
+        "label": "Disclosed",
+        "value": "December 6, 2026",
+        "note": "Microsoft Security Update Guide"
+      },
+      {
+        "label": "Added to CISA catalog",
+        "value": "December 7, 2026",
+        "note": "Known Exploited Vulnerabilities"
+      },
+      {
+        "label": "CISA due date",
+        "value": "December 10, 2026",
+        "note": "For US federal agencies"
+      },
+      {
+        "label": "Permanent patch",
+        "value": "not yet available",
+        "note": "Per Microsoft, December 8"
+      },
+      {
+        "label": "Build for auto mitigation",
+        "value": "June 2026 or later",
+        "note": "Exchange SE with EM Service"
+      }
+    ],
+    "source": "Sources: Microsoft Security Update Guide, December 6, 2026; Microsoft Exchange team blog, December 6 to 8, 2026; CISA Known Exploited Vulnerabilities catalog, version of December 8, 2026."
+  },
+  "faqs": [
+    [
+      "Is there a patch for the Exchange zero-day?",
+      "Not yet. As of December 9, 2026, Microsoft says the permanent fix for CVE-2026-145693 is coming in a future Exchange SE update. The December 8 security updates do not include it, so the emergency mitigation is required."
+    ],
+    [
+      "Which Exchange versions are affected by CVE-2026-145693?",
+      "Exchange Server Subscription Edition at any update level. Exchange 2016 and 2019 are out of support and Microsoft calls them permanently vulnerable. Exchange Online is not affected."
+    ],
+    [
+      "Is the Exchange zero-day being exploited?",
+      "Yes. Microsoft marks it as exploited, and CISA added it to its Known Exploited Vulnerabilities catalog on December 7, 2026 with a December 10 due date for federal agencies."
+    ],
+    [
+      "How do I mitigate the Exchange OWA vulnerability?",
+      "Keep the Exchange Emergency Mitigation Service on, on an SE server updated to June 2026 or later, and confirm with the Exchange Health Checker. Otherwise apply the mitigation with the Exchange On-premises Mitigation Tool."
+    ],
+    [
+      "Does the mitigation break anything?",
+      "Microsoft lists two known issues: printing a calendar from Outlook on the web stops working, and inline images may not display in the OWA reading pane. It also does not protect OWA opened in Internet Explorer, or in Edge in IE mode."
+    ],
+    [
+      "Is Microsoft 365 email affected?",
+      "No. Microsoft says Exchange Online is not impacted by CVE-2026-145693. In our reading, a hybrid setup that keeps an on-premises SE server is still in scope for the mitigation."
+    ]
+  ],
+  "body": "<p><strong>Short answer.</strong> No. As of <strong>December 9, 2026</strong>, Microsoft has no permanent patch for <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693\">CVE-2026-145693</a>, a critical Exchange Server flaw rated 9.3 that attackers are already using. The December 8 security updates do not fix it, so the only protection is Microsoft's emergency mitigation.</p>\n<p>Microsoft disclosed the flaw on December 6. Its <a href=\"https://techcommunity.microsoft.com/blog/exchange/released-december-2026-exchange-server-security-updates/4579442\">December update post</a> says the permanent fix is \"coming in a future Exchange SE update.\" It gives no date.</p>\n<h2 id=\"how-the-attack-works\">How the attack works</h2>\n<p>The bug is a cross-site scripting flaw in Outlook on the web (OWA). Microsoft says an attacker with no account \"could send a specially crafted email\" to a mailbox on an affected server.</p>\n<p>When the user views that email in OWA, the attacker's script runs in the user's session. Microsoft says the attacker could then read or send mail as that user. Its Security Update Guide marks the flaw as exploited, with exploitation detected.</p>\n<p>In our view, that makes it a business email compromise risk, not just an IT problem. A mailbox that sends mail as the boss or the finance team is what invoice fraud needs.</p>\n<h2 id=\"who-is-affected\">Who is affected</h2>\n<table><thead><tr><th>Setup</th><th>Status</th><th>What to do</th></tr></thead><tbody>\n<tr><td>Exchange Server Subscription Edition (SE), any update level</td><td>Affected, exploited</td><td>Confirm the mitigation is applied</td></tr>\n<tr><td>Exchange 2016 or 2019</td><td>Out of support</td><td>Microsoft calls them \"permanently vulnerable\"</td></tr>\n<tr><td>Exchange Online (Microsoft 365)</td><td>Not affected</td><td>Nothing for this flaw</td></tr>\n</tbody></table>\n<p>The table follows Microsoft's <a href=\"https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588\">Exchange team post of December 6</a>, updated December 7. In our reading, hybrid setups that keep an on-premises SE server, even one used only for management, are in scope too.</p>\n<p>The US Cybersecurity and Infrastructure Security Agency added the flaw to its <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog\">Known Exploited Vulnerabilities catalog</a> on December 7, with a due date of December 10. That is three days, by our count, and the deadline applies to US federal agencies. CISA lists ransomware use as \"Unknown.\"</p>\n<h2 id=\"the-mitigation\">The mitigation, and its side effects</h2>\n<p>Microsoft's recommended route is the Exchange Emergency Mitigation (EM) Service. It is on by default and has pushed the mitigation automatically since December 7, but only to SE servers updated to the June 2026 build or later.</p>\n<p>Servers that cannot use EM Service can run the Exchange On-premises Mitigation Tool by hand. It is the same mitigation as for May's CVE-2026-42897, so servers that still carry that one are already covered.</p>\n<p>Microsoft lists two known side effects. Printing a calendar from OWA stops working, and inline images may not show in the OWA reading pane. The mitigation also does not protect OWA opened in Internet Explorer or Edge in IE mode.</p>\n<h2 id=\"why-it-matters\">Why it matters</h2>\n<p>We think an exploited email flaw with no patch is the hardest case for a small IT team. The fix depends on a setting being on, a build being recent enough, and someone checking. Microsoft has not said who is behind the attacks or how many servers are hit.</p>\n<p>The same December update post also flags a Windows Server flaw that may affect Exchange and a .NET update for Exchange servers. Those are separate and should go in with your normal patching.</p>\n<h2 id=\"what-this-means-for-your-business\">What this means for your business</h2>\n<p>Here is a worked check for a hypothetical 40-person firm that runs one Exchange SE server for email. In our estimate it takes about an hour and needs no new spend. Steps 3 to 5 are our suggestions.</p>\n<ol>\n<li><strong>Find your build.</strong> If it is older than June 2026, EM Service cannot fetch the fix. Update or use the manual tool today.</li>\n<li><strong>Run the Exchange Health Checker.</strong> Microsoft says its report includes a section on EM Service checks, so you can confirm the mitigation.</li>\n<li><strong>Warn staff about OWA.</strong> Use the Outlook desktop app for calendar printing, and do not open OWA in IE mode.</li>\n<li><strong>Watch outgoing mail.</strong> Look for new inbox rules, forwarding or sent items nobody wrote.</li>\n<li><strong>If you run 2016 or 2019,</strong> plan the move now. We suggest Exchange Online or SE, since Microsoft calls older versions permanently vulnerable.</li>\n</ol>\n<p>In our view, a hijacked mailbox that sends spam can also hurt your domain's sender reputation. Our guides on <a href=\"/blog/dmarc-p-none-to-p-reject/\">moving DMARC to reject</a> and <a href=\"/blog/smtp-auth-basic-authentication-deprecation/\">Microsoft's SMTP basic auth change</a> cover the next steps, and our <a href=\"/blog/exchange-online-ews-deprecation/\">EWS deprecation explainer</a> covers what changes in Exchange Online.</p>\n<p>For the wider picture, see our <a href=\"/blog/microsoft-365-google-workspace-security-checklist/\">Microsoft 365 and Google Workspace security checklist</a>, the <a href=\"/blog/doordash-data-breach/\">DoorDash breach</a> and the <a href=\"/blog/teamviewer-vulnerability/\">TeamViewer flaw</a> from the same week, and <a href=\"/blog/ai-pentesting-explained/\">how AI pentesting works</a>. If you want a second pair of eyes on your mail servers, our <a href=\"/cybersecurity-services\">cybersecurity services</a> team runs vulnerability assessments and access reviews.</p>",
+  "word_count": 756,
+  "read_time": 3,
+  "lead": {
+    "alt": "Wooden letter tiles spelling the word email on a table",
+    "caption": "Microsoft has no permanent patch yet for an Exchange flaw that is attacked through a single email.",
+    "credit": "Photo: Miguel Ángel Padriñán Alba on Unsplash",
+    "fit": "cover"
+  }
+}
