@@ -1428,10 +1428,10 @@
   },
   {
    "@type": "Question",
-   "name": "Should I change my passwords because of this?",
+   "name": "Does Anthropic ban using Claude for encryption research?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Nothing in the December 2 or December 5, 2026 statements tells the public to change passwords. We suggest keeping software updated and asking key vendors for their post-quantum date."
+    "text": "Partly. Since December 8, 2026, its Usage Policy bars using Claude to develop new or improved methods to break widely used cryptography, or to solve the math it relies on. Anthropic says adding encryption to apps and fixing bugs in cryptography code are not the target, though its safeguards may block some allowed work."
    }
   }
  ]
@@ -1936,7 +1936,7 @@
 </div>
 </div>
 
-<div class="v2-keypoints"><p class="v2-keypoints-title">Key points</p><ul><li>OpenAI and Anthropic said on December 5, 2026 that researchers testing unreleased AI models found weaknesses in some encryption. They say these are not an immediate threat to the public.</li><li>The companies are not publishing their methods and do not name the affected algorithms. The new post-quantum standards are not affected, they say.</li><li>Both labs plan to move their own systems to post-quantum encryption in the first half of 2027.</li><li>Reuters reported on December 6 that the NSA is weighing limits on AI cryptography research. It could not tell whether they would become formal rules.</li></ul></div>
+<div class="v2-keypoints"><p class="v2-keypoints-title">Key points</p><ul><li>OpenAI and Anthropic said on December 5, 2026 that researchers testing unreleased AI models found weaknesses in some encryption. They say these are not an immediate threat to the public.</li><li>The companies are not publishing their methods and do not name the affected algorithms. The new post-quantum standards are not affected, they say.</li><li>On December 8, 2026, Anthropic changed its Usage Policy to bar using Claude to develop new or improved methods to break widely used cryptography.</li><li>Reuters reported on December 6 that the NSA is weighing limits on AI cryptography research. It could not tell whether they would become formal rules.</li></ul></div>
         <div class="mobile-toc">
 <button class="mobile-toc-toggle" aria-expanded="false"> In this article
 <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
@@ -1946,6 +1946,7 @@
 <li><a href="#key-numbers">Key numbers</a></li>
 <li><a href="#what-they-found">What OpenAI and Anthropic say they found</a></li>
 <li><a href="#nsa-limits">Why the NSA may limit AI encryption research</a></li>
+<li><a href="#anthropic-limits">Anthropic now blocks Claude from this research</a></li>
 <li><a href="#why-it-matters">Why it matters</a></li>
 <li><a href="#what-to-do">What this means for your business</a></li>
 <li><a href="#faq">Frequently Asked Questions</a></li>
@@ -1958,7 +1959,7 @@
 <p><strong>Short answer.</strong> No break has been made public. On <strong>December 5, 2026</strong>, OpenAI and Anthropic said in a <a href="https://www.anthropic.com/news/joint-statement-cryptography">joint statement</a> that researchers testing unreleased AI models found weaknesses in some of the encryption that protects the internet. They say it is not an immediate threat. Both labs will still move their own systems to new encryption in the <strong>first half of 2027</strong>.</p>
 <figure class="post-hero post-lead" style="margin:0 0 8px"><img src="/assets/blog/did-ai-break-encryption/lead-a51763aeef-16x9.webp" width="1200" height="675" alt="A rusted metal padlock lying on mossy stone" loading="eager" fetchpriority="high" decoding="async"><figcaption style="font-size:13px;line-height:1.5;color:#64748b;margin:8px 0 16px">OpenAI and Anthropic say AI tests exposed weaknesses in some of the encryption that protects the internet. Credit: Photo: Marija Zaric on Unsplash</figcaption></figure>
 
-<p>So AI work has turned up weak spots in some locks, but the labs have not said where. Here is what is known as of December 7.</p>
+<p>So AI work has turned up weak spots in some locks, but the labs have not said where. Here is what is known as of December 9.</p>
 <section class="key-numbers" id="key-numbers-block" style="margin:28px 0;padding:18px 20px 14px;border:1px solid #E5E7EB;border-radius:12px;background:#FAFAFA">
 <h2 id="key-numbers">Key numbers</h2>
 <table style="width:100%;border-collapse:collapse;font-size:15px;line-height:1.45">
@@ -1968,9 +1969,10 @@
 <tr><td style="padding:9px 6px;border-bottom:1px solid #EEF0F3;vertical-align:top">Date of the joint statement <span style="color:#6B7280;font-weight:400">(Published by both companies)</span></td><td style="padding:9px 6px;border-bottom:1px solid #EEF0F3;vertical-align:top;text-align:right;font-weight:600;white-space:nowrap">December 5, 2026</td></tr>
 <tr><td style="padding:9px 6px;border-bottom:1px solid #EEF0F3;vertical-align:top">Their migration target <span style="color:#6B7280;font-weight:400">(Critical systems earlier)</span></td><td style="padding:9px 6px;border-bottom:1px solid #EEF0F3;vertical-align:top;text-align:right;font-weight:600;white-space:nowrap">first half of 2027</td></tr>
 <tr><td style="padding:9px 6px;border-bottom:1px solid #EEF0F3;vertical-align:top">Algorithms named <span style="color:#6B7280;font-weight:400">(In the joint statement)</span></td><td style="padding:9px 6px;border-bottom:1px solid #EEF0F3;vertical-align:top;text-align:right;font-weight:600;white-space:nowrap">none</td></tr>
+<tr><td style="padding:9px 6px;border-bottom:1px solid #EEF0F3;vertical-align:top">Anthropic policy change <span style="color:#6B7280;font-weight:400">(Expected to affect under 0.006% of Opus sessions)</span></td><td style="padding:9px 6px;border-bottom:1px solid #EEF0F3;vertical-align:top;text-align:right;font-weight:600;white-space:nowrap">December 8, 2026</td></tr>
 </tbody>
 </table>
-<p style="font-size:13px;color:#6B7280;margin:10px 0 0">Source: joint statement from Anthropic and OpenAI, December 5, 2026, read December 7, 2026.</p>
+<p style="font-size:13px;color:#6B7280;margin:10px 0 0">Sources: joint statement from Anthropic and OpenAI, December 5, 2026, read December 7; Anthropic&#x27;s Usage Policy update, read December 9, 2026.</p>
 </section>
 <h2 id="what-they-found">What OpenAI and Anthropic say they found</h2>
 <figure class="post-chart post-figure" style="margin:0"><img src="/assets/blog/did-ai-break-encryption/figure-0080b9ab.webp" width="1200" height="675" alt="What the joint statement says is and is not affected: some current encryption is weaker, post-quantum standards are not affected, and there is no immediate threat to the public" loading="lazy" decoding="async"></figure>
@@ -1993,6 +1995,10 @@
 <li>Steps to limit how far commercial AI users can look for flaws in encryption.</li>
 </ul>
 <p>Google, OpenAI and Anthropic have already paused this work at the NSA's request, the sources told Reuters. Reuters could not determine whether the limits would become formal rules. The NSA and the three companies did not immediately comment.</p>
+<h2 id="anthropic-limits">Anthropic now blocks Claude from this research</h2>
+<p>On December 8, Anthropic added a rule to its <a href="https://claude.com/changelog/cyber-safeguards-cryptanalysis">Usage Policy</a>. Claude may no longer be used to develop new or better methods to break widely used cryptography, or to solve the math problems its security relies on.</p>
+<p>The safeguards are live on Claude Opus 5.5, Fable 5.2 and Mythos 5.2. They apply to all customers, including those in its Cyber Verification Program. Anthropic expects them to affect less than 0.006% of sessions on Opus, fewer than 6 in every 100,000 (our math).</p>
+<p>Anthropic says the change is not meant to restrict adding encryption to an app or finding bugs in cryptography code, and customers should still be able to fix outdated cipher suites. It warns the safeguards may block some allowed work, such as designing new cryptography and related math research.</p>
 <h2 id="why-it-matters">Why it matters</h2>
 <p>The labs will not say which algorithms are affected, but they have said how fast they are moving. They cut their own timeline from several years to seven months or less: June 30, 2027 is 207 days after the statement.</p>
 <p>They also warn that American labs are not the only ones. Stolen files can be stored now and opened later, a risk called <a href="/blog/harvest-now-decrypt-later/">harvest now, decrypt later</a>.</p>
@@ -2008,7 +2014,7 @@
 <div class="blog-cta-banner"><h2>Get a security risk assessment</h2><p>We design, build, and run it for you, integrated with the tools you already use. Free audit in 24 hours.</p><a href="/free-audit" class="cta-btn">Get Your Free Audit <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg></a></div>
 <section class="faq-section" id="faq">
 <h2>Frequently Asked Questions</h2>
-<div class="faq-item"><button class="faq-question">Can AI break encryption?<span>+</span></button><div class="faq-answer"><div class="faq-answer-inner"><p>AI has found weaknesses in some of it. OpenAI and Anthropic said on December 5, 2026 that researchers testing unreleased models found flaws in some of the cryptography that protects the internet. They published no method and said it is not an immediate threat to the public.</p></div></div></div><div class="faq-item"><button class="faq-question">Can AI crack AES-256 encryption?<span>+</span></button><div class="faq-answer"><div class="faq-answer-inner"><p>The December 5, 2026 statement does not name AES-256 or any other algorithm, so it does not answer this either way. It says only that some of the encryption in use on the internet is affected.</p></div></div></div><div class="faq-item"><button class="faq-question">Did AI break RSA?<span>+</span></button><div class="faq-answer"><div class="faq-answer-inner"><p>The joint statement does not mention RSA. Our separate guide covers the RSA-2048 rumor from late November 2026 and what has been shown in public.</p></div></div></div><div class="faq-item"><button class="faq-question">Is post-quantum encryption safe from this?<span>+</span></button><div class="faq-answer"><div class="faq-answer-inner"><p>The labs say yes. Their December 5, 2026 statement says the findings do not affect the post-quantum standards from NIST, the US standards body, because those rely on different math.</p></div></div></div><div class="faq-item"><button class="faq-question">Is the NSA banning AI encryption research?<span>+</span></button><div class="faq-answer"><div class="faq-answer-inner"><p>No ban has been announced. Reuters reported on December 6, 2026, citing two unnamed people, that three AI companies paused the work at the NSA's request and that it is weighing limits such as security clearances. Reuters could not determine whether they would become formal requirements.</p></div></div></div><div class="faq-item"><button class="faq-question">Should I change my passwords because of this?<span>+</span></button><div class="faq-answer"><div class="faq-answer-inner"><p>Nothing in the December 2 or December 5, 2026 statements tells the public to change passwords. We suggest keeping software updated and asking key vendors for their post-quantum date.</p></div></div></div>
+<div class="faq-item"><button class="faq-question">Can AI break encryption?<span>+</span></button><div class="faq-answer"><div class="faq-answer-inner"><p>AI has found weaknesses in some of it. OpenAI and Anthropic said on December 5, 2026 that researchers testing unreleased models found flaws in some of the cryptography that protects the internet. They published no method and said it is not an immediate threat to the public.</p></div></div></div><div class="faq-item"><button class="faq-question">Can AI crack AES-256 encryption?<span>+</span></button><div class="faq-answer"><div class="faq-answer-inner"><p>The December 5, 2026 statement does not name AES-256 or any other algorithm, so it does not answer this either way. It says only that some of the encryption in use on the internet is affected.</p></div></div></div><div class="faq-item"><button class="faq-question">Did AI break RSA?<span>+</span></button><div class="faq-answer"><div class="faq-answer-inner"><p>The joint statement does not mention RSA. Our separate guide covers the RSA-2048 rumor from late November 2026 and what has been shown in public.</p></div></div></div><div class="faq-item"><button class="faq-question">Is post-quantum encryption safe from this?<span>+</span></button><div class="faq-answer"><div class="faq-answer-inner"><p>The labs say yes. Their December 5, 2026 statement says the findings do not affect the post-quantum standards from NIST, the US standards body, because those rely on different math.</p></div></div></div><div class="faq-item"><button class="faq-question">Is the NSA banning AI encryption research?<span>+</span></button><div class="faq-answer"><div class="faq-answer-inner"><p>No ban has been announced. Reuters reported on December 6, 2026, citing two unnamed people, that three AI companies paused the work at the NSA's request and that it is weighing limits such as security clearances. Reuters could not determine whether they would become formal requirements.</p></div></div></div><div class="faq-item"><button class="faq-question">Does Anthropic ban using Claude for encryption research?<span>+</span></button><div class="faq-answer"><div class="faq-answer-inner"><p>Partly. Since December 8, 2026, its Usage Policy bars using Claude to develop new or improved methods to break widely used cryptography, or to solve the math it relies on. Anthropic says adding encryption to apps and fixing bugs in cryptography code are not the target, though its safeguards may block some allowed work.</p></div></div></div>
 </section>
 </article>
 
@@ -2022,6 +2028,7 @@ Contents
 <li><a href="#key-numbers">Key numbers</a></li>
 <li><a href="#what-they-found">What OpenAI and Anthropic say they found</a></li>
 <li><a href="#nsa-limits">Why the NSA may limit AI encryption research</a></li>
+<li><a href="#anthropic-limits">Anthropic now blocks Claude from this research</a></li>
 <li><a href="#why-it-matters">Why it matters</a></li>
 <li><a href="#what-to-do">What this means for your business</a></li>
 <li><a href="#faq">Frequently Asked Questions</a></li>
