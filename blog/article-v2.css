@@ -416,3 +416,21 @@
     display: none;
   }
 }
+
+/* Open FAQs on articles dated 11 Dec 2026 or later (data-faq="open" on <html>, set by ops/article_v2.py).
+   A SearchPilot test found 12% more organic sessions when text is fully visible instead of in an
+   accordion. Articles without the marker keep the accordion; nothing about them changes. */
+[data-article-design="v2"][data-faq="open"] .faq-item .faq-answer {
+  max-height: none;
+  overflow: visible;
+}
+[data-article-design="v2"][data-faq="open"] .faq-question {
+  cursor: default;
+}
+[data-article-design="v2"][data-faq="open"] .faq-item:hover {
+  background: transparent;
+}
+[data-article-design="v2"][data-faq="open"] .faq-question > span:last-child,
+[data-article-design="v2"][data-faq="open"] .faq-question svg {
+  display: none;
+}

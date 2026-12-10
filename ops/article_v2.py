@@ -13,7 +13,9 @@ What v2 adds to a new article page (style in /blog/article-v2.css):
   - "In this article" as the contents label;
   - tables with 3 or more columns turn into one card per row on phones (data-label on cells);
   - a thin reading progress bar;
-  - the imisofts AI newsletter box (ops/inject_newsletter.py).
+  - the imisofts AI newsletter box (ops/inject_newsletter.py);
+  - from 11 Dec 2026, every FAQ answer shown open (data-faq="open" on <html>, specs dated
+    FAQ_OPEN_FROM or later only).
 The article text, headings, links, title, description, canonical and structured data are
 not changed.
 
@@ -28,6 +30,8 @@ import glob, html as _h, json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASELINE = os.path.join(ROOT, 'ops', 'article_v2_baseline.txt')
 MARK = 'data-article-design="v2"'
+FAQ_OPEN = 'data-faq="open"'
+FAQ_OPEN_FROM = '2026-12-11'   # specs dated on or after this day show every FAQ answer open
 CSS_LINK = '<link rel="stylesheet" href="/blog/article-v2.css">'
 PROGRESS = '<div class="v2-progress" aria-hidden="true"></div>'
 SCRIPT = ('<script id="v2-js">(function(){var b=document.querySelector(".v2-progress"),'
@@ -95,6 +99,11 @@ def apply(s, meta=None):
         return s
     if MARK not in s:
         s = re.sub(r'<html\b([^>]*)>', lambda m: '<html%s %s>' % (m.group(1), MARK), s, count=1)
+    # open FAQs on articles dated FAQ_OPEN_FROM or later (10 Dec 2026, Zeeshan's yes to the Edward Sturm
+    # rules): a SearchPilot test found 12% more organic sessions when text is fully visible instead of in an
+    # accordion. Older articles never get the marker, so their pages do not change.
+    if str(meta.get('date', ''))[:10] >= FAQ_OPEN_FROM and FAQ_OPEN not in s:
+        s = re.sub(r'<html\b([^>]*)>', lambda m: '<html%s %s>' % (m.group(1), FAQ_OPEN), s, count=1)
     if CSS_LINK not in s:
         if '<link rel="stylesheet" href="/blog/blog.css">' in s:
             s = s.replace('<link rel="stylesheet" href="/blog/blog.css">',
