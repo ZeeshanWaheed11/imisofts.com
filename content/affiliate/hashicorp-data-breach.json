@@ -1,0 +1,205 @@
+{
+ "slug": "hashicorp-data-breach",
+ "title": "HashiCorp Data Breach: HCP Terraform Suspended After Hack",
+ "desc": "HashiCorp said on December 9, 2026 it found unauthorized access in HCP Terraform and suspended it. Self-managed Terraform and Vault are not affected, it says.",
+ "date": "2026-12-10",
+ "keywords": "hashicorp data breach, hashicorp security breach, hcp terraform breach, terraform cloud breach, hcp terraform status, terraform cloud outage, is hcp terraform down, hashicorp vault breach",
+ "category": "Guides",
+ "affiliate_url": "",
+ "beat": "security",
+ "question": "Was HashiCorp breached, and is HCP Terraform down?",
+ "qtype": "change",
+ "cta": "Get a security risk assessment",
+ "offer_box": {
+  "href": "/cybersecurity-services"
+ },
+ "key_points": [
+  "HashiCorp said on December 9, 2026 that it found unauthorized access in HCP Terraform and suspended the service to contain it.",
+  "Self-managed Vault, Terraform, Packer, Boundary, Consul and Nomad are not affected, HashiCorp says, and it found no evidence of compromised releases.",
+  "HashiCorp has not said when attackers got in, whether customer data was accessed or how many customers are affected.",
+  "HashiCorp advises reviewing logs, pinning providers with lock files and pausing automatic Terraform upgrades for now."
+ ],
+ "image": {
+  "style": "v2",
+  "cluster": "Security news",
+  "alt": "HashiCorp breach at a glance: unauthorized access in HCP Terraform, service suspended December 9, self-managed products not affected, customer impact not disclosed",
+  "explain": {
+   "layout": "rules",
+   "palette": "ember",
+   "kicker": "Bulletin HCSEC-2026-64",
+   "headline": "The HashiCorp breach at a glance",
+   "subject_icon": "shield",
+   "subject": "HCP Terraform",
+   "items": [
+    {
+     "mark": "warn",
+     "label": "Unauthorized access found",
+     "note": "In HCP Terraform, disclosed December 9"
+    },
+    {
+     "mark": "warn",
+     "label": "Service suspended",
+     "note": "No restart date published"
+    },
+    {
+     "mark": "yes",
+     "label": "Self-managed not affected",
+     "note": "Vault, Terraform and others, per HashiCorp"
+    },
+    {
+     "mark": "warn",
+     "label": "Customer impact unknown",
+     "note": "Not disclosed yet"
+    }
+   ],
+   "footnote": "Source: HashiCorp security bulletin and status page, December 9 to 10, 2026."
+  },
+  "cover": {
+   "headline": "HashiCorp data breach",
+   "number": "Suspended",
+   "kicker": "What we know"
+  },
+  "figures": [
+   {
+    "under": "what-happened",
+    "alt": "Timeline: malicious activity found in HashiCorp CI systems December 5, bulletin December 7, signing key cleared December 8, HCP Terraform access found and service suspended December 9",
+    "explain": {
+     "layout": "timeline",
+     "palette": "tide",
+     "kicker": "December 5 to 9",
+     "headline": "What HashiCorp disclosed",
+     "items": [
+      {
+       "icon": "warning",
+       "date": "Dec 5",
+       "label": "CI activity found"
+      },
+      {
+       "icon": "document",
+       "date": "Dec 7",
+       "label": "Bulletin published"
+      },
+      {
+       "icon": "key",
+       "date": "Dec 8",
+       "label": "No key compromise found"
+      },
+      {
+       "icon": "lock",
+       "date": "Dec 9",
+       "label": "HCP Terraform suspended",
+       "hot": true
+      }
+     ],
+     "footnote": "Source: HashiCorp bulletin HCSEC-2026-64."
+    }
+   },
+   {
+    "under": "what-this-means-for-your-business",
+    "alt": "Four steps HashiCorp recommends: review logs, pin providers with lock files, use official channels, pause automatic upgrades",
+    "explain": {
+     "layout": "cards",
+     "palette": "sage",
+     "numbered": true,
+     "kicker": "HashiCorp's advice",
+     "headline": "Four steps for Terraform users",
+     "items": [
+      {
+       "icon": "document",
+       "label": "Review activity logs",
+       "note": "Check the listed indicators",
+       "hot": true
+      },
+      {
+       "icon": "lock",
+       "label": "Pin providers",
+       "note": "Use dependency lock files"
+      },
+      {
+       "icon": "globe",
+       "label": "Official channels only",
+       "note": "Such as the Terraform Registry"
+      },
+      {
+       "icon": "warning",
+       "label": "Pause auto upgrades",
+       "note": "Terraform and providers"
+      }
+     ],
+     "footnote": "Source: HashiCorp bulletin HCSEC-2026-64, December 7 and 8, 2026."
+    }
+   }
+  ]
+ },
+ "key_numbers": {
+  "title": "Key numbers",
+  "rows": [
+   {
+    "label": "CI activity found",
+    "value": "December 5, 2026",
+    "note": "Per HashiCorp"
+   },
+   {
+    "label": "Bulletin published",
+    "value": "December 7, 2026",
+    "note": "HCSEC-2026-64"
+   },
+   {
+    "label": "HCP Terraform suspended",
+    "value": "December 9, 2026",
+    "note": "16:13 UTC update"
+   },
+   {
+    "label": "Incident open",
+    "value": "14 hours",
+    "note": "Status page, about 06:20 UTC December 10"
+   },
+   {
+    "label": "Indicators of compromise",
+    "value": "5",
+    "note": "3 IP addresses, 2 domains"
+   },
+   {
+    "label": "Customers affected",
+    "value": "not disclosed",
+    "note": "As of December 10, 2026"
+   }
+  ],
+  "source": "Sources: HashiCorp security bulletin HCSEC-2026-64 and status page, read December 10, 2026."
+ },
+ "faqs": [
+  [
+   "Was HashiCorp hacked?",
+   "Yes. HashiCorp said on December 9, 2026 that it found unauthorized access in its HCP Terraform environment, having said on December 7 that it found malicious activity in its build (CI) systems on December 5. It has not said whether the two are linked."
+  ],
+  [
+   "Is HCP Terraform down?",
+   "Yes, at the time of writing. HashiCorp suspended HCP Terraform on December 9 to contain the breach. Its status page showed the incident ongoing for 14 hours at about 06:20 UTC on December 10, with no restart date."
+  ],
+  [
+   "Is HashiCorp Vault affected by the breach?",
+   "HashiCorp says self-managed Vault is not affected, and that it verified Vault Enterprise and Community release binaries with no integrity issues found. HCP Waypoint is also listed on the status page incident."
+  ],
+  [
+   "Was customer data stolen in the HashiCorp breach?",
+   "Not published. HashiCorp has not said whether customer data was accessed. It says it will notify any client if it finds an impact on that client or its data."
+  ],
+  [
+   "Are Terraform providers safe to use?",
+   "HashiCorp says its own providers, including those for AWS, Azure and Google Cloud, were verified for release integrity. Community and partner providers were outside that check. It advises pinning versions with lock files."
+  ],
+  [
+   "What should Terraform users do now?",
+   "HashiCorp recommends four steps: review logs for its 5 published indicators, pin providers with lock files, use official channels and pause automatic upgrades. We also suggest rotating secrets stored in HCP Terraform."
+  ]
+ ],
+ "body": "<p><strong>Short answer.</strong> Yes. On <strong>December 9, 2026</strong> HashiCorp said it found <a href=\"https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844\">unauthorized access inside HCP Terraform</a>, the hosted version of Terraform once called Terraform Cloud, and suspended the service to contain it. Self-managed Terraform and Vault are not affected, the company says.</p>\n<p>HashiCorp has not said when the attackers got in, whether customer data was touched or how many customers are affected. It says it will notify any client if it finds an impact on that client or its data.</p>\n<h2 id=\"what-happened\">What happened, day by day</h2>\n<p>The news came as an update to a bulletin about HashiCorp's build systems. The company says it spotted malicious activity in its continuous integration (CI) systems on December 5 and published bulletin HCSEC-2026-64 on December 7. It has not said whether the two events are linked.</p>\n<table><thead><tr><th>Date (UTC)</th><th>What HashiCorp said</th></tr></thead><tbody>\n<tr><td>December 5</td><td>Malicious activity found in its CI systems</td></tr>\n<tr><td>December 7, 18:51</td><td>Bulletin published; limits on new software releases</td></tr>\n<tr><td>December 8, 21:49</td><td>No evidence the signing key was compromised; no unauthorized release signing found from December 4 to 8; wider investigation ongoing</td></tr>\n<tr><td>December 9, 16:13</td><td>Unauthorized access in HCP Terraform; service suspended</td></tr>\n</tbody></table>\n<p>BleepingComputer <a href=\"https://www.bleepingcomputer.com/news/security/hashicorp-confirms-terraform-cloud-breach-suspends-services/\">reported</a> that attackers had earlier taken over two HashiCorp GitHub bot accounts and run credential stealing code across 12 repositories. That detail comes from its reporting, not from HashiCorp's bulletin.</p>\n<h2 id=\"is-hcp-terraform-down\">Is HCP Terraform down right now?</h2>\n<p>Yes, at the time of writing. When we read the <a href=\"https://status.hashicorp.com/\">HashiCorp status page</a> at about 06:20 UTC on December 10, it showed an incident marked \"Ongoing for 14 hours\" affecting HCP Terraform and HCP Waypoint. HashiCorp has published no restart date.</p>\n<p>What is not affected, per the bulletin: Vault, Terraform, Packer, Boundary, Consul and Nomad when you run them yourself. HashiCorp also says it checked its own Terraform providers for AWS, Azure and Google Cloud and found no tampering. Community and partner providers were outside that check.</p>\n<h2 id=\"why-it-matters\">Why it matters</h2>\n<p>In our view, this is a supply chain risk. HCP Terraform runs the infrastructure code for its users, and an attacker who reaches that layer could, in principle, reach the cloud accounts behind it. HashiCorp has not said that happened.</p>\n<p>In our view, it also shows a pattern we covered in the <a href=\"/blog/ai-model-vendor-risk-cursor-openai/\">vendor risk</a> of AI coding tools and the <a href=\"/blog/teamviewer-vulnerability/\">TeamViewer flaw</a>: one supplier's incident becomes every customer's problem, often before the facts are known.</p>\n<h2 id=\"what-this-means-for-your-business\">What this means for your business</h2>\n<p>HashiCorp recommends four steps: review activity logs against the indicators of compromise in its bulletin, pin providers with dependency lock files, get providers only from official channels such as the Terraform Registry, and pause automatic upgrades of Terraform and providers. We suggest three more.</p>\n<ol>\n<li><strong>Rotate secrets stored in HCP Terraform.</strong> We think cloud keys, API tokens and workspace variables are likely targets.</li>\n<li><strong>Check your cloud audit logs</strong> for new users, keys or roles created since December 5.</li>\n<li><strong>Plan for the outage.</strong> If deployments run through HCP Terraform, decide who can change infrastructure while it is down.</li>\n</ol>\n<p>A worked check, hypothetical: a small agency with 12 client workspaces in HCP Terraform, each holding one cloud key and one API token, has 24 secrets to rotate. Writing that list first makes the work finite and lets you tell each client what changed.</p>\n<p>For related steps, see our <a href=\"/blog/microsoft-365-google-workspace-security-checklist/\">Microsoft 365 and Google Workspace security checklist</a>, the <a href=\"/blog/exchange-zero-day-patch/\">Exchange zero-day</a> from this week <a href=\"/blog/gdpr-breach-notification/\">GDPR breach notification rules</a> if client data may be involved, and the <a href=\"/blog/crowdstrike-zscaler-deal/\">CrowdStrike and Zscaler deal</a> for where security vendors are heading.</p>\n<p>Our <a href=\"/blog/ai-pentesting-explained/\">AI pentesting explainer</a> covers testing after an incident. If you want help reviewing access and secrets after a vendor breach, our <a href=\"/cybersecurity-services\">cybersecurity services</a> team runs vulnerability assessments and access reviews.</p>",
+ "word_count": 610,
+ "read_time": 3,
+ "lead": {
+  "alt": "Server racks with network cables lit green in a dark data center",
+  "caption": "HashiCorp suspended its hosted HCP Terraform service after finding unauthorized access.",
+  "credit": "Photo: Tyler on Unsplash",
+  "fit": "cover"
+ }
+}
