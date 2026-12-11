@@ -1,0 +1,239 @@
+{
+ "date": "2026-12-11",
+ "category": "Guides",
+ "affiliate_url": "",
+ "desk": "data-tools",
+ "slug": "walmart-api",
+ "title": "Walmart API: Seller Access and 5,000 Order Reads a Minute",
+ "desc": "The Walmart API allows approved sellers up to 5,000 order reads a minute, and we found no API fee. See who gets access, rate limits, costs and scraping rules.",
+ "keywords": "walmart api, walmart marketplace api, walmart api rate limits, walmart api access, walmart api cost, walmart seller api, walmart developer api, walmart api key",
+ "question": "Who can use the Walmart API, what does it cost, and what are its rate limits?",
+ "qtype": "limit",
+ "cta": "Want Walmart orders, inventory and prices flowing into your reports automatically?",
+ "offer_box": {
+  "href": "/ai-automation"
+ },
+ "key_points": [
+  "The Walmart Marketplace API is open to approved sellers and solution providers, and Walmart lists no setup or monthly fee for Marketplace.",
+  "Limits are set per seller and per API: 5,000 order reads a minute, 200 item searches a minute and 100 single price updates an hour.",
+  "Going over a limit returns a 429 error, and response headers show tokens left and the next refill time.",
+  "The walmart.com Terms of Use, updated 26 October 2026, bar robots and scrapers unless the agent is authorized."
+ ],
+ "image": {
+  "style": "v2",
+  "cluster": "Scraping tools",
+  "alt": "Walmart API rate limits: order reads 5,000 a minute, item search 200 a minute, single price update 100 an hour",
+  "explain": {
+   "layout": "compare",
+   "palette": "tide",
+   "kicker": "Walmart API limits",
+   "headline": "Default limits by API",
+   "items": [
+    {
+     "icon": "chart",
+     "label": "Order reads",
+     "value": "5,000",
+     "unit": "a minute",
+     "num": 5000,
+     "hot": true
+    },
+    {
+     "icon": "document",
+     "label": "An item",
+     "value": "900",
+     "unit": "a minute",
+     "num": 900
+    },
+    {
+     "icon": "chart",
+     "label": "Item search",
+     "value": "200",
+     "unit": "a minute",
+     "num": 200
+    },
+    {
+     "icon": "coin",
+     "label": "Single price update",
+     "value": "100",
+     "unit": "an hour",
+     "num": 100
+    }
+   ],
+   "footnote": "Defaults per seller. Source: Walmart developer portal, checked 11 Dec 2026."
+  },
+  "cover": {
+   "headline": "Walmart API: access, cost, limits",
+   "number": "5,000",
+   "kicker": "Scraping tools"
+  },
+  "figures": [
+   {
+    "under": "access",
+    "alt": "Walmart API access routes: direct integration for approved sellers, solution provider apps, sandbox for testing",
+    "explain": {
+     "layout": "rules",
+     "palette": "sage",
+     "kicker": "Walmart API access",
+     "headline": "Who gets keys",
+     "subject_icon": "document",
+     "subject": "Walmart Marketplace",
+     "items": [
+      {
+       "mark": "yes",
+       "label": "Approved sellers",
+       "note": "Client ID and Secret from Seller Center"
+      },
+      {
+       "mark": "yes",
+       "label": "Approved solution providers",
+       "note": "Apply with Walmart's form"
+      },
+      {
+       "mark": "yes",
+       "label": "Sandbox testing",
+       "note": "Test data only"
+      },
+      {
+       "mark": "no",
+       "label": "Public catalog feed",
+       "note": "Not part of the Marketplace APIs"
+      }
+     ]
+    }
+   },
+   {
+    "under": "example",
+    "alt": "Walmart API hypothetical: 2,000 single price updates take 20 hours at 100 an hour",
+    "explain": {
+     "layout": "compare",
+     "palette": "ember",
+     "kicker": "Hypothetical",
+     "headline": "Repricing 2,000 items",
+     "items": [
+      {
+       "icon": "coin",
+       "label": "Price updates an hour",
+       "value": "100",
+       "unit": "single item",
+       "num": 100
+      },
+      {
+       "icon": "chart",
+       "label": "Hours for 2,000",
+       "value": "20",
+       "unit": "hours",
+       "num": 20,
+       "hot": true
+      },
+      {
+       "icon": "chart",
+       "label": "Most a day",
+       "value": "2,400",
+       "unit": "updates",
+       "num": 2400
+      }
+     ],
+     "footnote": "Our arithmetic from Walmart's default limit. Use feeds for bulk."
+    }
+   },
+   {
+    "under": "scraping",
+    "alt": "Walmart API terms: use the API for your store, scraping walmart.com barred, no resale of Walmart Data",
+    "explain": {
+     "layout": "rules",
+     "palette": "tide",
+     "kicker": "Walmart terms",
+     "headline": "What the terms say",
+     "subject_icon": "document",
+     "subject": "Terms of Use",
+     "items": [
+      {
+       "mark": "yes",
+       "label": "API for your own store",
+       "note": "Approved sellers and providers"
+      },
+      {
+       "mark": "no",
+       "label": "Scrapers and robots on walmart.com",
+       "note": "Unless the agent is authorized"
+      },
+      {
+       "mark": "no",
+       "label": "Reselling Walmart Data",
+       "note": "Barred by the developer terms"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "key_numbers": {
+  "title": "Key numbers",
+  "rows": [
+   {
+    "label": "Order reads",
+    "value": "5,000 a minute"
+   },
+   {
+    "label": "Order actions",
+    "value": "60 a minute each"
+   },
+   {
+    "label": "An item",
+    "value": "900 a minute",
+    "note": "60 with query parameters"
+   },
+   {
+    "label": "Item search",
+    "value": "200 a minute",
+    "note": "1,000 a day in SPEC format"
+   },
+   {
+    "label": "Single price update",
+    "value": "100 an hour"
+   },
+   {
+    "label": "Sandbox feeds",
+    "value": "30 an hour"
+   },
+   {
+    "label": "Marketplace setup or monthly fee",
+    "value": "$0"
+   },
+   {
+    "label": "Over the limit",
+    "value": "429 error"
+   }
+  ],
+  "source": "Checked on 11 December 2026 on Walmart's developer portal (rate limiting, getting started, sandbox limits) and the Walmart Marketplace pricing page."
+ },
+ "faqs": [
+  [
+   "Is the Walmart API free?",
+   "We found no API fee. Walmart Marketplace lists zero setup and monthly fees and charges referral fees only when you sell, for example 8% in Consumer Electronics and 15% for Books."
+  ],
+  [
+   "How do I get a Walmart API key?",
+   "Approved sellers open Seller Center, go to API Integration, then API Key Management, and copy the Client ID and Client Secret. App builders apply to become a Walmart solution provider."
+  ],
+  [
+   "What are the Walmart API rate limits?",
+   "They vary by API and are set per seller. Order reads allow 5,000 a minute, an item 900 a minute, item search 200 a minute and a single price update 100 an hour."
+  ],
+  [
+   "What happens if I exceed the Walmart API rate limit?",
+   "Walmart throttles you with a 429 Too Many Requests error. The x-current-token-count and X-Next-Replenishment-Time headers show tokens left and when more arrive."
+  ],
+  [
+   "Can I use the Walmart API without being a seller?",
+   "Not on the Marketplace APIs we read. Access is for approved sellers, approved solution providers and their apps, with a sandbox for testing."
+  ],
+  [
+   "Is it legal to scrape Walmart?",
+   "Walmart's Terms of Use, updated 26 October 2026, bar robots and scrapers unless the agent is authorized. Use the API for your own store data. This is general information, not legal advice."
+  ]
+ ],
+ "body": "<p><strong>Short answer, checked on 11 December 2026.</strong> The Walmart API, meaning the Walmart Marketplace APIs, is open to approved Walmart sellers and approved solution providers, with limits set per API: 5,000 order reads a minute but only 100 single price updates an hour, per <a href=\"https://developer.walmart.com/us-marketplace/docs/rate-limiting\" target=\"_blank\" rel=\"noopener\">Walmart's rate limiting page</a>. Walmart lists no setup or monthly fee for Marketplace.</p>\n<p>This guide covers the Marketplace APIs only; we could not check Walmart's affiliate product API (Walmart.io), whose pages returned errors when we tried. You get keys through Seller Center once you sell on Walmart, or you apply as a solution provider to build for sellers.</p>\n\n<h2 id=\"what\">What Walmart's API program covers</h2>\n<p>Walmart runs several API programs on developer.walmart.com: Marketplace partners, 1P suppliers, transportation carriers, Walmart advertising partners and Sam's Club advertising partners. Most people searching for Walmart data access want the Marketplace APIs.</p>\n<p><a href=\"https://developer.walmart.com/us-marketplace/docs/faq-getting-started\" target=\"_blank\" rel=\"noopener\">Walmart's getting started FAQ</a> says approved Marketplace partners, sellers and developers can use them to work with items, inventory, orders, pricing, returns, reports, Walmart Fulfillment Services (WFS) and more.</p>\n<p>So the API is a tool for running a Walmart store, not a feed of Walmart's whole catalog. Item search is part of it, with its own limits.</p>\n\n<h2 id=\"access\">Who can get access</h2>\n<p>Walmart's FAQ names two routes. Both start with an approval by Walmart.</p>\n<table>\n<thead><tr><th>Route</th><th>Who it is for</th><th>How you get keys</th></tr></thead>\n<tbody>\n<tr><td>Direct integration</td><td>Approved Marketplace sellers</td><td>Seller Center, API Integration, API Key Management: copy your Client ID and Client Secret</td></tr>\n<tr><td>Solution provider</td><td>Companies building apps for many sellers</td><td>Apply through Walmart's submission form; sellers then authorize your app</td></tr>\n<tr><td>Sandbox</td><td>Testing before launch</td><td>Test data only</td></tr>\n</tbody>\n</table>\n<p>To move from sandbox to production, Walmart tells you to pass the basic flows in sandbox first: items, then price and inventory, then orders, then returns. Then you swap base URLs and credentials.</p>\n<p>If you only want public prices and product pages from walmart.com, the Marketplace API is not built for that. See the scraping section below before you plan a workaround.</p>\n\n<h2 id=\"cost\">What Walmart API access costs</h2>\n<p>We found no API fee. <a href=\"https://marketplace.walmart.com/pricing/\" target=\"_blank\" rel=\"noopener\">Walmart Marketplace's pricing page</a> says sellers pay \"zero setup, monthly, or hidden fees\" and that referral fees are only taken once you make a sale. The developer terms we read do not mention a charge for API calls.</p>\n<p>What you pay is the selling cost. Referral fees vary by category, for example:</p>\n<table>\n<thead><tr><th>Category (examples)</th><th>Referral fee</th></tr></thead>\n<tbody>\n<tr><td>Consumer Electronics</td><td>8%</td></tr>\n<tr><td>Appliances, Major</td><td>8%</td></tr>\n<tr><td>Automotive and Powersports</td><td>12%</td></tr>\n<tr><td>Books</td><td>15%</td></tr>\n</tbody>\n</table>\n<p>Some categories are tiered by sale price. Apparel and Accessories, for instance, run 5%, 10% or 15% depending on whether the total sale price is $15 or less, $15 to $20, or above $20. In our view, the real cost of an integration is the build and upkeep, plus any solution provider's own fees.</p>\n\n<h2 id=\"limits\">Walmart Marketplace rate limits</h2>\n<p>Walmart enforces limits with a token bucket. Each call removes a token, and tokens refill at a fixed rate. Walmart's own example: at 20 requests an hour, one request may come back every 3 minutes. Go over and you get a 429 Too Many Requests error.</p>\n<p>Limits are set per seller. A seller's direct calls and each approved solution provider app have separate allowances, so one does not eat into the other. These are some of the defaults listed on 11 December 2026:</p>\n<table>\n<thead><tr><th>API</th><th>Default limit</th><th>Note</th></tr></thead>\n<tbody>\n<tr><td>All orders, or one order</td><td>5,000 a minute</td><td>Reading orders</td></tr>\n<tr><td>Acknowledge, ship, cancel or refund order lines</td><td>60 a minute each</td><td>Order actions</td></tr>\n<tr><td>An item</td><td>900 a minute</td><td>60 a minute with query parameters</td></tr>\n<tr><td>All items</td><td>300 a minute</td><td>60 a minute with query parameters</td></tr>\n<tr><td>Item search</td><td>200 a minute</td><td>1,000 a day when the response format is SPEC</td></tr>\n<tr><td>Inventory (legacy) and Update Inventory</td><td>200 a minute each</td><td></td></tr>\n<tr><td>Update price, single item</td><td>100 an hour</td><td>Use feeds for bulk changes</td></tr>\n<tr><td>Promotional prices, read</td><td>1,000 a minute</td><td>Updating one is 100 an hour</td></tr>\n<tr><td>Feed statuses</td><td>5,000 a minute</td><td>Shared between two endpoints</td></tr>\n<tr><td>Feed error report</td><td>60 an hour</td><td></td></tr>\n<tr><td>Most seller performance reports</td><td>1 a minute</td><td>Listing quality score is 10 an hour</td></tr>\n</tbody>\n</table>\n<p>Each response carries two headers: x-current-token-count shows tokens left for that API, and X-Next-Replenishment-Time shows when more arrive. Feeds that are too large are refused with 413 Payload Too Large.</p>\n<p>The sandbox is tighter. Its feeds for items, prices, promotions, inventory, lag time and returns allow 30 requests an hour each, per <a href=\"https://developer.walmart.com/us-marketplace/docs/sandbox-throttling-limits\" target=\"_blank\" rel=\"noopener\">Walmart's sandbox limits page</a>, with file caps from 2 KB to 100 KB.</p>\n\n<h2 id=\"headers\">How to stay under the limits</h2>\n<p>In our view, watch the two headers and pace calls to the refill rate. In practice that means three habits:</p>\n<ul>\n<li>Queue requests per API and slow down when the token count gets low.</li>\n<li>Send bulk item, price and inventory changes as feeds, then poll the feed status, which allows 5,000 checks a minute.</li>\n<li>Back off and retry after a 429 instead of sending the same call again at once.</li>\n</ul>\n<p>Limits are defaults. Walmart posts the current figures on the portal, and they can change, so read them again before a large launch.</p>\n\n<h2 id=\"example\">A worked example</h2>\n<p>Take a hypothetical seller who wants to reprice 2,000 items once a day. At 100 single-item price updates an hour, that takes 20 hours, which may be too slow for daily repricing. The single price call caps at 2,400 updates a day.</p>\n<p>The same seller can read orders far faster: 5,000 a minute is a ceiling of 300,000 order reads an hour. In our reading, the shape of the limits pushes bulk changes into feeds and saves single calls for small fixes.</p>\n\n<h2 id=\"scraping\">Can you scrape Walmart instead?</h2>\n<p>Walmart's terms say no. The <a href=\"https://www.walmart.com/help/article/walmart-com-terms-of-use/3b75080af40340d6bbd596f116fae5a0\" target=\"_blank\" rel=\"noopener\">walmart.com Terms of Use</a>, last updated on 26 October 2026, bar any robot, spider or other automatic device used to \"scrape\" the site or mine its data, unless the agent is authorized under Walmart's own rules for agents.</p>\n<p>The <a href=\"https://developer.walmart.com/us-marketplace/docs/terms-and-conditions\" target=\"_blank\" rel=\"noopener\">developer terms</a> also bar developers from selling, reselling or sublicensing Walmart Data or the API materials, except as the agreement permits. On the portal we read, that page is marked \"to be removed\", so check the current version when you sign up.</p>\n<p>Our take: if your data need is your own store, the API is the safe route. If you want competitor prices, read our guide to <a href=\"/blog/is-web-scraping-legal/\">whether web scraping is legal</a> and talk to a lawyer before you build anything. This is general information, not legal advice.</p>\n\n<h2 id=\"alternatives\">Alternatives and related marketplace APIs</h2>\n<p>Other marketplaces run their own programs with different rules. See our guides to the <a href=\"/blog/ebay-api/\">eBay API</a>, the <a href=\"/blog/etsy-api/\">Etsy API</a> and the <a href=\"/blog/amazon-creators-api/\">Amazon Creators API</a>. For price history on Amazon, the <a href=\"/blog/keepa-api/\">Keepa API</a> is a paid option.</p>\n<p>For scraper tools across stores, our <a href=\"/blog/best-ecommerce-scrapers-2026/\">e-commerce scrapers comparison</a> lists the main platforms. More tool guides sit on our <a href=\"/newsdesk/outbound-tools/\">outbound tools desk</a>.</p>\n<p>If you want Walmart orders, inventory and prices flowing into your own reports and alerts, our <a href=\"/ai-automation\">AI automation service</a> builds custom AI agents and workflow automation.</p>\n<p><em>Sources: Walmart developer portal pages on rate limiting, getting started, sandbox limits and developer terms; walmart.com Terms of Use (last updated 26 October 2026); Walmart Marketplace pricing page; all read on 11 December 2026. Limits change; check the portal before you build.</em></p>\n<p><strong>In short.</strong> The Walmart API is for approved sellers and solution providers, with no API fee listed and no setup or monthly Marketplace fee. Limits range from 5,000 order reads a minute down to 100 single price updates an hour, so bulk work belongs in feeds. Scraping walmart.com is barred by its terms.</p>",
+ "word_count": 1246,
+ "read_time": 5
+}

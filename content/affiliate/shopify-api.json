@@ -1,0 +1,264 @@
+{
+ "date": "2026-12-11",
+ "category": "Guides",
+ "affiliate_url": "",
+ "desk": "data-tools",
+ "slug": "shopify-api",
+ "title": "Shopify API: Rate Limits of 100 to 2,000 Points a Second",
+ "desc": "The Shopify API allows 100 to 2,000 GraphQL points a second, by plan. See query costs, REST and Storefront limits, access, the fee question and data rules.",
+ "keywords": "shopify api, shopify api rate limits, shopify graphql admin api rate limit, shopify api cost, shopify admin api, shopify storefront api limits, shopify rest api rate limit, shopify api access",
+ "question": "What does the Shopify API cost, and what are its rate limits?",
+ "qtype": "limit",
+ "cta": "Want Shopify orders and inventory flowing into your CRM or reports?",
+ "offer_box": {
+  "href": "/ai-automation"
+ },
+ "key_points": [
+  "We found no separate Shopify API fee: access comes with the store's plan, and the plan sets the rate limits.",
+  "The GraphQL Admin API refills 100 points a second on Standard, 200 on Advanced, 1,000 on Plus and 2,000 on enterprise.",
+  "A single GraphQL query cannot cost more than 1,000 points, and Shopify's 90-point example runs up to 66 times a minute on Standard.",
+  "The REST Admin API is legacy since 1 October 2024, and real buyer traffic on the Storefront API has no fixed limit."
+ ],
+ "image": {
+  "style": "v2",
+  "cluster": "Scraping tools",
+  "alt": "Shopify API GraphQL Admin restore rates: Standard 100, Advanced 200, Plus 1,000, enterprise 2,000 points a second",
+  "explain": {
+   "layout": "compare",
+   "palette": "sage",
+   "kicker": "Shopify API limits",
+   "headline": "GraphQL points a second",
+   "items": [
+    {
+     "icon": "chart",
+     "label": "Standard",
+     "value": "100",
+     "unit": "points a second",
+     "note": "2,000 point bucket",
+     "num": 100,
+     "hot": true
+    },
+    {
+     "icon": "chart",
+     "label": "Advanced",
+     "value": "200",
+     "unit": "points a second",
+     "note": "4,000 point bucket",
+     "num": 200
+    },
+    {
+     "icon": "chart",
+     "label": "Shopify Plus",
+     "value": "1,000",
+     "unit": "points a second",
+     "note": "20,000 point bucket",
+     "num": 1000
+    },
+    {
+     "icon": "chart",
+     "label": "Enterprise",
+     "value": "2,000",
+     "unit": "points a second",
+     "note": "40,000 point bucket",
+     "num": 2000
+    }
+   ],
+   "footnote": "Per app and store. Source: shopify.dev, checked 11 Dec 2026."
+  },
+  "cover": {
+   "headline": "Shopify API: costs and rate limits",
+   "number": "100",
+   "kicker": "Scraping tools"
+  },
+  "figures": [
+   {
+    "under": "cost",
+    "alt": "Shopify API example query of 90 points runs up to 66, 133, 666 or 1,333 times a minute by plan",
+    "explain": {
+     "layout": "compare",
+     "palette": "tide",
+     "kicker": "90-point query",
+     "headline": "Runs a minute by plan",
+     "items": [
+      {
+       "icon": "chart",
+       "label": "Standard",
+       "value": "66",
+       "unit": "a minute",
+       "num": 66,
+       "hot": true
+      },
+      {
+       "icon": "chart",
+       "label": "Advanced",
+       "value": "133",
+       "unit": "a minute",
+       "num": 133
+      },
+      {
+       "icon": "chart",
+       "label": "Shopify Plus",
+       "value": "666",
+       "unit": "a minute",
+       "num": 666
+      },
+      {
+       "icon": "chart",
+       "label": "Enterprise",
+       "value": "1,333",
+       "unit": "a minute",
+       "num": 1333
+      }
+     ],
+     "footnote": "Standard figure from Shopify's calculator; others our arithmetic, rounded down."
+    }
+   },
+   {
+    "under": "rest",
+    "alt": "Shopify API REST Admin limits: Standard 2, Advanced 4, Plus 20, enterprise 40 requests a second",
+    "explain": {
+     "layout": "compare",
+     "palette": "ember",
+     "kicker": "REST Admin API (legacy)",
+     "headline": "Requests a second",
+     "items": [
+      {
+       "icon": "document",
+       "label": "Standard",
+       "value": "2",
+       "unit": "a second",
+       "num": 2
+      },
+      {
+       "icon": "document",
+       "label": "Advanced",
+       "value": "4",
+       "unit": "a second",
+       "num": 4
+      },
+      {
+       "icon": "document",
+       "label": "Shopify Plus",
+       "value": "20",
+       "unit": "a second",
+       "num": 20
+      },
+      {
+       "icon": "document",
+       "label": "Enterprise",
+       "value": "40",
+       "unit": "a second",
+       "num": 40,
+       "hot": true
+      }
+     ],
+     "footnote": "Legacy since 1 Oct 2024. Source: shopify.dev, checked 11 Dec 2026."
+    }
+   },
+   {
+    "under": "storefront",
+    "alt": "Shopify API Storefront limits: buyer traffic not capped, bots limited, checkout throttled, tokenless complexity 1,000",
+    "explain": {
+     "layout": "rules",
+     "palette": "sage",
+     "kicker": "Storefront API",
+     "headline": "What is limited",
+     "subject_icon": "document",
+     "subject": "Storefront API",
+     "items": [
+      {
+       "mark": "yes",
+       "label": "Real buyer traffic",
+       "note": "No fixed request limit"
+      },
+      {
+       "mark": "no",
+       "label": "Unsigned bots and crawlers",
+       "note": "Strictest limits"
+      },
+      {
+       "mark": "no",
+       "label": "Checkout creation",
+       "note": "Throttled per minute"
+      },
+      {
+       "mark": "no",
+       "label": "Tokenless queries",
+       "note": "Complexity limit of 1,000"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "key_numbers": {
+  "title": "Key numbers",
+  "rows": [
+   {
+    "label": "GraphQL, Standard",
+    "value": "100 points a second",
+    "note": "2,000 point bucket"
+   },
+   {
+    "label": "GraphQL, Advanced",
+    "value": "200 points a second"
+   },
+   {
+    "label": "GraphQL, Shopify Plus",
+    "value": "1,000 points a second"
+   },
+   {
+    "label": "GraphQL, enterprise",
+    "value": "2,000 points a second"
+   },
+   {
+    "label": "Single query cap",
+    "value": "1,000 points"
+   },
+   {
+    "label": "REST, Standard",
+    "value": "2 requests a second",
+    "note": "Legacy since 1 Oct 2024"
+   },
+   {
+    "label": "Variant throttle",
+    "value": "10,000 a day",
+    "note": "From 500,000 variants; not Plus"
+   },
+   {
+    "label": "Separate API fee",
+    "value": "None found"
+   }
+  ],
+  "source": "Checked on 11 December 2026 on shopify.dev (API limits, GraphQL Admin, REST Admin and Storefront API pages) and the Shopify Help Center."
+ },
+ "faqs": [
+  [
+   "Is the Shopify API free?",
+   "We found no separate API fee. API access comes with the store's Shopify plan, and the plan sets the limits, from 100 GraphQL points a second on Standard to 2,000 on enterprise."
+  ],
+  [
+   "What is the Shopify API rate limit?",
+   "For the GraphQL Admin API it is 100 points a second with a 2,000 point bucket on Standard, 200 on Advanced, 1,000 on Plus and 2,000 on enterprise. The legacy REST Admin API allows 2 to 40 requests a second."
+  ],
+  [
+   "How many points does a Shopify GraphQL query cost?",
+   "Scalars and enums cost 0, objects 1, mutations 10 and connections are sized by first or last. Shopify's example of 250 products with variants costs 90 points, and no single query may exceed 1,000."
+  ],
+  [
+   "Is the Shopify REST API deprecated?",
+   "Shopify calls the REST Admin API legacy as of 1 October 2024 and says all apps and integrations should be built with the GraphQL Admin API."
+  ],
+  [
+   "Does the Shopify Storefront API have rate limits?",
+   "Not for real buyers. Bots and crawlers are limited, most strictly when unsigned, checkout creation is throttled per minute, and tokenless queries have a complexity limit of 1,000."
+  ],
+  [
+   "How do I get Shopify API access?",
+   "Create a custom app for your store in the Dev Dashboard, install it and set up API access. Apps for many stores are public apps and go through Shopify's app review."
+  ]
+ ],
+ "body": "<p><strong>Short answer, checked on 11 December 2026.</strong> The Shopify API comes with your store at no separate fee, and its main limit is points, not calls: the GraphQL Admin API gives each app 100 points a second on a Standard plan and 1,000 on Shopify Plus, per <a href=\"https://shopify.dev/docs/apps/build/apis/graphql-admin/rate-limits\" target=\"_blank\" rel=\"noopener\">Shopify's GraphQL Admin API rate limits page</a>.</p>\n<p>A single query can never cost more than 1,000 points. The older REST Admin API has been legacy since 1 October 2024, and Shopify says all apps should be built on GraphQL. The Storefront API sets no fixed request-per-minute limit for real buyers.</p>\n\n<h2 id=\"apis\">Which of Shopify's APIs you need</h2>\n<p>The name covers several APIs. <a href=\"https://shopify.dev/docs/api/usage/limits\" target=\"_blank\" rel=\"noopener\">Shopify's API limits page</a> lists how each one is limited:</p>\n<table>\n<thead><tr><th>API</th><th>Typical use (our summary)</th><th>How it is limited</th></tr></thead>\n<tbody>\n<tr><td>GraphQL Admin API</td><td>Products, orders, customers, inventory in the store admin</td><td>Calculated query cost, by plan</td></tr>\n<tr><td>REST Admin API (legacy)</td><td>The same admin data, older style</td><td>Requests per second, by plan</td></tr>\n<tr><td>Storefront API</td><td>Custom storefronts, apps and headless shops</td><td>Bots, crawlers, checkout creation and tokenless query complexity</td></tr>\n<tr><td>Customer Account API</td><td>Signed-in customer data</td><td>Cost points plus 3,000 requests a minute per customer</td></tr>\n<tr><td>Partner API</td><td>Partner dashboard data</td><td>Request-based, per API client</td></tr>\n</tbody>\n</table>\n<p>For most data jobs, such as syncing orders to a CRM or pulling product data into a report, the GraphQL Admin API is the one that matters.</p>\n\n<h2 id=\"graphql\">GraphQL Admin API limits by plan</h2>\n<p>Each app and store pair gets its own bucket. Calls from one app do not affect another app on the same store. The bucket refills at a set rate per second:</p>\n<table>\n<thead><tr><th>Plan</th><th>Restore rate</th><th>Bucket size</th><th>Points a minute (our arithmetic)</th></tr></thead>\n<tbody>\n<tr><td>Standard</td><td>100 points a second</td><td>2,000 points</td><td>6,000</td></tr>\n<tr><td>Advanced</td><td>200 points a second</td><td>4,000 points</td><td>12,000</td></tr>\n<tr><td>Shopify Plus</td><td>1,000 points a second</td><td>20,000 points</td><td>60,000</td></tr>\n<tr><td>Shopify for enterprise (Commerce Components)</td><td>2,000 points a second</td><td>40,000 points</td><td>120,000</td></tr>\n</tbody>\n</table>\n<p>On every plan, an empty bucket refills in 20 seconds, since each bucket holds 20 seconds of restore. Short bursts above the restore rate still work as long as your average stays under it.</p>\n\n<h2 id=\"cost\">How query cost works</h2>\n<p>Shopify gives every field a cost. By default, a scalar or enum costs 0, an object 1, a mutation 10, and a connection is sized by its first or last argument. Shopify reserves the right to set manual costs on fields.</p>\n<p>Before a query runs, your bucket must hold its requested cost. After it runs, Shopify refunds the gap between the requested and actual cost, which is often lower because fewer records came back.</p>\n<p>Shopify's own calculator example is a query for 250 products with 20 variant titles each. It costs 90 points, and on a Standard plan it can run up to 66 times a minute. We get the same figure: 6,000 points a minute divided by 90 is about 66.7.</p>\n<p>A query above 1,000 points is rejected before it runs, whatever the plan. A query under that can still fail if fields like totals or nested connections force Shopify to process too many related records.</p>\n<p>Shopify's fix is fewer objects per page, separate queries for related records, or bulk operations for large reads.</p>\n\n<h2 id=\"example\">A worked example</h2>\n<p>Take a hypothetical store on the Standard plan that syncs new orders to a CRM every 5 minutes. Say the store has 40,000 products with 20 or fewer variants each, and each order sync is one query that pulls 50 orders with a few fields and costs about 60 points; the real cost depends on the fields chosen.</p>\n<p>That is about 12 points a minute against a budget of 6,000, or about 0.2%, leaving room for product and inventory jobs.</p>\n<p>A nightly full product export is a different story: using Shopify's 90-point query for 250 products with variants, 40,000 products take 160 pages and 14,400 points, so it runs in under three minutes on Standard if nothing else competes. For very large reads, Shopify points to bulk operations instead.</p>\n\n<h2 id=\"rest\">REST Admin API limits</h2>\n<p><a href=\"https://shopify.dev/docs/api/admin-rest/usage/rate-limits\" target=\"_blank\" rel=\"noopener\">Shopify's REST rate limits page</a> calls the REST Admin API \"a legacy API as of October 1, 2024.\" It still works and counts each request the same, however much data comes back.</p>\n<table>\n<thead><tr><th>Plan</th><th>Requests a second</th><th>Requests a minute (our arithmetic)</th></tr></thead>\n<tbody>\n<tr><td>Standard</td><td>2</td><td>120</td></tr>\n<tr><td>Advanced</td><td>4</td><td>240</td></tr>\n<tr><td>Shopify Plus</td><td>20</td><td>1,200</td></tr>\n<tr><td>Shopify for enterprise</td><td>40</td><td>2,400</td></tr>\n</tbody>\n</table>\n<p>Our view: build anything new on GraphQL. The REST limits are useful mainly for keeping an older integration alive.</p>\n\n<h2 id=\"storefront\">Storefront API limits</h2>\n<p>The <a href=\"https://shopify.dev/docs/api/storefront\" target=\"_blank\" rel=\"noopener\">Storefront API reference</a> says requests from real buyers \"aren't subject to a fixed request-per-minute limit.\" What is limited:</p>\n<ul>\n<li>Bots and crawlers, most strictly when unsigned. Signing requests with Web Bot Auth gets higher limits.</li>\n<li>Checkout creation, throttled per minute with a 200 Throttled error.</li>\n<li>Tokenless access, with a query complexity limit of 1,000.</li>\n</ul>\n<p>Requests that look malicious get a 430 Shopify Security Rejection. For anyone thinking of crawling Shopify stores, that is the line to know: unsigned bots get the tightest limits.</p>\n\n<h2 id=\"other\">Other limits to plan for</h2>\n<p>Once a store has 500,000 product variants, it can create no more than 10,000 new variants a day, on any API. Shopify Plus stores are exempt from this throttle.</p>\n<p>Shopify also says it may cut rate limits for a while to protect the platform, so your app should handle throttling gracefully. Its advice: request only the data you need, cache data you use often, spread requests out, and catch errors instead of retrying blindly.</p>\n\n<h2 id=\"access\">How to get access and what it costs</h2>\n<p>A store owner can build a custom app just for their store. <a href=\"https://help.shopify.com/en/manual/apps/about-apps\" target=\"_blank\" rel=\"noopener\">Shopify's Help Center</a> says custom apps can access the store's data directly through Shopify's APIs and are created in the Dev Dashboard, where you can test on development stores first. Shopify treats custom apps created before 1 January 2026 as legacy custom apps.</p>\n<p>Apps for many stores are public apps, listed or unlisted, and both go through Shopify's app review. We found no separate API fee on the pages we read: API access comes with the store's plan, and the limits above are what the plan changes.</p>\n<p>Shopify's <a href=\"https://www.shopify.com/legal/api-terms\" target=\"_blank\" rel=\"noopener\">API License and Terms of Use</a>, last updated on 7 October 2026, say to use the API to build and run your app and not for anything else, and that Shopify puts \"reasonable limits\" on use of merchant data. This is general information, not legal advice.</p>\n\n<h2 id=\"related\">Related guides</h2>\n<p>For dated Shopify API changes, see our report on <a href=\"/blog/shopify-2026-07-api-merchant-deadlines-news-july-8-2026/\">Shopify's July 2026 API deadlines</a>. Other marketplaces: the <a href=\"/blog/etsy-api/\">Etsy API</a> and <a href=\"/blog/ebay-api/\">eBay API</a>. For store data from outside, see our <a href=\"/blog/best-ecommerce-scrapers-2026/\">e-commerce scrapers comparison</a>, and our <a href=\"/shopify-apps\">Shopify app development</a> page if you need a custom app built.</p>\n<p>If you want Shopify orders, products and inventory flowing into your CRM or reports, our <a href=\"/ai-automation\">AI automation service</a> builds custom AI agents and workflow automation. How we check vendor pages: <a href=\"/newsdesk/how-we-report/\">how we report</a>.</p>\n<p><em>Sources: shopify.dev pages on API limits, GraphQL Admin API rate limits, REST Admin API rate limits and the Storefront API; Shopify Help Center on apps; Shopify API License and Terms of Use (last updated 7 October 2026); all read on 11 December 2026.</em></p>\n<p><strong>In short.</strong> We found no separate Shopify API fee; the GraphQL Admin API allows 100 points a second on Standard up to 2,000 on enterprise, with a 1,000-point cap per query. REST is legacy since 1 October 2024 at 2 to 40 requests a second. The Storefront API has no fixed request-per-minute limit for real buyers.</p>",
+ "word_count": 1237,
+ "read_time": 5
+}
