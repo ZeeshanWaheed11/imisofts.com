@@ -1,0 +1,205 @@
+{
+ "slug": "microsoft-iis-zero-day",
+ "title": "Microsoft IIS Zero Day CVE-2026-105519: Patch and Restart Now",
+ "desc": "The Microsoft IIS zero day CVE-2026-105519 scores 8.1 and is being exploited. Microsoft patched it Dec 10, 2026. Who is at risk and which update to install.",
+ "date": "2026-12-11",
+ "keywords": "microsoft iis zero day, cve-2026-105519, microsoft iis vulnerability, iis vulnerability 2026, microsoft iis patch, iis emergency update, nemesiis, microsoft iis update",
+ "category": "Guides",
+ "affiliate_url": "",
+ "beat": "security",
+ "question": "What is the Microsoft IIS zero day CVE-2026-105519, and which update fixes it?",
+ "qtype": "change",
+ "cta": "Get a security risk assessment",
+ "offer_box": {
+  "href": "/cybersecurity-services"
+ },
+ "key_points": [
+  "Microsoft released an emergency update on December 10, 2026 for CVE-2026-105519, a critical IIS flaw it says is being exploited.",
+  "The flaw scores 8.1 on CVSS and needs no password or user click, but only hits apps using ASP.NET Forms authentication with config-based access rules.",
+  "The update is cumulative with the latest Patch Tuesday fixes, which BleepingComputer says include NemesIIS, CVE-2026-142748, patched December 8.",
+  "Microsoft says you are not protected until the restart is complete."
+ ],
+ "image": {
+  "style": "v2",
+  "cluster": "Security news",
+  "alt": "Microsoft IIS zero day CVE-2026-105519 at a glance: critical, CVSS 8.1, exploited, needs ASP.NET Forms authentication, fixed after a restart",
+  "explain": {
+   "layout": "rules",
+   "palette": "ember",
+   "kicker": "Patched December 10, 2026",
+   "headline": "CVE-2026-105519 at a glance",
+   "subject_icon": "shield",
+   "subject": "Microsoft IIS",
+   "items": [
+    {
+     "mark": "warn",
+     "label": "Critical, CVSS 8.1",
+     "note": "Microsoft rating"
+    },
+    {
+     "mark": "warn",
+     "label": "Exploited in attacks",
+     "note": "Exploitation detected"
+    },
+    {
+     "mark": "warn",
+     "label": "No password needed",
+     "note": "Only on Forms auth apps"
+    },
+    {
+     "mark": "yes",
+     "label": "Patched after restart",
+     "note": "Install the Dec 10 update"
+    }
+   ],
+   "footnote": "Source: Microsoft Security Update Guide, December 10, 2026."
+  },
+  "cover": {
+   "headline": "Microsoft IIS zero day",
+   "number": "CVSS 8.1",
+   "kicker": "Patch and restart"
+  },
+  "figures": [
+   {
+    "under": "which-update-to-install",
+    "alt": "Timeline of the Microsoft IIS zero day: NemesIIS patched December 8, CVE-2026-105519 emergency update December 10, 2026, one restart covers both",
+    "explain": {
+     "layout": "timeline",
+     "palette": "tide",
+     "kicker": "Two IIS flaws in three days",
+     "headline": "From Patch Tuesday to the emergency fix",
+     "items": [
+      {
+       "icon": "calendar",
+       "date": "Dec 8",
+       "label": "NemesIIS patched"
+      },
+      {
+       "icon": "warning",
+       "date": "Dec 10",
+       "label": "Zero day disclosed"
+      },
+      {
+       "icon": "shield",
+       "date": "Dec 10",
+       "label": "Emergency update",
+       "hot": true
+      },
+      {
+       "icon": "lock",
+       "date": "Now",
+       "label": "Install and restart"
+      }
+     ],
+     "footnote": "Dates per Microsoft and BleepingComputer."
+    }
+   },
+   {
+    "under": "what-this-means-for-your-business",
+    "alt": "Four steps after the Microsoft IIS zero day: list IIS servers, install and restart, ask about Forms authentication, check logs and rotate machine keys",
+    "explain": {
+     "layout": "cards",
+     "palette": "sage",
+     "numbered": true,
+     "kicker": "For small firms",
+     "headline": "Four moves today",
+     "items": [
+      {
+       "icon": "database",
+       "label": "List IIS servers",
+       "note": "Internet facing first",
+       "hot": true
+      },
+      {
+       "icon": "shield",
+       "label": "Update and restart",
+       "note": "Same day"
+      },
+      {
+       "icon": "key",
+       "label": "Ask about Forms auth",
+       "note": "Developer or vendor"
+      },
+      {
+       "icon": "document",
+       "label": "Check logs, keys",
+       "note": "If exposed"
+      }
+     ],
+     "footnote": "Our suggestions based on Microsoft guidance."
+    }
+   }
+  ]
+ },
+ "key_numbers": {
+  "title": "Key numbers",
+  "rows": [
+   {
+    "label": "CVE",
+    "value": "CVE-2026-105519",
+    "note": "Microsoft IIS remote code execution"
+   },
+   {
+    "label": "Severity",
+    "value": "Critical",
+    "note": "Microsoft rating"
+   },
+   {
+    "label": "CVSS score",
+    "value": "8.1",
+    "note": "Base score; temporal score 7.5"
+   },
+   {
+    "label": "Patched",
+    "value": "December 10, 2026",
+    "note": "Out of band update"
+   },
+   {
+    "label": "Related flaw",
+    "value": "CVE-2026-142748",
+    "note": "NemesIIS, patched December 8"
+   },
+   {
+    "label": "Attackers named",
+    "value": "not published",
+    "note": "As of December 11, 2026"
+   }
+  ],
+  "source": "Sources: Microsoft Security Update Guide, December 10, 2026; BleepingComputer, December 10, 2026."
+ },
+ "faqs": [
+  [
+   "What is CVE-2026-105519?",
+   "It is a critical Microsoft IIS flaw caused by improper resolution of path equivalence. Microsoft gave it a CVSS score of 8.1 and says it is being exploited."
+  ],
+  [
+   "Is there a patch for the IIS zero day?",
+   "Yes. Microsoft released out of band updates on December 10, 2026, such as KB5143580 for Windows Server 2025 and KB5143584 for Windows Server 2022. You must restart to be protected."
+  ],
+  [
+   "Which IIS servers are vulnerable?",
+   "Microsoft says an attack needs an app that uses ASP.NET Forms authentication and configuration-based access restrictions on a protected endpoint. Not every deployment has those settings."
+  ],
+  [
+   "Is CVE-2026-105519 the same as NemesIIS?",
+   "No. NemesIIS is CVE-2026-142748, patched on December 8. Microsoft told BleepingComputer it found the new flaw while investigating NemesIIS, and the outlet reports the new update includes both fixes."
+  ],
+  [
+   "Who is exploiting the IIS vulnerability?",
+   "Microsoft has not said who is behind the attacks or when it first detected exploitation."
+  ],
+  [
+   "Do I need to do anything after patching IIS?",
+   "Restart the server. If it runs classic ASP.NET on .NET Framework and was exposed, Microsoft advises checking for stolen machine keys, BleepingComputer reported."
+  ]
+ ],
+ "body": "<p><strong>Short answer.</strong> The Microsoft IIS zero day, CVE-2026-105519, is a critical flaw with a CVSS score of 8.1 that attackers are already exploiting, and Microsoft shipped <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519\">an emergency update on December 10, 2026</a>. Install it and restart: Microsoft says you are not protected until the restart is complete.</p>\n<p>IIS is the web server built into Windows and Windows Server. The flaw sits in how IIS resolves equivalent paths, and Microsoft lists it as publicly disclosed and exploited.</p>\n<h2 id=\"who-is-at-risk\">Who is at risk from CVE-2026-105519</h2>\n<p>Not every IIS server can be hit. Microsoft says an attack works only when an application uses ASP.NET Forms authentication and configuration-based access restrictions on a protected endpoint.</p>\n<p>Where that is true, an attacker needs no password and no click from a user. Depending on how the app is set up, one crafted network request could bypass access rules, expose data, open protected features, crash the app or, in the worst case, run code on the server.</p>\n<p>Microsoft rates the attack complexity as high and the severity as critical, with a temporal score of 7.5. Microsoft has not said who is behind the attacks or when it first detected exploitation, <a href=\"https://www.bleepingcomputer.com/news/security/microsoft-releases-emergency-patch-for-new-iis-zero-day-exploited-in-attacks/\">BleepingComputer reported</a>.</p>\n<h2 id=\"which-update-to-install\">Which update to install</h2>\n<p>Microsoft says the update is cumulative and also brings the latest Patch Tuesday fixes with one restart. BleepingComputer reports that this includes the fix for NemesIIS, CVE-2026-142748, patched two days earlier on December 8.</p>\n<table><thead><tr><th>System</th><th>Update (KB)</th></tr></thead><tbody>\n<tr><td>Windows Server 2025</td><td>KB5143580 (hotpatch KB5143588)</td></tr>\n<tr><td>Windows Server 2022</td><td>KB5143584</td></tr>\n<tr><td>Windows Server 2019</td><td>KB5143582</td></tr>\n<tr><td>Windows Server 2016</td><td>KB5143581</td></tr>\n<tr><td>Windows 11 25H2 and 26H2</td><td>KB5143579 (hotpatch KB5143587)</td></tr>\n<tr><td>Windows 11 26H1</td><td>KB5143578</td></tr>\n<tr><td>Windows 10 1607</td><td>KB5143581</td></tr>\n<tr><td>Windows 10 1809</td><td>KB5143582</td></tr>\n</tbody></table>\n<p>The Windows 10 rows come from BleepingComputer, which also lists KB5143583 for versions 21H2 and 22H2. Check the full list on the <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519\">Microsoft advisory</a> before you patch.</p>\n<h2 id=\"why-it-matters\">Why it matters</h2>\n<p>This is the second critical IIS flaw in three days. Microsoft told BleepingComputer it found the new bug while investigating NemesIIS.</p>\n<p>Microsoft also asks admins of IIS servers running classic ASP.NET on .NET Framework to look for stolen ASP.NET machine keys, the outlet reported. Rotating keys alone does not clean up a breach, the outlet said.</p>\n<p>We saw the same pattern with the <a href=\"/blog/exchange-zero-day-patch/\">Exchange zero day</a>, the <a href=\"/blog/ivanti-itsm-vulnerability/\">Ivanti ITSM flaw</a> and the <a href=\"/blog/teamviewer-vulnerability/\">TeamViewer vulnerability</a>: the patch closes the door, but you still have to check who came in.</p>\n<h2 id=\"what-this-means-for-your-business\">What this means for your business</h2>\n<p>Some firms run a customer portal, an intranet or an old line of business app on Windows Server without knowing IIS is serving it. We suggest these steps:</p>\n<ul>\n<li>List every Windows server and PC that runs IIS, starting with those reachable from the internet.</li>\n<li>Install the December 10 update and restart each one the same day.</li>\n<li>Ask your developer or vendor whether the app uses ASP.NET Forms authentication.</li>\n<li>If it does and the server was exposed, check logs and rotate machine keys, then investigate further.</li>\n</ul>\n<p>A worked check, hypothetical: a firm with three internet facing IIS servers needs three updates and three restarts. If each restart takes the app offline for 10 minutes, that is 30 minutes of planned downtime, scheduled tonight, not next month.</p>\n<p>Our guides on the <a href=\"/blog/microsoft-365-google-workspace-security-checklist/\">Microsoft 365 security checklist</a>, <a href=\"/blog/exchange-online-ews-deprecation/\">Exchange Online EWS changes</a>, the <a href=\"/blog/php2shell-vulnerability/\">PHP2Shell flaw</a> and the <a href=\"/blog/hashicorp-data-breach/\">HashiCorp breach</a> cover related fixes. Our <a href=\"/cybersecurity-services\">cybersecurity services</a> include patch plans and server reviews for small and mid-size firms.</p>\n<p><strong>In short.</strong> CVE-2026-105519 is a critical, actively exploited IIS flaw with a CVSS score of 8.1, patched by Microsoft on December 10, 2026. It hits apps that use ASP.NET Forms authentication with configuration-based access rules. Microsoft says you are not protected until you restart.</p>",
+ "word_count": 594,
+ "read_time": 3,
+ "lead": {
+  "alt": "A rack of servers in a server room, the kind of Windows Server hardware that can run Microsoft IIS",
+  "caption": "Admins of Windows servers running IIS should install the December 10 update and restart.",
+  "credit": "Photo: Kevin Ache on Unsplash",
+  "fit": "cover"
+ }
+}
